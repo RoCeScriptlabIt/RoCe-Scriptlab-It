@@ -400,7 +400,7 @@ FILE: index.html
       width: 100%;
       overflow-x: visible;
       overflow-y: visible;
-      padding: calc(var(--net-cell) * 0.36) 12px calc(var(--net-cell) * 0.36);
+      padding: calc(var(--net-cell) * 0.42) 12px calc(var(--net-cell) * 0.42);
       display: flex;
       justify-content: center;
     }
@@ -458,23 +458,50 @@ FILE: index.html
       transform: scale(1);
     }
 
+    /* Desktop: ingrandimento 1.75x al passaggio del mouse */
     @media (hover: hover) and (pointer: fine) {
       .rc-face-card.is-settled:hover {
-        transform: scale(1.5);
+        transform: scale(1.75);
         border-radius: 8px;
         border-color: var(--accent);
-        box-shadow: 0 22px 38px rgba(2, 6, 23, 0.9), 0 0 0 2px rgba(56, 189, 248, 0.7);
+        box-shadow: 0 24px 42px rgba(2, 6, 23, 0.92), 0 0 0 2px rgba(56, 189, 248, 0.75);
         z-index: 30;
       }
     }
 
-    /* Su telefono ingrandimento 1.75x delle facce */
+    /* Telefono: faccia ingrandita a 2x e portata al centro dello schermo */
+    .rc-card-reduce-btn {
+      display: none;
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      z-index: 10;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--accent);
+      background: rgba(11, 18, 32, 0.95);
+      color: var(--accent);
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
     body.is-mobile-layout .rc-face-card.is-settled.is-touch-zoomed {
-      transform: scale(1.75);
+      position: fixed !important;
+      left: 50% !important;
+      top: 50% !important;
+      width: var(--net-cell) !important;
+      height: var(--net-cell) !important;
+      transform: translate(-50%, -50%) scale(2) !important;
       border-radius: 8px;
       border-color: var(--accent);
-      box-shadow: 0 24px 42px rgba(2, 6, 23, 0.92), 0 0 0 2px rgba(56, 189, 248, 0.75);
-      z-index: 30;
+      box-shadow: 0 28px 54px rgba(2, 6, 23, 0.96), 0 0 0 2px rgba(56, 189, 248, 0.85);
+      z-index: 150 !important;
+      overflow: visible;
+    }
+
+    body.is-mobile-layout .rc-face-card.is-settled.is-touch-zoomed .rc-card-reduce-btn {
+      display: inline-block;
     }
 
     .rc-face-link {
@@ -486,6 +513,8 @@ FILE: index.html
       text-decoration: none;
       color: var(--text);
       position: relative;
+      overflow: hidden;
+      border-radius: inherit;
     }
 
     .rc-face-link img {
@@ -746,7 +775,7 @@ FILE: index.html
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 5px;
+      margin-bottom: 6px;
     }
 
     .msg-label-row label {
@@ -757,6 +786,7 @@ FILE: index.html
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      flex-shrink: 0;
     }
 
     .msg-expand-btn {
@@ -776,19 +806,36 @@ FILE: index.html
       color: #062033;
     }
 
+    .msg-reduce-btn {
+      display: none;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid #f59e0b;
+      background: var(--surface-2);
+      color: #fde68a;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .msg-reduce-btn:hover {
+      background: #f59e0b;
+      color: #0f172a;
+    }
+
     .msg-modal-submit {
       display: none;
       margin-top: 10px;
     }
 
-    /* Backdrop e finestra modale centrata SOLO per la parte messaggio */
+    /* Backdrop e finestra modale centrata SOLO per la parte messaggio (sempre nitida) */
     .msg-backdrop {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.72);
-      backdrop-filter: blur(3px);
-      z-index: 135;
+      background: rgba(2, 6, 23, 0.78);
+      z-index: 160;
     }
 
     body.is-msg-modal-open .msg-backdrop {
@@ -801,20 +848,26 @@ FILE: index.html
       top: 50% !important;
       transform: translate(-50%, -50%) !important;
       width: min(640px, calc(100vw - 24px)) !important;
-      max-height: calc(100vh - 28px);
+      max-height: calc(100vh - 24px);
       overflow-y: auto;
-      z-index: 140 !important;
-      background: var(--surface);
-      border: 1px solid var(--accent);
+      z-index: 170 !important;
+      background: #1e293b !important;
+      border: 2px solid var(--accent) !important;
       border-radius: 12px;
       padding: 16px;
-      box-shadow: 0 26px 56px rgba(2, 6, 23, 0.94), 0 0 0 2px rgba(56, 189, 248, 0.55);
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.95);
+    }
+
+    .msg-box-wrap.is-centered-modal .msg-reduce-btn {
+      display: inline-block;
     }
 
     .msg-box-wrap.is-centered-modal textarea#messaggio {
       min-height: 240px;
       font-size: 1rem;
       line-height: 1.5;
+      background: #0b1220 !important;
+      color: #f8fafc !important;
       border-color: var(--accent);
     }
 
@@ -972,7 +1025,7 @@ FILE: index.html
     }
 
     /* =========================================================================
-       LAYOUT MOBILE / TELEFONO (CARATTERI GRANDI, ADATTAMENTO ALTEZZA, ZOOM 1.75x)
+       LAYOUT MOBILE / TELEFONO (CARATTERI GRANDI, MODALE CENTRATO, ZOOM 2x)
        ========================================================================= */
     body.is-mobile-layout .top-strip {
       position: static;
@@ -982,7 +1035,7 @@ FILE: index.html
 
     body.is-mobile-layout .top-strip-inner {
       flex-wrap: wrap;
-      font-size: 0.96rem;
+      font-size: 1rem;
     }
 
     body.is-mobile-layout .rights-line { white-space: normal; }
@@ -990,19 +1043,19 @@ FILE: index.html
     body.is-mobile-layout .content-col { margin-right: 0; }
 
     body.is-mobile-layout .maintenance-title {
-      font-size: 1.5rem;
+      font-size: 1.55rem;
     }
 
     body.is-mobile-layout .maintenance-sub {
-      font-size: 1.04rem;
+      font-size: 1.08rem;
     }
 
     body.is-mobile-layout .rc-showcase-title {
-      font-size: 1.52rem;
+      font-size: 1.56rem;
     }
 
     body.is-mobile-layout .rc-showcase-sub {
-      font-size: 1.04rem;
+      font-size: 1.08rem;
     }
 
     body.is-mobile-layout .rc-workspace,
@@ -1031,13 +1084,13 @@ FILE: index.html
 
     body.is-mobile-layout .rc-cube-label,
     body.is-mobile-layout .rc-workspace.is-unfolding .rc-cube-label {
-      font-size: 1.12rem;
+      font-size: 1.15rem;
       max-width: none;
     }
 
     body.is-mobile-layout .rc-cube-sub,
     body.is-mobile-layout .rc-workspace.is-unfolding .rc-cube-sub {
-      font-size: 0.94rem;
+      font-size: 0.98rem;
     }
 
     body.is-mobile-layout .rc-workspace.is-unfolding .rc-unfold-stage {
@@ -1049,38 +1102,38 @@ FILE: index.html
     }
 
     body.is-mobile-layout .rc-stage-title {
-      font-size: 1.4rem;
+      font-size: 1.45rem;
     }
 
     body.is-mobile-layout .rc-close-btn {
-      font-size: 1.02rem;
+      font-size: 1.06rem;
       padding: 10px 16px;
     }
 
     body.is-mobile-layout .rc-net-scroll {
-      padding: calc(var(--net-cell) * 0.42) 4px calc(var(--net-cell) * 0.42);
+      padding: 24px 4px 28px;
     }
 
     body.is-mobile-layout .rc-face-caption,
     body.is-mobile-layout .rc-face-work,
     body.is-mobile-layout .rc-face-more-btn {
-      font-size: clamp(1rem, 3.4vw, 1.2rem);
+      font-size: clamp(1.04rem, 3.6vw, 1.24rem);
       padding: 10px;
     }
 
     body.is-mobile-layout .info-card h2,
     body.is-mobile-layout .legal-card h2 {
-      font-size: 1.26rem;
+      font-size: 1.32rem;
     }
 
     body.is-mobile-layout .info-card p,
     body.is-mobile-layout .legal-card p {
-      font-size: 1.06rem;
-      line-height: 1.52;
+      font-size: 1.12rem;
+      line-height: 1.55;
     }
 
     body.is-mobile-layout .legal-links {
-      font-size: 1rem;
+      font-size: 1.05rem;
     }
 
     body.is-mobile-layout .form-col {
@@ -1094,28 +1147,29 @@ FILE: index.html
     }
 
     body.is-mobile-layout .tab-btn {
-      min-height: 46px;
+      min-height: 48px;
       padding: 10px 12px;
-      font-size: 1rem;
+      font-size: 1.04rem;
     }
 
     body.is-mobile-layout .tab-desc {
-      font-size: 1rem;
-      line-height: 1.45;
+      font-size: 1.05rem;
+      line-height: 1.48;
     }
 
     body.is-mobile-layout .section-title {
-      font-size: 0.9rem;
+      font-size: 0.96rem;
       margin: 14px 0 8px;
     }
 
     body.is-mobile-layout label {
-      font-size: 1.04rem;
-      margin-bottom: 5px;
+      font-size: 1.12rem;
+      margin-bottom: 6px;
     }
 
-    body.is-mobile-layout .msg-expand-btn {
-      font-size: 0.92rem;
+    body.is-mobile-layout .msg-expand-btn,
+    body.is-mobile-layout .msg-reduce-btn {
+      font-size: 0.98rem;
       padding: 6px 12px;
     }
 
@@ -1127,20 +1181,35 @@ FILE: index.html
     body.is-mobile-layout input,
     body.is-mobile-layout select,
     body.is-mobile-layout textarea {
-      font-size: 1.04rem;
-      line-height: 1.48;
+      font-size: 1.12rem;
+      line-height: 1.5;
       padding: 12px 13px;
       min-height: 48px;
     }
 
+    body.is-mobile-layout .msg-box-wrap.is-centered-modal {
+      width: min(92vw, 520px) !important;
+      padding: 16px;
+    }
+
+    body.is-mobile-layout .msg-box-wrap.is-centered-modal label {
+      font-size: 1.2rem;
+    }
+
+    body.is-mobile-layout .msg-box-wrap.is-centered-modal textarea#messaggio {
+      min-height: 220px;
+      font-size: 1.18rem;
+      line-height: 1.52;
+    }
+
     body.is-mobile-layout .checkbox-label {
-      font-size: 0.96rem;
+      font-size: 1rem;
       line-height: 1.45;
     }
 
     body.is-mobile-layout .ml-sub-btn {
-      min-height: 42px;
-      font-size: 0.98rem;
+      min-height: 44px;
+      font-size: 1.04rem;
       padding: 8px 16px;
     }
 
@@ -1151,7 +1220,7 @@ FILE: index.html
 
     body.is-mobile-layout .submit-btn {
       min-height: 48px;
-      font-size: 1.06rem;
+      font-size: 1.1rem;
       padding: 12px 16px;
     }
 
@@ -1161,7 +1230,7 @@ FILE: index.html
       bottom: 12px;
       flex-direction: column;
       align-items: flex-start;
-      font-size: 0.98rem;
+      font-size: 1.04rem;
     }
 
     @media (max-width: 1024px) {
@@ -1349,17 +1418,20 @@ FILE: index.html
           </div>
 
           <div id="secMsgTitle" class="section-title">Messaggio</div>
-          <div id="msgBoxWrap" class="grid msg-box-wrap">
-            <div class="full">
-              <div class="msg-label-row">
-                <label id="lblMessaggio" for="messaggio">Descrizione *</label>
-                <div class="msg-btn-group">
-                  <button type="button" id="btnToggleMsgExpand" class="msg-expand-btn" onclick="toggleMessageExpand()">Espandi campo</button>
+          <div id="msgAnchor">
+            <div id="msgBoxWrap" class="grid msg-box-wrap">
+              <div class="full">
+                <div class="msg-label-row">
+                  <label id="lblMessaggio" for="messaggio">Descrizione *</label>
+                  <div class="msg-btn-group">
+                    <button type="button" id="btnToggleMsgExpand" class="msg-expand-btn" onclick="toggleMessageExpand()">Espandi campo</button>
+                    <button type="button" id="btnReduceMsgModal" class="msg-reduce-btn" onclick="closeMessageModalOnly()">Riduci</button>
+                  </div>
                 </div>
-              </div>
-              <textarea id="messaggio" required placeholder="Scrivi qui il tuo messaggio..."></textarea>
-              <div class="msg-modal-submit">
-                <button type="submit" id="submitBtnModal" class="submit-btn">Invia Richiesta</button>
+                <textarea id="messaggio" required placeholder="Scrivi qui il tuo messaggio..."></textarea>
+                <div class="msg-modal-submit">
+                  <button type="submit" id="submitBtnModal" class="submit-btn">Invia Richiesta</button>
+                </div>
               </div>
             </div>
           </div>
@@ -1463,6 +1535,7 @@ FILE: index.html
         mainTitle: "Routine per Automazione CAD, Office e Sviluppo su Misura",
         mainSubtitle: "Premi su un cubo per svolgerlo; passa su una faccia (o toccala su telefono) per ingrandirla, e premila di nuovo per aprire la scheda.",
         closeCube: "Avvolgi sviluppo",
+        reduceLabel: "Riduci",
         openHint: "Svolgi cubo",
         activeHint: "Aperto",
         inLavorazione: "In lavorazione",
@@ -1549,6 +1622,7 @@ FILE: index.html
         mainTitle: "CAD Automation, Office Routines & Custom Development",
         mainSubtitle: "Click a cube to unfold it; hover or tap a face on mobile to scale it, and tap it again to open its page.",
         closeCube: "Close cube",
+        reduceLabel: "Reduce",
         openHint: "Unfold cube",
         activeHint: "Open",
         inLavorazione: "In lavorazione",
@@ -1657,14 +1731,13 @@ FILE: index.html
         const containerW = (stageEl && stageEl.clientWidth > 180)
           ? stageEl.clientWidth
           : Math.max(280, vw - 20);
-        /* Con zoom 1.75x su telefono, 3 celle occupano fino a ~3.75x la dimensione cella */
-        const computedCell = Math.max(88, Math.min(220, Math.floor((containerW - 12) / 3.76)));
+        const computedCell = Math.max(96, Math.min(220, Math.floor((containerW - 12) / 3.2)));
         document.documentElement.style.setProperty("--net-cell", computedCell + "px");
       } else {
         const availableW = (stageEl && stageEl.clientWidth > 260)
           ? stageEl.clientWidth
           : (contentEl ? Math.max(420, contentEl.clientWidth - 150) : 520);
-        const desktopCell = Math.max(134, Math.min(210, Math.floor((availableW - 24) / 3.52)));
+        const desktopCell = Math.max(134, Math.min(210, Math.floor((availableW - 24) / 3.75)));
         document.documentElement.style.setProperty("--net-cell", desktopCell + "px");
       }
 
@@ -1676,14 +1749,30 @@ FILE: index.html
       setTimeout(updateResponsiveLayout, 140);
     }, { passive: true });
 
+    /* Sposta il box messaggio fuori da .form-col quando espanso così resta sempre nitido */
     function syncMessageModalState() {
       const wrap = document.getElementById("msgBoxWrap");
+      const anchor = document.getElementById("msgAnchor");
       const btn = document.getElementById("btnToggleMsgExpand");
+      const reduceBtn = document.getElementById("btnReduceMsgModal");
       const dict = i18n[currentLang] || i18n.it;
 
       document.body.classList.toggle("is-msg-modal-open", isMsgExpanded);
-      if (wrap) wrap.classList.toggle("is-centered-modal", isMsgExpanded);
+      if (wrap && anchor) {
+        if (isMsgExpanded) {
+          if (wrap.parentElement !== document.body) {
+            document.body.appendChild(wrap);
+          }
+          wrap.classList.add("is-centered-modal");
+        } else {
+          wrap.classList.remove("is-centered-modal");
+          if (wrap.parentElement !== anchor) {
+            anchor.appendChild(wrap);
+          }
+        }
+      }
       if (btn) btn.textContent = isMsgExpanded ? dict.restoreMsg : dict.expandMsg;
+      if (reduceBtn) reduceBtn.textContent = dict.reduceLabel;
     }
 
     function setMessageExpanded(expand, focusField) {
@@ -1837,6 +1926,22 @@ FILE: index.html
       });
     }
 
+    function attachReduceButton(card, dict) {
+      const redBtn = document.createElement("button");
+      redBtn.type = "button";
+      redBtn.className = "rc-card-reduce-btn";
+      redBtn.textContent = dict.reduceLabel;
+      redBtn.addEventListener("click", (ev) => {
+        ev.preventDefault();
+        ev.stopPropagation();
+        card.classList.remove("is-touch-zoomed");
+        if (document.activeElement && card.contains(document.activeElement)) {
+          document.activeElement.blur();
+        }
+      });
+      card.appendChild(redBtn);
+    }
+
     function renderHomeUnfoldStage() {
       const dict = i18n[currentLang] || i18n.it;
       const stage = document.getElementById("rcUnfoldStage");
@@ -1885,6 +1990,7 @@ FILE: index.html
       for (let i = 0; i < 6; i++) {
         const card = document.createElement("div");
         card.className = "rc-face-card " + slotClasses[i];
+        attachReduceButton(card, dict);
 
         card.addEventListener("animationend", () => {
           card.classList.add("is-settled");
@@ -2083,6 +2189,9 @@ FILE: index.html
 
       const expandBtn = document.getElementById("btnToggleMsgExpand");
       if (expandBtn) expandBtn.textContent = isMsgExpanded ? dict.restoreMsg : dict.expandMsg;
+
+      const reduceBtn = document.getElementById("btnReduceMsgModal");
+      if (reduceBtn) reduceBtn.textContent = dict.reduceLabel;
 
       const btn = document.getElementById("submitBtn");
       if (!btn.disabled) btn.innerHTML = dict.btnSubmit;
