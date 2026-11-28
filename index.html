@@ -36,7 +36,7 @@ FILE: index.html
       --header-h: 46px;
       --form-w: 312px;
       --net-cell: 142px;
-      --mobile-zoom: 2.2;
+      --mobile-zoom: 2.4;
       --msg-modal-w: min(640px, calc(100vw - 24px));
       --msg-modal-ta-h: 240px;
     }
@@ -482,7 +482,7 @@ FILE: index.html
       border: 1px solid #f59e0b;
       background: #0b1220;
       color: #fde68a;
-      font-size: 0.85rem;
+      font-size: 0.92rem;
       font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
@@ -508,16 +508,16 @@ FILE: index.html
       display: inline-block;
     }
 
-    /* Schermo verticale: bottone SOPRA la scheda (contro-scalato così resta nitido e non copre il testo) */
+    /* Schermo verticale: bottone SOPRA la scheda */
     body.is-mobile-layout.is-portrait .rc-face-card.is-settled.is-touch-zoomed .rc-card-reduce-btn {
-      top: -22px;
+      top: -18px;
       right: 0;
       left: auto;
       transform: scale(calc(1 / var(--mobile-zoom)));
       transform-origin: bottom right;
     }
 
-    /* Schermo orizzontale: bottone DI FIANCO alla scheda a destra, senza coprire il testo */
+    /* Schermo orizzontale: bottone DI FIANCO alla scheda a destra */
     body.is-mobile-layout.is-landscape .rc-face-card.is-settled.is-touch-zoomed .rc-card-reduce-btn {
       top: 50%;
       left: calc(100% + 6px);
@@ -553,7 +553,7 @@ FILE: index.html
       z-index: 2;
       padding: 8px;
       background: linear-gradient(to top, rgba(2, 6, 23, 0.96) 0%, rgba(2, 6, 23, 0.65) 75%, transparent 100%);
-      font-size: clamp(0.84rem, calc(var(--net-cell) * 0.07), 1.04rem);
+      font-size: clamp(0.86rem, calc(var(--net-cell) * 0.072), 1.08rem);
       font-weight: 800;
       line-height: 1.22;
     }
@@ -574,7 +574,7 @@ FILE: index.html
         rgba(30, 41, 59, 0.85) 18px
       );
       color: var(--work-text);
-      font-size: clamp(0.84rem, calc(var(--net-cell) * 0.068), 1.02rem);
+      font-size: clamp(0.86rem, calc(var(--net-cell) * 0.07), 1.06rem);
       font-weight: 800;
       line-height: 1.22;
     }
@@ -592,7 +592,7 @@ FILE: index.html
       justify-content: center;
       padding: 8px;
       text-align: center;
-      font-size: clamp(0.82rem, calc(var(--net-cell) * 0.066), 1rem);
+      font-size: clamp(0.84rem, calc(var(--net-cell) * 0.068), 1.04rem);
       font-weight: 800;
       gap: 5px;
       line-height: 1.2;
@@ -792,23 +792,12 @@ FILE: index.html
       color: #e2e8f0;
     }
 
-    .msg-label-row {
+    .msg-top-bar {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-
-    .msg-label-row label {
-      margin-bottom: 0;
-    }
-
-    .msg-btn-group {
-      display: inline-flex;
-      align-items: center;
+      justify-content: flex-end;
       gap: 6px;
-      flex-shrink: 0;
+      margin-bottom: 6px;
     }
 
     .msg-expand-btn {
@@ -846,12 +835,46 @@ FILE: index.html
       color: #0f172a;
     }
 
+    .msg-editor-shell {
+      position: relative;
+      width: 100%;
+    }
+
+    /* Etichetta "Descrizione *" sfumata dentro l'area messaggio, sparisce quando si scrive */
+    .msg-faded-label {
+      position: absolute;
+      top: 9px;
+      left: 11px;
+      margin: 0 !important;
+      pointer-events: none;
+      color: rgba(226, 232, 240, 0.48) !important;
+      font-size: 0.84rem !important;
+      font-weight: 600 !important;
+      transition: opacity 0.16s ease;
+      z-index: 2;
+    }
+
+    .msg-editor-shell.has-text .msg-faded-label {
+      opacity: 0;
+    }
+
+    .msg-editor-shell textarea#messaggio {
+      padding-top: 28px;
+    }
+
     .msg-modal-submit {
       display: none;
       margin-top: 10px;
     }
 
-    /* Backdrop e finestra modale centrata SOLO per la parte messaggio (sempre nitida) */
+    .msg-modal-actions-col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    /* Backdrop e finestra modale centrata SOLO per la parte messaggio */
     .msg-backdrop {
       display: none;
       position: fixed;
@@ -870,13 +893,13 @@ FILE: index.html
       top: 50% !important;
       transform: translate(-50%, -50%) !important;
       width: var(--msg-modal-w) !important;
-      max-height: calc(100vh - 20px);
+      max-height: calc(100vh - 16px);
       overflow-y: auto;
       z-index: 170 !important;
       background: #1e293b !important;
       border: 2px solid var(--accent) !important;
       border-radius: 12px;
-      padding: 16px;
+      padding: 14px;
       box-shadow: 0 28px 60px rgba(0, 0, 0, 0.95);
     }
 
@@ -886,6 +909,7 @@ FILE: index.html
 
     .msg-box-wrap.is-centered-modal textarea#messaggio {
       min-height: var(--msg-modal-ta-h);
+      padding-top: 30px;
       font-size: 1rem;
       line-height: 1.5;
       background: #0b1220 !important;
@@ -895,7 +919,36 @@ FILE: index.html
 
     .msg-box-wrap.is-centered-modal .msg-modal-submit {
       display: block;
-      margin-top: 12px;
+      margin-top: 0;
+    }
+
+    .msg-box-wrap.is-centered-modal .msg-modal-submit .submit-btn {
+      margin-top: 0;
+    }
+
+    /* In orientamento orizzontale: modale compatto con pulsanti in colonna a lato */
+    body.is-mobile-layout.is-landscape .msg-box-wrap.is-centered-modal .msg-modal-body {
+      display: flex;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    body.is-mobile-layout.is-landscape .msg-box-wrap.is-centered-modal .msg-editor-shell {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    body.is-mobile-layout.is-landscape .msg-box-wrap.is-centered-modal .msg-top-bar {
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: flex-start;
+      margin-bottom: 0;
+      min-width: 132px;
+      flex-shrink: 0;
+    }
+
+    body.is-mobile-layout.is-landscape .msg-box-wrap.is-centered-modal .msg-modal-submit {
+      margin-top: auto;
     }
 
     input, select, textarea {
@@ -1047,7 +1100,7 @@ FILE: index.html
     }
 
     /* =========================================================================
-       LAYOUT MOBILE / TELEFONO (SCALA PER ORIENTAMENTO, CARATTERI GRANDI)
+       LAYOUT MOBILE / TELEFONO (CARATTERI GRANDI IN VERTICALE, MODALE ORIZZONTALE)
        ========================================================================= */
     body.is-mobile-layout .top-strip {
       position: static;
@@ -1057,7 +1110,7 @@ FILE: index.html
 
     body.is-mobile-layout .top-strip-inner {
       flex-wrap: wrap;
-      font-size: 1.06rem;
+      font-size: 1.15rem;
     }
 
     body.is-mobile-layout .rights-line { white-space: normal; }
@@ -1065,19 +1118,19 @@ FILE: index.html
     body.is-mobile-layout .content-col { margin-right: 0; }
 
     body.is-mobile-layout .maintenance-title {
-      font-size: 1.65rem;
+      font-size: 1.85rem;
     }
 
     body.is-mobile-layout .maintenance-sub {
-      font-size: 1.12rem;
+      font-size: 1.24rem;
     }
 
     body.is-mobile-layout .rc-showcase-title {
-      font-size: 1.66rem;
+      font-size: 1.85rem;
     }
 
     body.is-mobile-layout .rc-showcase-sub {
-      font-size: 1.12rem;
+      font-size: 1.24rem;
     }
 
     body.is-mobile-layout .rc-workspace,
@@ -1100,35 +1153,35 @@ FILE: index.html
 
     body.is-mobile-layout .rc-cube-scene,
     body.is-mobile-layout .rc-workspace.is-unfolding .rc-cube-scene {
-      width: 138px;
-      height: 138px;
+      width: 142px;
+      height: 142px;
     }
 
     body.is-mobile-layout .rc-cube-label,
     body.is-mobile-layout .rc-workspace.is-unfolding .rc-cube-label {
-      font-size: 1.2rem;
+      font-size: 1.32rem;
       max-width: none;
     }
 
     body.is-mobile-layout .rc-cube-sub,
     body.is-mobile-layout .rc-workspace.is-unfolding .rc-cube-sub {
-      font-size: 1.02rem;
+      font-size: 1.12rem;
     }
 
     body.is-mobile-layout .rc-workspace.is-unfolding .rc-unfold-stage {
       grid-column: 1 / -1;
       width: 100%;
       max-width: 100%;
-      min-height: 460px;
+      min-height: 440px;
       padding: 14px 0 22px;
     }
 
     body.is-mobile-layout .rc-stage-title {
-      font-size: 1.5rem;
+      font-size: 1.65rem;
     }
 
     body.is-mobile-layout .rc-close-btn {
-      font-size: 1.1rem;
+      font-size: 1.2rem;
       padding: 10px 16px;
     }
 
@@ -1139,23 +1192,23 @@ FILE: index.html
     body.is-mobile-layout .rc-face-caption,
     body.is-mobile-layout .rc-face-work,
     body.is-mobile-layout .rc-face-more-btn {
-      font-size: clamp(1.1rem, 3.8vw, 1.32rem);
+      font-size: clamp(1.22rem, 4.4vw, 1.48rem);
       padding: 10px;
     }
 
     body.is-mobile-layout .info-card h2,
     body.is-mobile-layout .legal-card h2 {
-      font-size: 1.38rem;
+      font-size: 1.52rem;
     }
 
     body.is-mobile-layout .info-card p,
     body.is-mobile-layout .legal-card p {
-      font-size: 1.16rem;
-      line-height: 1.56;
+      font-size: 1.28rem;
+      line-height: 1.58;
     }
 
     body.is-mobile-layout .legal-links {
-      font-size: 1.1rem;
+      font-size: 1.2rem;
     }
 
     body.is-mobile-layout .form-col {
@@ -1169,29 +1222,35 @@ FILE: index.html
     }
 
     body.is-mobile-layout .tab-btn {
-      min-height: 48px;
+      min-height: 50px;
       padding: 10px 12px;
-      font-size: 1.1rem;
+      font-size: 1.2rem;
     }
 
     body.is-mobile-layout .tab-desc {
-      font-size: 1.1rem;
+      font-size: 1.2rem;
       line-height: 1.5;
     }
 
     body.is-mobile-layout .section-title {
-      font-size: 1.02rem;
+      font-size: 1.12rem;
       margin: 14px 0 8px;
     }
 
     body.is-mobile-layout label {
-      font-size: 1.18rem;
+      font-size: 1.28rem;
       margin-bottom: 6px;
+    }
+
+    body.is-mobile-layout .msg-faded-label {
+      font-size: 1.24rem !important;
+      top: 10px;
+      left: 13px;
     }
 
     body.is-mobile-layout .msg-expand-btn,
     body.is-mobile-layout .msg-reduce-btn {
-      font-size: 1.04rem;
+      font-size: 1.12rem;
       padding: 7px 13px;
     }
 
@@ -1203,40 +1262,41 @@ FILE: index.html
     body.is-mobile-layout input,
     body.is-mobile-layout select,
     body.is-mobile-layout textarea {
-      font-size: 1.18rem;
+      font-size: 1.28rem;
       line-height: 1.52;
       padding: 12px 13px;
-      min-height: 50px;
+      min-height: 52px;
     }
 
-    body.is-mobile-layout .msg-box-wrap.is-centered-modal label {
-      font-size: 1.24rem;
+    body.is-mobile-layout .msg-editor-shell textarea#messaggio {
+      padding-top: 38px;
     }
 
     body.is-mobile-layout .msg-box-wrap.is-centered-modal textarea#messaggio {
-      font-size: 1.22rem;
+      padding-top: 40px;
+      font-size: 1.32rem;
       line-height: 1.54;
     }
 
     body.is-mobile-layout .checkbox-label {
-      font-size: 1.06rem;
+      font-size: 1.16rem;
       line-height: 1.48;
     }
 
     body.is-mobile-layout .ml-sub-btn {
-      min-height: 46px;
-      font-size: 1.08rem;
+      min-height: 48px;
+      font-size: 1.18rem;
       padding: 8px 16px;
     }
 
     body.is-mobile-layout textarea#messaggio {
-      min-height: 155px;
+      min-height: 165px;
       overflow-y: auto;
     }
 
     body.is-mobile-layout .submit-btn {
-      min-height: 50px;
-      font-size: 1.16rem;
+      min-height: 52px;
+      font-size: 1.24rem;
       padding: 12px 16px;
     }
 
@@ -1246,7 +1306,7 @@ FILE: index.html
       bottom: 12px;
       flex-direction: column;
       align-items: flex-start;
-      font-size: 1.08rem;
+      font-size: 1.18rem;
     }
 
     @media (max-width: 1024px) {
@@ -1436,17 +1496,17 @@ FILE: index.html
           <div id="secMsgTitle" class="section-title">Messaggio</div>
           <div id="msgAnchor">
             <div id="msgBoxWrap" class="grid msg-box-wrap">
-              <div class="full">
-                <div class="msg-label-row">
-                  <label id="lblMessaggio" for="messaggio">Descrizione *</label>
-                  <div class="msg-btn-group">
-                    <button type="button" id="btnToggleMsgExpand" class="msg-expand-btn" onclick="toggleMessageExpand()">Espandi campo</button>
-                    <button type="button" id="btnReduceMsgModal" class="msg-reduce-btn" onclick="closeMessageModalOnly()">Riduci</button>
-                  </div>
+              <div class="full msg-modal-body">
+                <div id="msgEditorShell" class="msg-editor-shell">
+                  <label id="lblMessaggio" class="msg-faded-label" for="messaggio">Descrizione *</label>
+                  <textarea id="messaggio" required placeholder="Scrivi qui il tuo messaggio..."></textarea>
                 </div>
-                <textarea id="messaggio" required placeholder="Scrivi qui il tuo messaggio..."></textarea>
-                <div class="msg-modal-submit">
-                  <button type="submit" id="submitBtnModal" class="submit-btn">Invia Richiesta</button>
+                <div class="msg-top-bar">
+                  <button type="button" id="btnToggleMsgExpand" class="msg-expand-btn" onclick="toggleMessageExpand()">Espandi campo</button>
+                  <button type="button" id="btnReduceMsgModal" class="msg-reduce-btn" onclick="closeMessageModalOnly()">Riduci</button>
+                  <div class="msg-modal-submit">
+                    <button type="submit" id="submitBtnModal" class="submit-btn">Invia Richiesta</button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -1733,6 +1793,13 @@ FILE: index.html
       return vh >= vw;
     }
 
+    function syncFadedMessageLabel() {
+      const ta = document.getElementById("messaggio");
+      const shell = document.getElementById("msgEditorShell");
+      if (!ta || !shell) return;
+      shell.classList.toggle("has-text", ta.value.trim().length > 0);
+    }
+
     function fitInfoCards() {
       document.querySelectorAll(".info-card, .legal-card, .info-card p, .legal-card p, .info-card h2, .legal-card h2").forEach(el => {
         el.style.height = "auto";
@@ -1764,26 +1831,26 @@ FILE: index.html
         const containerW = (stageEl && stageEl.clientWidth > 180)
           ? stageEl.clientWidth
           : Math.max(280, vw - 20);
-        const computedCell = Math.max(96, Math.min(220, Math.floor((containerW - 12) / 3.2)));
+        const computedCell = Math.max(92, Math.min(220, Math.floor((containerW - 12) / 3.2)));
         document.documentElement.style.setProperty("--net-cell", computedCell + "px");
 
-        /* Scala ingrandimento scheda centrata in base all'orientamento (evita tagli in orizzontale) */
-        const maxZoomW = (vw - 24) / Math.max(80, computedCell);
+        /* Scala ingrandimento scheda centrata in base all'orientamento */
+        const maxZoomW = (vw - 16) / Math.max(80, computedCell);
         const maxZoomH = portrait
-          ? (vh - 110) / Math.max(80, computedCell)
-          : (vh - 64) / Math.max(80, computedCell);
+          ? (vh - 86) / Math.max(80, computedCell)
+          : (vh - 54) / Math.max(80, computedCell);
         const targetZoom = portrait
-          ? Math.max(1.8, Math.min(2.35, Math.min(maxZoomW, maxZoomH)))
+          ? Math.max(2.1, Math.min(2.85, Math.min(maxZoomW, maxZoomH)))
           : Math.max(1.35, Math.min(1.85, Math.min(maxZoomW * 0.78, maxZoomH)));
         document.documentElement.style.setProperty("--mobile-zoom", targetZoom.toFixed(2));
 
         /* Dimensioni larghezza/altezza del pannello messaggio in base all'orientamento */
         if (portrait) {
-          document.documentElement.style.setProperty("--msg-modal-w", Math.min(vw - 20, 540) + "px");
-          document.documentElement.style.setProperty("--msg-modal-ta-h", Math.max(220, Math.min(360, Math.floor(vh * 0.36))) + "px");
+          document.documentElement.style.setProperty("--msg-modal-w", Math.min(vw - 16, 560) + "px");
+          document.documentElement.style.setProperty("--msg-modal-ta-h", Math.max(250, Math.min(400, Math.floor(vh * 0.42))) + "px");
         } else {
-          document.documentElement.style.setProperty("--msg-modal-w", Math.min(vw - 36, 760) + "px");
-          document.documentElement.style.setProperty("--msg-modal-ta-h", Math.max(140, Math.min(240, Math.floor(vh * 0.32))) + "px");
+          document.documentElement.style.setProperty("--msg-modal-w", Math.min(Math.floor(vw * 0.78), 680) + "px");
+          document.documentElement.style.setProperty("--msg-modal-ta-h", Math.max(165, Math.min(270, Math.floor(vh * 0.44))) + "px");
         }
       } else {
         document.documentElement.style.setProperty("--mobile-zoom", "1.75");
@@ -1853,7 +1920,10 @@ FILE: index.html
       }
     }
 
-    document.getElementById("messaggio").addEventListener("focus", () => {
+    const msgInputEl = document.getElementById("messaggio");
+    msgInputEl.addEventListener("input", syncFadedMessageLabel);
+    msgInputEl.addEventListener("focus", () => {
+      syncFadedMessageLabel();
       if (!isMsgExpanded) {
         setMessageExpanded(true, false);
       }
@@ -2267,6 +2337,7 @@ FILE: index.html
 
       renderHomeCubes();
       renderHomeUnfoldStage();
+      syncFadedMessageLabel();
       fitInfoCards();
     }
 
@@ -2438,6 +2509,7 @@ FILE: index.html
         document.getElementById("tipo_soggetto").value = "Azienda";
         document.getElementById("consenso_mailing_list").checked = false;
         document.getElementById("mlQuickStatus").textContent = "";
+        syncFadedMessageLabel();
       } catch (err) {
         showFeedback("err", dict.msgSentErr + err.message);
       } finally {
