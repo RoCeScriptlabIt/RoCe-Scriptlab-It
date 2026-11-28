@@ -327,12 +327,12 @@ FILE: index.html
     }
 
     /* =========================================================================
-       PALCO SVILUPPO CENTRATO, SCHEDE INGRANDITE & BORDO GRIGIO CHIARO
+       PALCO SVILUPPO DINAMICO SULLA LARGHEZZA DISPONIBILE
        ========================================================================= */
     .rc-unfold-stage {
       display: none;
       width: 100%;
-      max-width: 680px;
+      min-width: 0;
       margin: 0 auto;
       background: transparent;
       border: none;
@@ -400,7 +400,7 @@ FILE: index.html
       width: 100%;
       overflow-x: visible;
       overflow-y: visible;
-      padding: 44px 16px 36px;
+      padding: calc(var(--net-cell) * 0.28) 12px calc(var(--net-cell) * 0.28);
       display: flex;
       justify-content: center;
     }
@@ -458,7 +458,6 @@ FILE: index.html
       transform: scale(1);
     }
 
-    /* Hover solo su dispositivi con puntatore preciso (mouse) */
     @media (hover: hover) and (pointer: fine) {
       .rc-face-card.is-settled:hover {
         transform: scale(1.5);
@@ -469,9 +468,8 @@ FILE: index.html
       }
     }
 
-    /* Su touch lo zoom è controllato esclusivamente dalla classe is-touch-zoomed */
     .rc-face-card.is-settled.is-touch-zoomed {
-      transform: scale(1.5);
+      transform: scale(1.42);
       border-radius: 8px;
       border-color: var(--accent);
       box-shadow: 0 22px 38px rgba(2, 6, 23, 0.9), 0 0 0 2px rgba(56, 189, 248, 0.7);
@@ -503,9 +501,9 @@ FILE: index.html
       z-index: 2;
       padding: 8px;
       background: linear-gradient(to top, rgba(2, 6, 23, 0.96) 0%, rgba(2, 6, 23, 0.65) 75%, transparent 100%);
-      font-size: clamp(0.68rem, 1.8vw, 0.86rem);
+      font-size: clamp(0.82rem, calc(var(--net-cell) * 0.068), 1.02rem);
       font-weight: 800;
-      line-height: 1.2;
+      line-height: 1.22;
     }
 
     .rc-face-work {
@@ -524,8 +522,9 @@ FILE: index.html
         rgba(30, 41, 59, 0.85) 18px
       );
       color: var(--work-text);
-      font-size: clamp(0.68rem, 1.7vw, 0.84rem);
+      font-size: clamp(0.82rem, calc(var(--net-cell) * 0.066), 1rem);
       font-weight: 800;
+      line-height: 1.22;
     }
 
     .rc-face-more-btn {
@@ -541,21 +540,22 @@ FILE: index.html
       justify-content: center;
       padding: 8px;
       text-align: center;
-      font-size: clamp(0.66rem, 1.7vw, 0.84rem);
+      font-size: clamp(0.8rem, calc(var(--net-cell) * 0.064), 0.98rem);
       font-weight: 800;
       gap: 5px;
+      line-height: 1.2;
     }
 
     .rc-more-plus {
-      width: 28px;
-      height: 28px;
+      width: 30px;
+      height: 30px;
       border-radius: 999px;
       background: var(--accent);
       color: #062033;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.82rem;
+      font-size: 0.86rem;
       font-weight: 900;
     }
 
@@ -655,6 +655,12 @@ FILE: index.html
       max-height: calc(100vh - var(--header-h) - 32px);
       overflow-y: auto;
       z-index: 90;
+      transition: width 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease;
+    }
+
+    body:not(.is-mobile-layout) .form-col.is-msg-expanded {
+      width: min(660px, calc(100vw - 40px));
+      z-index: 115;
     }
 
     .form-col .card {
@@ -663,6 +669,11 @@ FILE: index.html
       border-radius: 12px;
       padding: 14px;
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    body:not(.is-mobile-layout) .form-col.is-msg-expanded .card {
+      border-color: var(--accent);
+      box-shadow: 0 22px 48px rgba(2, 6, 23, 0.88), 0 0 0 2px rgba(56, 189, 248, 0.45);
     }
 
     .tabs {
@@ -729,6 +740,39 @@ FILE: index.html
       font-weight: 600;
       margin-bottom: 3px;
       color: #e2e8f0;
+    }
+
+    .msg-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .msg-label-row label {
+      margin-bottom: 0;
+    }
+
+    .msg-expand-btn {
+      padding: 3px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--accent);
+      background: var(--surface-2);
+      color: var(--accent);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .msg-expand-btn:hover {
+      background: var(--accent);
+      color: #062033;
+    }
+
+    body.is-mobile-layout .msg-expand-btn {
+      display: none;
     }
 
     input, select, textarea {
@@ -807,8 +851,17 @@ FILE: index.html
     }
 
     textarea {
-      min-height: 74px;
+      min-height: 126px;
       resize: vertical;
+      line-height: 1.45;
+      transition: min-height 0.22s ease, border-color 0.2s ease;
+    }
+
+    body:not(.is-mobile-layout) .form-col.is-msg-expanded textarea#messaggio {
+      min-height: 320px;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      border-color: var(--accent);
     }
 
     .submit-btn {
@@ -878,63 +931,163 @@ FILE: index.html
       flex-shrink: 0;
     }
 
-    /* Breakpoint esteso per telefoni e tablet in verticale */
-    @media (max-width: 1024px) {
-      :root {
-        --net-cell: 88px;
-      }
+    /* =========================================================================
+       LAYOUT MOBILE / TELEFONO (CARATTERI PIÙ GRANDI E CAMPI AUTO-ESPANDIBILI)
+       ========================================================================= */
+    body.is-mobile-layout .top-strip {
+      position: static;
+      height: auto;
+      padding: 10px 0;
+    }
 
+    body.is-mobile-layout .top-strip-inner { flex-wrap: wrap; }
+    body.is-mobile-layout .rights-line { white-space: normal; }
+    body.is-mobile-layout .page-shell { padding: 16px 10px 54px; }
+    body.is-mobile-layout .content-col { margin-right: 0; }
+
+    body.is-mobile-layout .rc-workspace,
+    body.is-mobile-layout .rc-workspace.is-unfolding {
+      grid-template-columns: 1fr;
+      margin-top: 12px;
+      justify-items: center;
+    }
+
+    body.is-mobile-layout .rc-cubes-col,
+    body.is-mobile-layout .rc-workspace.is-unfolding .rc-cubes-col {
+      grid-column: 1 / -1;
+      width: 100%;
+      max-width: 560px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px 12px;
+      padding-top: 0;
+      justify-items: center;
+    }
+
+    body.is-mobile-layout .rc-cube-scene,
+    body.is-mobile-layout .rc-workspace.is-unfolding .rc-cube-scene {
+      width: 138px;
+      height: 138px;
+    }
+
+    body.is-mobile-layout .rc-cube-label,
+    body.is-mobile-layout .rc-workspace.is-unfolding .rc-cube-label {
+      font-size: 1.05rem;
+      max-width: none;
+    }
+
+    body.is-mobile-layout .rc-cube-sub,
+    body.is-mobile-layout .rc-workspace.is-unfolding .rc-cube-sub {
+      font-size: 0.84rem;
+    }
+
+    body.is-mobile-layout .rc-workspace.is-unfolding .rc-unfold-stage {
+      grid-column: 1 / -1;
+      width: 100%;
+      max-width: 100%;
+      min-height: 520px;
+      padding: 14px 0 22px;
+    }
+
+    body.is-mobile-layout .rc-stage-title {
+      font-size: 1.3rem;
+    }
+
+    body.is-mobile-layout .rc-close-btn {
+      font-size: 0.94rem;
+      padding: 9px 15px;
+    }
+
+    body.is-mobile-layout .rc-net-scroll {
+      padding: 52px 4px 44px;
+    }
+
+    body.is-mobile-layout .rc-face-caption,
+    body.is-mobile-layout .rc-face-work,
+    body.is-mobile-layout .rc-face-more-btn {
+      font-size: clamp(0.95rem, 3.2vw, 1.15rem);
+      padding: 10px;
+    }
+
+    body.is-mobile-layout .form-col {
+      position: static !important;
+      top: auto;
+      right: auto;
+      width: 100%;
+      max-height: none;
+      overflow-y: visible;
+      margin-top: 22px;
+    }
+
+    /* Campi del modulo su telefono: carattere 16px+ e altezza adattabile */
+    body.is-mobile-layout .tab-btn {
+      min-height: 44px;
+      padding: 9px 11px;
+      font-size: 0.92rem;
+    }
+
+    body.is-mobile-layout .tab-desc {
+      font-size: 0.9rem;
+    }
+
+    body.is-mobile-layout .section-title {
+      font-size: 0.8rem;
+      margin: 14px 0 8px;
+    }
+
+    body.is-mobile-layout label {
+      font-size: 0.92rem;
+      margin-bottom: 5px;
+    }
+
+    body.is-mobile-layout .grid,
+    body.is-mobile-layout .tab-fields.active {
+      gap: 12px;
+    }
+
+    body.is-mobile-layout input,
+    body.is-mobile-layout select,
+    body.is-mobile-layout textarea {
+      font-size: 1rem;
+      line-height: 1.45;
+      padding: 11px 12px;
+      min-height: 46px;
+    }
+
+    body.is-mobile-layout .checkbox-label {
+      font-size: 0.86rem;
+      line-height: 1.4;
+    }
+
+    body.is-mobile-layout textarea#messaggio {
+      min-height: 156px;
+      overflow-y: hidden;
+    }
+
+    body.is-mobile-layout .submit-btn {
+      min-height: 46px;
+      font-size: 1rem;
+      padding: 11px 14px;
+    }
+
+    body.is-mobile-layout .cookie-banner {
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    @media (max-width: 1024px) {
       .top-strip {
         position: static;
         height: auto;
-        padding: 8px 0;
+        padding: 10px 0;
       }
 
       .top-strip-inner { flex-wrap: wrap; }
       .rights-line { white-space: normal; }
-      .page-shell { padding: 16px 14px 48px; }
+      .page-shell { padding: 16px 10px 54px; }
       .content-col { margin-right: 0; }
-
-      .rc-workspace,
-      .rc-workspace.is-unfolding {
-        grid-template-columns: 1fr;
-        margin-top: 12px;
-        justify-items: center;
-      }
-
-      .rc-cubes-col,
-      .rc-workspace.is-unfolding .rc-cubes-col {
-        grid-column: 1 / -1;
-        width: 100%;
-        max-width: 420px;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
-        padding-top: 0;
-        justify-items: center;
-      }
-
-      .rc-workspace.is-unfolding .rc-unfold-stage {
-        grid-column: 1 / -1;
-        width: 100%;
-        max-width: 100%;
-        min-height: 410px;
-        padding: 14px 0 18px;
-      }
-
-      .rc-net-scroll {
-        padding: 36px 8px 28px;
-      }
-
-      .rc-cube-scene,
-      .rc-workspace.is-unfolding .rc-cube-scene {
-        width: 84px;
-        height: 84px;
-      }
-
-      .rc-workspace.is-unfolding .rc-cube-label {
-        font-size: 0.82rem;
-        max-width: none;
-      }
 
       .form-col {
         position: static !important;
@@ -943,21 +1096,7 @@ FILE: index.html
         width: 100%;
         max-height: none;
         overflow-y: visible;
-        margin-top: 20px;
-      }
-
-      .cookie-banner {
-        left: 12px;
-        right: 12px;
-        bottom: 12px;
-        flex-direction: column;
-        align-items: flex-start;
-      }
-    }
-
-    @media (max-width: 390px) {
-      :root {
-        --net-cell: 76px;
+        margin-top: 22px;
       }
     }
   </style>
@@ -1123,7 +1262,10 @@ FILE: index.html
           <div id="secMsgTitle" class="section-title">Messaggio</div>
           <div class="grid">
             <div class="full">
-              <label id="lblMessaggio" for="messaggio">Descrizione *</label>
+              <div class="msg-label-row">
+                <label id="lblMessaggio" for="messaggio">Descrizione *</label>
+                <button type="button" id="btnToggleMsgExpand" class="msg-expand-btn" onclick="toggleMessageExpand()">Espandi campo</button>
+              </div>
               <textarea id="messaggio" required placeholder="Scrivi qui il tuo messaggio..."></textarea>
             </div>
           </div>
@@ -1215,6 +1357,7 @@ FILE: index.html
     let currentLang = detectBrowserLanguage();
     let currentTipo = "PRIMO_CONTATTO";
     let openCubeId = null;
+    let isMsgExpanded = false;
 
     const i18n = {
       it: {
@@ -1232,6 +1375,8 @@ FILE: index.html
         apriElenco: "Apri elenco",
         vediAltre: "Vedi {k} altre",
         elencoCompleto: "Elenco completo categoria",
+        expandMsg: "Espandi campo",
+        restoreMsg: "Ripristina",
         info1Title: "Automazione CAD e Routine AutoLISP",
         info1Body: "Routine pronte o dedicate per ispezionare blocchi, gestire cartigli, velocizzare flussi tecnici e ridurre le operazioni ripetitive in ambiente CAD.",
         info2Title: "Licenze per Postazione e Sviluppo su Misura",
@@ -1316,6 +1461,8 @@ FILE: index.html
         apriElenco: "Open list",
         vediAltre: "See {k} more",
         elencoCompleto: "Full category list",
+        expandMsg: "Expand box",
+        restoreMsg: "Restore size",
         info1Title: "CAD Automation & AutoLISP Routines",
         info1Body: "Ready-to-use or tailored routines to inspect blocks, automate title blocks, speed up technical workflows, and reduce repetitive tasks.",
         info2Title: "Per-Seat Licenses & Custom Development",
@@ -1393,6 +1540,102 @@ FILE: index.html
       return (window.matchMedia && window.matchMedia("(pointer: coarse)").matches) || ("ontouchstart" in window);
     }
 
+    function autoResizeTextarea() {
+      const ta = document.getElementById("messaggio");
+      if (!ta) return;
+      if (document.body.classList.contains("is-mobile-layout")) {
+        ta.style.height = "auto";
+        ta.style.height = Math.max(156, ta.scrollHeight) + "px";
+      } else {
+        ta.style.height = "";
+      }
+    }
+
+    /* Calcola la dimensione ideale della cella sia su telefono che su desktop
+       tenendo conto della larghezza rimanente e dell'ingrandimento 1.5x delle facce */
+    function updateResponsiveLayout() {
+      const vw = Math.max(
+        document.documentElement.clientWidth || 0,
+        window.innerWidth || 0
+      );
+      const isMobile = vw <= 1024 || isTouchDevice();
+      document.body.classList.toggle("is-mobile-layout", isMobile);
+
+      const stageEl = document.getElementById("rcUnfoldStage");
+      const contentEl = document.querySelector(".content-col");
+
+      if (isMobile) {
+        setMessageExpanded(false);
+        const containerW = (stageEl && stageEl.clientWidth > 180)
+          ? stageEl.clientWidth
+          : Math.max(280, vw - 24);
+        /* Griglia 3x4: con ingrandimento touch 1.42x sulle celle laterali l'ingombro orizzontale è 3.42 * cella */
+        const computedCell = Math.max(104, Math.min(235, Math.floor((containerW - 14) / 3.44)));
+        document.documentElement.style.setProperty("--net-cell", computedCell + "px");
+        autoResizeTextarea();
+      } else {
+        const availableW = (stageEl && stageEl.clientWidth > 260)
+          ? stageEl.clientWidth
+          : (contentEl ? Math.max(420, contentEl.clientWidth - 150) : 520);
+        /* Con hover 1.5x sulle celle laterali (slot 2 e 5), l'ingombro orizzontale massimo è 3.5 * cella */
+        const desktopCell = Math.max(134, Math.min(210, Math.floor((availableW - 24) / 3.52)));
+        document.documentElement.style.setProperty("--net-cell", desktopCell + "px");
+        autoResizeTextarea();
+      }
+    }
+
+    window.addEventListener("resize", updateResponsiveLayout, { passive: true });
+    window.addEventListener("orientationchange", () => {
+      setTimeout(updateResponsiveLayout, 140);
+    }, { passive: true });
+
+    function setMessageExpanded(expand) {
+      const formCol = document.getElementById("formCol");
+      const btn = document.getElementById("btnToggleMsgExpand");
+      const dict = i18n[currentLang] || i18n.it;
+      if (document.body.classList.contains("is-mobile-layout")) {
+        isMsgExpanded = false;
+      } else {
+        isMsgExpanded = Boolean(expand);
+      }
+      if (formCol) formCol.classList.toggle("is-msg-expanded", isMsgExpanded);
+      if (btn) btn.textContent = isMsgExpanded ? dict.restoreMsg : dict.expandMsg;
+    }
+
+    function toggleMessageExpand() {
+      setMessageExpanded(!isMsgExpanded);
+      if (isMsgExpanded) {
+        document.getElementById("messaggio").focus();
+      }
+    }
+
+    const msgTextarea = document.getElementById("messaggio");
+    msgTextarea.addEventListener("input", autoResizeTextarea);
+    msgTextarea.addEventListener("focus", () => {
+      if (!document.body.classList.contains("is-mobile-layout")) {
+        setMessageExpanded(true);
+      } else {
+        autoResizeTextarea();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && isMsgExpanded) {
+        setMessageExpanded(false);
+        document.getElementById("messaggio").blur();
+      }
+    });
+
+    document.addEventListener("pointerdown", (e) => {
+      const card = e.target.closest(".rc-face-card");
+      if (!card) {
+        clearTouchZoom(null);
+      }
+      if (isMsgExpanded && !e.target.closest("#formCol")) {
+        setMessageExpanded(false);
+      }
+    });
+
     function clearTouchZoom(exceptCard) {
       document.querySelectorAll(".rc-face-card.is-touch-zoomed").forEach(c => {
         if (c !== exceptCard) c.classList.remove("is-touch-zoomed");
@@ -1401,13 +1644,6 @@ FILE: index.html
         document.activeElement.blur();
       }
     }
-
-    document.addEventListener("pointerdown", (e) => {
-      const card = e.target.closest(".rc-face-card");
-      if (!card) {
-        clearTouchZoom(null);
-      }
-    });
 
     function getCatSigla(cat) {
       if (cat.id === "AUTOCAD") return "CAD";
@@ -1419,6 +1655,7 @@ FILE: index.html
     function syncWorkspaceMode() {
       const isOpen = Boolean(openCubeId);
       document.getElementById("rcWorkspace").classList.toggle("is-unfolding", isOpen);
+      updateResponsiveLayout();
     }
 
     function buildCubeSvg(sigla, isOpen) {
@@ -1563,8 +1800,7 @@ FILE: index.html
           card.classList.add("is-settled");
         }, { once: true });
 
-        /* Ogni tocco su qualsiasi faccia chiude subito lo zoom delle altre */
-        card.addEventListener("click", (ev) => {
+        card.addEventListener("click", () => {
           if (!isTouchDevice()) return;
           const isLinkCard = Boolean(card.querySelector(".rc-face-link"));
           if (!isLinkCard) {
@@ -1664,6 +1900,7 @@ FILE: index.html
       stage.appendChild(ovPanel);
 
       requestAnimationFrame(() => {
+        updateResponsiveLayout();
         stage.classList.add("is-visible");
       });
     }
@@ -1754,6 +1991,9 @@ FILE: index.html
       document.getElementById("lblMailingList").innerHTML = dict.lblMailingList;
       document.getElementById("btnSubscribeQuick").innerHTML = dict.btnSubscribeQuick;
 
+      const expandBtn = document.getElementById("btnToggleMsgExpand");
+      if (expandBtn) expandBtn.textContent = isMsgExpanded ? dict.restoreMsg : dict.expandMsg;
+
       const btn = document.getElementById("submitBtn");
       if (!btn.disabled) btn.innerHTML = dict.btnSubmit;
 
@@ -1768,6 +2008,7 @@ FILE: index.html
 
       renderHomeCubes();
       renderHomeUnfoldStage();
+      autoResizeTextarea();
     }
 
     function setLanguage(lang) {
@@ -1887,6 +2128,7 @@ FILE: index.html
 
     async function submitForm(event) {
       event.preventDefault();
+      setMessageExpanded(false);
       hideFeedback();
       const dict = i18n[currentLang] || i18n.it;
 
@@ -1932,6 +2174,7 @@ FILE: index.html
         document.getElementById("tipo_soggetto").value = "Azienda";
         document.getElementById("consenso_mailing_list").checked = false;
         document.getElementById("mlQuickStatus").textContent = "";
+        autoResizeTextarea();
       } catch (err) {
         showFeedback("err", dict.msgSentErr + err.message);
       } finally {
@@ -1948,6 +2191,7 @@ FILE: index.html
         .replace(/"/g, "&quot;");
     }
 
+    updateResponsiveLayout();
     updateRequiredAttributes();
     syncWorkspaceMode();
     setLanguage(currentLang);
