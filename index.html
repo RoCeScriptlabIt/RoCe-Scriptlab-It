@@ -752,6 +752,16 @@ FILE: index.html
       overflow: visible !important;
     }
 
+    .legal-accent-title {
+      margin: 12px 0 4px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--accent);
+      height: auto !important;
+      max-height: none !important;
+      overflow: visible !important;
+    }
+
     .info-card p,
     .legal-card p {
       margin: 0 0 8px;
@@ -1311,6 +1321,10 @@ FILE: index.html
       font-size: 1.52rem;
     }
 
+    body.is-mobile-layout .legal-accent-title {
+      font-size: 1.38rem;
+    }
+
     body.is-mobile-layout .info-card p,
     body.is-mobile-layout .legal-card p {
       font-size: 1.28rem;
@@ -1525,6 +1539,13 @@ FILE: index.html
         <p id="privacyBody1">Titolare del trattamento: RoCe ScriptLab It (RoCe.ScriptLab.It@gmail.com). I dati inseriti nel modulo sono trattati per rispondere a richieste di contatto, assistenza, preventivi o licenze.</p>
         <p id="privacyBody2">Conservazione dati: le richieste senza ordine confermato vengono rimosse trascorsi 90 giorni solari. L'iscrizione alla mailing list &egrave; facoltativa e revocabile in qualsiasi momento: alla data successiva dello scadere dei 90 giorni dalla disiscrizione i dati verranno eliminati dalla banca dati di RoCe ScriptLab It.</p>
         <p id="cookieBody">Cookie Policy: questo sito utilizza esclusivamente cookie tecnici essenziali per il funzionamento e la lingua, senza cookie di profilazione; per informativa estesa su trattamento dati e cookie visita (premi su) Privacy &amp; Cookie Policy.</p>
+
+        <h3 id="reqTitle" class="legal-accent-title">Requisiti e Compatibilità</h3>
+        <p id="reqBody">Script sviluppati per operare in ambiente Windows e integrarsi con flussi di lavoro basati su software CAD e strumenti di produttività d'ufficio.</p>
+
+        <h3 id="trademarksTitle" class="legal-accent-title">Nota sui marchi</h3>
+        <p id="trademarksBody">Tutti i marchi, denominazioni commerciali e loghi citati appartengono ai rispettivi proprietari. I software/script presentati sono sviluppati in modo indipendente e non sono sponsorizzati, approvati o affiliati alle società produttrici delle piattaforme menzionate.</p>
+
         <div class="legal-links">
           <a href="privacy-cookies.html" id="linkExtendedPolicy">Informativa estesa Privacy &amp; Cookie</a>
           <a href="mailto:RoCe.ScriptLab.It@gmail.com" id="linkPrivacyMail">Contatta il Titolare: RoCe.ScriptLab.It@gmail.com</a>
@@ -1760,6 +1781,10 @@ FILE: index.html
         privacyBody1: "Titolare del trattamento: RoCe ScriptLab It (RoCe.ScriptLab.It@gmail.com). I dati inseriti nel modulo sono trattati per rispondere a richieste di contatto, assistenza, preventivi o licenze.",
         privacyBody2: "Conservazione dati: le richieste senza ordine confermato vengono rimosse trascorsi 90 giorni solari. L'iscrizione alla mailing list &egrave; facoltativa e revocabile in qualsiasi momento: alla data successiva dello scadere dei 90 giorni dalla disiscrizione i dati verranno eliminati dalla banca dati di RoCe ScriptLab It.",
         cookieBody: "Cookie Policy: questo sito utilizza esclusivamente cookie tecnici essenziali per il funzionamento e la lingua, senza cookie di profilazione; per informativa estesa su trattamento dati e cookie visita (premi su) Privacy & Cookie Policy.",
+        reqTitle: "Requisiti e Compatibilità",
+        reqBody: "Script sviluppati per operare in ambiente Windows e integrarsi con flussi di lavoro basati su software CAD e strumenti di produttività d'ufficio.",
+        trademarksTitle: "Nota sui marchi",
+        trademarksBody: "Tutti i marchi, denominazioni commerciali e loghi citati appartengono ai rispettivi proprietari. I software/script presentati sono sviluppati in modo indipendente e non sono sponsorizzati, approvati o affiliati alle società produttrici delle piattaforme menzionate.",
         linkExtendedPolicy: "Informativa estesa Privacy & Cookie",
         linkPrivacyMail: "Contatta il Titolare: RoCe.ScriptLab.It@gmail.com",
         btnReopenCookie: "Avviso Cookie",
@@ -1847,6 +1872,10 @@ FILE: index.html
         privacyBody1: "Data Controller: RoCe ScriptLab It (RoCe.ScriptLab.It@gmail.com). Data submitted through the form is processed to respond to contact, support, quotation, or license requests.",
         privacyBody2: "Data retention: inquiries without a confirmed order are removed after 90 solar days. Mailing list subscription is optional and revocable at any time: on the day following the expiry of 90 days from unsubscription, your data will be deleted from the RoCe ScriptLab It database.",
         cookieBody: "Cookie Policy: this website uses only essential technical cookies for operation and language, without profiling cookies; for extended information on data processing and cookies visit (click on) Privacy & Cookie Policy.",
+        reqTitle: "Requirements & Compatibility",
+        reqBody: "Scripts developed to run on Windows and integrate with workflows based on CAD software and office productivity tools.",
+        trademarksTitle: "Trademark Notice",
+        trademarksBody: "All trademarks, trade names, and logos mentioned belong to their respective owners. The software/scripts presented are independently developed and are not sponsored, endorsed by, or affiliated with the manufacturers of the mentioned platforms.",
         linkExtendedPolicy: "Extended Privacy & Cookie Policy",
         linkPrivacyMail: "Contact Data Controller: RoCe.ScriptLab.It@gmail.com",
         btnReopenCookie: "Cookie Notice",
@@ -1932,7 +1961,7 @@ FILE: index.html
     }
 
     function fitInfoCards() {
-      document.querySelectorAll(".info-card, .legal-card, .info-card p, .legal-card p, .info-card h2, .legal-card h2").forEach(el => {
+      document.querySelectorAll(".info-card, .legal-card, .info-card p, .legal-card p, .info-card h2, .legal-card h2, .legal-accent-title").forEach(el => {
         el.style.height = "auto";
         el.style.maxHeight = "none";
         el.style.overflow = "visible";
@@ -2414,6 +2443,10 @@ FILE: index.html
       document.getElementById("privacyBody1").innerHTML = dict.privacyBody1;
       document.getElementById("privacyBody2").innerHTML = dict.privacyBody2;
       document.getElementById("cookieBody").innerHTML = dict.cookieBody;
+      document.getElementById("reqTitle").innerHTML = dict.reqTitle;
+      document.getElementById("reqBody").innerHTML = dict.reqBody;
+      document.getElementById("trademarksTitle").innerHTML = dict.trademarksTitle;
+      document.getElementById("trademarksBody").innerHTML = dict.trademarksBody;
       document.getElementById("linkExtendedPolicy").innerHTML = dict.linkExtendedPolicy;
       document.getElementById("linkPrivacyMail").innerHTML = dict.linkPrivacyMail;
       document.getElementById("btnReopenCookie").textContent = dict.btnReopenCookie;
