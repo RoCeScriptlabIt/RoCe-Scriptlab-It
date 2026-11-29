@@ -1159,12 +1159,16 @@ FILE: index.html
       border-radius: 10px;
       padding: 12px 14px;
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
-      display: flex;
+      display: flex !important;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       font-size: 0.8rem;
       color: #e2e8f0;
+    }
+
+    .cookie-banner.is-hidden {
+      display: none !important;
     }
 
     .cookie-banner a {
@@ -2510,32 +2514,14 @@ FILE: index.html
     }
 
     function accettaCookieTecnici() {
-      try {
-        localStorage.setItem("roce_cookie_notice_ok", "1");
-      } catch (e) {}
-      document.getElementById("cookieBanner").style.display = "none";
+      const banner = document.getElementById("cookieBanner");
+      if (banner) banner.classList.add("is-hidden");
     }
 
     function riapriBannerCookie() {
-      try {
-        localStorage.removeItem("roce_cookie_notice_ok");
-      } catch (e) {}
-      document.getElementById("cookieBanner").style.display = "flex";
-    }
-
-    (function initCookieBanner() {
       const banner = document.getElementById("cookieBanner");
-      if (!banner) return;
-      try {
-        if (localStorage.getItem("roce_cookie_notice_ok") === "1") {
-          banner.style.display = "none";
-        } else {
-          banner.style.display = "flex";
-        }
-      } catch (e) {
-        banner.style.display = "flex";
-      }
-    })();
+      if (banner) banner.classList.remove("is-hidden");
+    }
 
     async function subscribeMailingListDirect() {
       const dict = i18n[currentLang] || i18n.it;
