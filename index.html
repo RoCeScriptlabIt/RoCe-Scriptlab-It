@@ -523,7 +523,6 @@ FILE: index.html
       transform: scale(1);
     }
 
-    /* Desktop: ingrandimento 1.75x al passaggio del mouse */
     @media (hover: hover) and (pointer: fine) {
       .rc-face-card.is-settled:hover {
         transform: scale(1.75);
@@ -534,7 +533,6 @@ FILE: index.html
       }
     }
 
-    /* Bottone Riduci: appare solo quando la scheda è ingrandita al centro su telefono/schermo ridotto */
     .rc-card-reduce-btn {
       display: none;
       position: absolute;
@@ -557,7 +555,6 @@ FILE: index.html
       color: #062033;
     }
 
-    /* Telefono / schermo ridotto: faccia ingrandita al centro con scala calcolata per orientamento */
     body.is-mobile-layout .rc-face-card.is-settled.is-touch-zoomed,
     body.is-narrow-layout .rc-face-card.is-settled.is-touch-zoomed {
       position: fixed !important;
@@ -578,7 +575,6 @@ FILE: index.html
       display: inline-block;
     }
 
-    /* Schermo verticale: bottone SOPRA la scheda */
     body.is-mobile-layout.is-portrait .rc-face-card.is-settled.is-touch-zoomed .rc-card-reduce-btn,
     body.is-narrow-layout.is-portrait .rc-face-card.is-settled.is-touch-zoomed .rc-card-reduce-btn {
       top: -18px;
@@ -588,7 +584,6 @@ FILE: index.html
       transform-origin: bottom right;
     }
 
-    /* Schermo orizzontale: bottone DI FIANCO alla scheda a destra */
     body.is-mobile-layout.is-landscape .rc-face-card.is-settled.is-touch-zoomed .rc-card-reduce-btn,
     body.is-narrow-layout.is-landscape .rc-face-card.is-settled.is-touch-zoomed .rc-card-reduce-btn {
       top: 50%;
@@ -719,7 +714,7 @@ FILE: index.html
     }
 
     /* =========================================================================
-       CONTENUTI DESCRITTIVI (ALTEZZA SEMPRE ADATTATA AL CONTENUTO), PRIVACY & FORM
+       CONTENUTI DESCRITTIVI, PRIVACY & FORM
        ========================================================================= */
     .info-card,
     .legal-card {
@@ -834,16 +829,20 @@ FILE: index.html
     }
 
     .tab-btn {
-      min-height: 36px;
-      padding: 7px 9px;
+      min-height: 40px;
+      padding: 6px 8px;
       background: var(--surface-2);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 7px;
       font-weight: 600;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
+      line-height: 1.2;
       text-align: center;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .tab-btn:hover { border-color: var(--accent); }
@@ -862,6 +861,10 @@ FILE: index.html
     }
 
     .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
       font-size: 0.69rem;
       text-transform: uppercase;
       letter-spacing: 0.06em;
@@ -873,6 +876,42 @@ FILE: index.html
     }
 
     .section-title:first-of-type { margin-top: 0; }
+
+    /* Fumetto discreto accanto al titolo Messaggio per indirizzare subito all'area testo */
+    .msg-bubble-btn {
+      appearance: none;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--accent);
+      background: rgba(56, 189, 248, 0.14);
+      color: #e0f2fe;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: none;
+      letter-spacing: 0;
+      cursor: pointer;
+      line-height: 1.2;
+      box-shadow: 0 2px 8px rgba(2, 6, 23, 0.45);
+    }
+
+    .msg-bubble-btn::after {
+      content: "";
+      position: absolute;
+      bottom: -4px;
+      left: 10px;
+      border-width: 4px 4px 0;
+      border-style: solid;
+      border-color: var(--accent) transparent transparent;
+    }
+
+    .msg-bubble-btn:hover {
+      background: var(--accent);
+      color: #062033;
+    }
 
     .grid {
       display: grid;
@@ -924,7 +963,6 @@ FILE: index.html
       width: 100%;
     }
 
-    /* Etichetta "Descrizione *" sfumata dentro l'area messaggio, sparisce quando si scrive */
     .msg-faded-label {
       position: absolute;
       top: 9px;
@@ -970,7 +1008,6 @@ FILE: index.html
       color: #062033;
     }
 
-    /* Backdrop e finestra modale centrata SOLO per la parte messaggio */
     .msg-backdrop {
       display: none;
       position: fixed;
@@ -1018,7 +1055,6 @@ FILE: index.html
       align-items: center;
     }
 
-    /* In orientamento orizzontale: modale compatto con pulsanti in colonna a lato */
     body.is-mobile-layout.is-landscape .msg-box-wrap.is-centered-modal .msg-modal-body {
       display: flex;
       gap: 10px;
@@ -1124,7 +1160,7 @@ FILE: index.html
     }
 
     textarea {
-      min-height: 120px;
+      min-height: 92px;
       resize: vertical;
       line-height: 1.45;
     }
@@ -1202,37 +1238,37 @@ FILE: index.html
     }
 
     /* =========================================================================
-       LAYOUT MOBILE / TELEFONO (CARATTERI GRANDI IN VERTICALE, MODALE ORIZZONTALE)
+       LAYOUT MOBILE / TELEFONO (CARATTERI RIDOTTI FUORI DALLE SCHEDE)
        ========================================================================= */
     body.is-mobile-layout .top-strip {
       position: static;
       height: auto;
-      padding: 10px 0;
+      padding: 8px 0;
     }
 
     body.is-mobile-layout .top-strip-inner {
       flex-wrap: wrap;
-      font-size: 1.15rem;
+      font-size: 1rem;
     }
 
     body.is-mobile-layout .rights-line { white-space: normal; }
-    body.is-mobile-layout .page-shell { padding: 16px 10px 92px; }
+    body.is-mobile-layout .page-shell { padding: 14px 10px 92px; }
     body.is-mobile-layout .content-col { margin-right: 0; }
 
     body.is-mobile-layout .maintenance-title {
-      font-size: 1.85rem;
+      font-size: 1.55rem;
     }
 
     body.is-mobile-layout .maintenance-sub {
-      font-size: 1.24rem;
+      font-size: 1.05rem;
     }
 
     body.is-mobile-layout .rc-showcase-title {
-      font-size: 1.85rem;
+      font-size: 1.55rem;
     }
 
     body.is-mobile-layout .rc-showcase-sub {
-      font-size: 1.24rem;
+      font-size: 1.05rem;
     }
 
     body.is-mobile-layout .rc-workspace,
@@ -1256,34 +1292,34 @@ FILE: index.html
     }
 
     body.is-mobile-layout .rc-grid-mid-prompt {
-      font-size: 1.38rem;
-      line-height: 1.32;
+      font-size: 1.15rem;
+      line-height: 1.3;
       padding: 6px 6px;
     }
 
     body.is-mobile-layout .rc-cube-scene,
     body.is-mobile-layout .rc-workspace.is-unfolding .rc-cube-scene {
-      width: 142px;
-      height: 142px;
+      width: 132px;
+      height: 132px;
     }
 
     body.is-mobile-layout .rc-cube-label,
     body.is-mobile-layout .rc-workspace.is-unfolding .rc-cube-label {
-      font-size: 1.32rem;
+      font-size: 1.12rem;
       max-width: none;
     }
 
     body.is-mobile-layout .rc-cube-sub,
     body.is-mobile-layout .rc-workspace.is-unfolding .rc-cube-sub {
-      font-size: 1.12rem;
+      font-size: 0.96rem;
     }
 
     body.is-mobile-layout .rc-workspace.is-unfolding .rc-unfold-stage {
       grid-column: 1 / -1;
       width: 100%;
       max-width: 100%;
-      min-height: 440px;
-      padding: 14px 0 22px;
+      min-height: 420px;
+      padding: 12px 0 20px;
     }
 
     body.is-mobile-layout .rc-stage-header {
@@ -1292,23 +1328,24 @@ FILE: index.html
     }
 
     body.is-mobile-layout .rc-stage-title {
-      font-size: 1.65rem;
+      font-size: 1.38rem;
     }
 
     body.is-mobile-layout .rc-stage-guide {
-      font-size: 1.24rem;
+      font-size: 1.05rem;
     }
 
     body.is-mobile-layout .rc-close-btn {
-      font-size: 1.2rem;
-      padding: 10px 16px;
+      font-size: 1.02rem;
+      padding: 8px 14px;
       text-align: center;
     }
 
     body.is-mobile-layout .rc-net-scroll {
-      padding: 24px 4px 28px;
+      padding: 22px 4px 26px;
     }
 
+    /* Dimensioni interne alle facce dello sviluppo invariate */
     body.is-mobile-layout .rc-face-caption,
     body.is-mobile-layout .rc-face-work,
     body.is-mobile-layout .rc-face-more-btn {
@@ -1318,21 +1355,21 @@ FILE: index.html
 
     body.is-mobile-layout .info-card h2,
     body.is-mobile-layout .legal-card h2 {
-      font-size: 1.52rem;
+      font-size: 1.28rem;
     }
 
     body.is-mobile-layout .legal-accent-title {
-      font-size: 1.38rem;
+      font-size: 1.16rem;
     }
 
     body.is-mobile-layout .info-card p,
     body.is-mobile-layout .legal-card p {
-      font-size: 1.28rem;
-      line-height: 1.58;
+      font-size: 1.08rem;
+      line-height: 1.52;
     }
 
     body.is-mobile-layout .legal-links {
-      font-size: 1.2rem;
+      font-size: 1.02rem;
     }
 
     body.is-mobile-layout .form-col {
@@ -1342,89 +1379,94 @@ FILE: index.html
       width: 100%;
       max-height: none;
       overflow-y: visible;
-      margin-top: 22px;
+      margin-top: 20px;
     }
 
     body.is-mobile-layout .tab-btn {
-      min-height: 50px;
-      padding: 10px 12px;
-      font-size: 1.2rem;
+      min-height: 44px;
+      padding: 8px 10px;
+      font-size: 1.02rem;
       text-align: center;
     }
 
     body.is-mobile-layout .tab-desc {
-      font-size: 1.2rem;
-      line-height: 1.5;
+      font-size: 1.02rem;
+      line-height: 1.45;
     }
 
     body.is-mobile-layout .section-title {
-      font-size: 1.12rem;
-      margin: 14px 0 8px;
+      font-size: 0.96rem;
+      margin: 12px 0 6px;
+    }
+
+    body.is-mobile-layout .msg-bubble-btn {
+      font-size: 0.9rem;
+      padding: 3px 9px;
     }
 
     body.is-mobile-layout label {
-      font-size: 1.28rem;
-      margin-bottom: 6px;
+      font-size: 1.08rem;
+      margin-bottom: 5px;
     }
 
     body.is-mobile-layout .msg-faded-label {
-      font-size: 1.24rem !important;
+      font-size: 1.05rem !important;
       top: 10px;
-      left: 13px;
+      left: 12px;
     }
 
     body.is-mobile-layout .msg-reduce-btn,
     body.is-mobile-layout .msg-modal-submit .submit-btn.msg-modal-send-compact {
-      font-size: 1.12rem;
-      padding: 7px 13px;
+      font-size: 0.98rem;
+      padding: 6px 12px;
       text-align: center;
     }
 
     body.is-mobile-layout .grid,
     body.is-mobile-layout .tab-fields.active {
-      gap: 12px;
+      gap: 10px;
     }
 
     body.is-mobile-layout input,
     body.is-mobile-layout select,
     body.is-mobile-layout textarea {
-      font-size: 1.28rem;
-      line-height: 1.52;
-      padding: 12px 13px;
-      min-height: 52px;
+      font-size: 1.08rem;
+      line-height: 1.48;
+      padding: 10px 12px;
+      min-height: 46px;
     }
 
     body.is-mobile-layout .msg-editor-shell textarea#messaggio {
-      padding-top: 38px;
+      padding-top: 34px;
     }
 
     body.is-mobile-layout .msg-box-wrap.is-centered-modal textarea#messaggio {
-      padding-top: 40px;
-      font-size: 1.32rem;
-      line-height: 1.54;
+      padding-top: 36px;
+      font-size: 1.12rem;
+      line-height: 1.5;
     }
 
     body.is-mobile-layout .checkbox-label {
-      font-size: 1.16rem;
-      line-height: 1.48;
+      font-size: 1rem;
+      line-height: 1.42;
     }
 
     body.is-mobile-layout .ml-sub-btn {
-      min-height: 48px;
-      font-size: 1.18rem;
-      padding: 8px 16px;
+      min-height: 42px;
+      font-size: 1rem;
+      padding: 7px 14px;
       text-align: center;
     }
 
     body.is-mobile-layout textarea#messaggio {
-      min-height: 165px;
+      min-height: 125px;
       overflow-y: auto;
     }
 
     body.is-mobile-layout .submit-btn {
-      min-height: 52px;
-      font-size: 1.24rem;
-      padding: 12px 16px;
+      min-height: 46px;
+      font-size: 1.06rem;
+      padding: 10px 14px;
       text-align: center;
     }
 
@@ -1438,12 +1480,12 @@ FILE: index.html
       z-index: 220;
       flex-direction: column;
       align-items: stretch;
-      font-size: 1.14rem;
+      font-size: 0.98rem;
     }
 
     body.is-mobile-layout .cookie-btn {
-      min-height: 46px;
-      font-size: 1.16rem;
+      min-height: 40px;
+      font-size: 1rem;
       text-align: center;
     }
 
@@ -1557,9 +1599,9 @@ FILE: index.html
     <aside id="formCol" class="form-col" aria-label="Modulo richieste">
       <section class="card">
         <nav class="tabs" aria-label="Request sections">
-          <button type="button" class="tab-btn active" data-tab="PRIMO_CONTATTO" onclick="selectTab(this)" id="tab_PRIMO_CONTATTO">Primo contatto</button>
-          <button type="button" class="tab-btn" data-tab="ASSISTENZA" onclick="selectTab(this)" id="tab_ASSISTENZA">Assistenza</button>
+          <button type="button" class="tab-btn active" data-tab="PRIMO_CONTATTO" onclick="selectTab(this)" id="tab_PRIMO_CONTATTO">Primo<br>contatto</button>
           <button type="button" class="tab-btn" data-tab="SVILUPPO_PERSONALIZZATO" onclick="selectTab(this)" id="tab_SVILUPPO_PERSONALIZZATO">Sviluppo personalizzato</button>
+          <button type="button" class="tab-btn" data-tab="ASSISTENZA" onclick="selectTab(this)" id="tab_ASSISTENZA">Assistenza</button>
           <button type="button" class="tab-btn" data-tab="LICENZA" onclick="selectTab(this)" id="tab_LICENZA">Licenza</button>
         </nav>
 
@@ -1567,6 +1609,17 @@ FILE: index.html
 
         <form id="roceForm" onsubmit="submitForm(event)">
           <div id="secTabTitle" class="section-title">Dettagli Categoria</div>
+
+          <div class="full">
+            <label id="lblCategoriaObbligatoria" for="categoria_richiesta">Categoria richiesta (obbligatoria) *</label>
+            <select id="categoria_richiesta" required onchange="onCategorySelectChange(this.value)">
+              <option value="" id="optCatPlaceholder">-- Seleziona categoria --</option>
+              <option value="PRIMO_CONTATTO" id="optCatPrimo">Primo contatto</option>
+              <option value="SVILUPPO_PERSONALIZZATO" id="optCatSviluppo">Sviluppo personalizzato</option>
+              <option value="ASSISTENZA" id="optCatAssistenza">Assistenza</option>
+              <option value="LICENZA" id="optCatLicenza">Licenza</option>
+            </select>
+          </div>
 
           <div id="fields_PRIMO_CONTATTO" class="tab-fields active">
             <div class="full">
@@ -1604,6 +1657,27 @@ FILE: index.html
             <div>
               <label id="lblNumPostazioni" for="num_postazioni">Numero Postazioni / PC *</label>
               <input type="number" id="num_postazioni" value="1" min="1">
+            </div>
+          </div>
+
+          <div id="secMsgTitle" class="section-title">
+            <span id="secMsgLabel">Messaggio</span>
+            <button type="button" id="msgBubbleBtn" class="msg-bubble-btn" onclick="openMessageBoxQuick()">Scrivi qui</button>
+          </div>
+          <div id="msgAnchor">
+            <div id="msgBoxWrap" class="grid msg-box-wrap">
+              <div class="full msg-modal-body">
+                <div id="msgEditorShell" class="msg-editor-shell">
+                  <label id="lblMessaggio" class="msg-faded-label" for="messaggio">Descrizione *</label>
+                  <textarea id="messaggio" required placeholder="Scrivi qui il tuo messaggio..."></textarea>
+                </div>
+                <div class="msg-top-bar">
+                  <button type="button" id="btnReduceMsgModal" class="msg-reduce-btn" onclick="closeMessageModalOnly()">Riduci</button>
+                  <div class="msg-modal-submit">
+                    <button type="submit" id="submitBtnModal" class="submit-btn msg-modal-send-compact">Invia Richiesta</button>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -1646,24 +1720,6 @@ FILE: index.html
             </div>
           </div>
 
-          <div id="secMsgTitle" class="section-title">Messaggio</div>
-          <div id="msgAnchor">
-            <div id="msgBoxWrap" class="grid msg-box-wrap">
-              <div class="full msg-modal-body">
-                <div id="msgEditorShell" class="msg-editor-shell">
-                  <label id="lblMessaggio" class="msg-faded-label" for="messaggio">Descrizione *</label>
-                  <textarea id="messaggio" required placeholder="Scrivi qui il tuo messaggio..."></textarea>
-                </div>
-                <div class="msg-top-bar">
-                  <button type="button" id="btnReduceMsgModal" class="msg-reduce-btn" onclick="closeMessageModalOnly()">Riduci</button>
-                  <div class="msg-modal-submit">
-                    <button type="submit" id="submitBtnModal" class="submit-btn msg-modal-send-compact">Invia Richiesta</button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
           <button type="submit" id="submitBtn" class="submit-btn">Invia Richiesta</button>
           <div id="feedback" class="feedback" role="status"></div>
         </form>
@@ -1687,7 +1743,7 @@ FILE: index.html
     const FALLBACK_CATEGORIE = [
       { id: "AUTOCAD", it: "AutoCAD", en: "AutoCAD", sigla: "CAD" },
       { id: "OFFICE", it: "Office", en: "Office", sigla: "OFF" },
-      { id: "MODELLI_EW", it: "Modelli Excel e Word", en: "Excel & Word Templates", sigla: "XLS" },
+      { id: "MODELLI_EW", it: "Modelli Excel e Word", en: "Excel & Word Templates", sigla: "MOD" },
       { id: "ALTRI", it: "Altri programmi", en: "Other Software", sigla: "APP" }
     ];
 
@@ -1763,7 +1819,7 @@ FILE: index.html
         mainTitle: "Routine per Automazione CAD, Office e Sviluppo su Misura",
         mainSubtitle: "",
         stageFaceGuide: "Passa su una faccia (o toccala su telefono) per ingrandirla, e premila di nuovo per aprire la scheda.",
-        midGridPrompt: "Premi per sviluppare\nil cubo di interesse",
+        midGridPrompt: "Premi per svolgere\nil cubo di interesse",
         closeCube: "Avvolgi sviluppo",
         reduceLabel: "Riduci",
         activeHint: "Aperto",
@@ -1791,6 +1847,10 @@ FILE: index.html
         cookieBannerText: "Questo sito utilizza esclusivamente cookie tecnici essenziali per il funzionamento e la lingua, senza cookie di profilazione; per informativa estesa su trattamento dati e cookie visita (premi su)",
         cookieBannerLink: "Privacy & Cookie Policy",
         secTabTitle: "Dettagli Categoria",
+        lblCategoriaObbligatoria: "Categoria richiesta (obbligatoria) *",
+        optCatPlaceholder: "-- Seleziona categoria --",
+        msgBubbleLabel: "Scrivi qui",
+        msgMissingCategory: "Seleziona prima una categoria obbligatoria per classificare correttamente la richiesta.",
         secSenderTitle: "Dati dello Scrivente",
         secMsgTitle: "Messaggio",
         lblOggetto: "Oggetto / Argomento *",
@@ -1824,19 +1884,19 @@ FILE: index.html
         msgSentErr: "Errore durante l'invio: ",
         tabs: {
           PRIMO_CONTATTO: {
-            label: "Primo contatto",
+            label: "Primo<br>contatto",
             desc: "Scrivici per un primo contatto, chiarimenti o informazioni generali sulle routine CAD.",
             msgPh: "Scrivi qui la tua richiesta o domanda..."
-          },
-          ASSISTENZA: {
-            label: "Assistenza",
-            desc: "Inserisci il numero/chiave licenza: il sistema collegher&agrave; automaticamente il nome dello script alla tua richiesta.",
-            msgPh: "Descrivi il comportamento riscontrato, eventuali messaggi di errore o aggiornamenti richiesti..."
           },
           SVILUPPO_PERSONALIZZATO: {
             label: "Sviluppo personalizzato",
             desc: "Richiedi una routine o un'automazione su misura indicando ambito e tipologia di diritti.",
             msgPh: "Descrivi input, output atteso, flusso di lavoro e tempistiche desiderate..."
+          },
+          ASSISTENZA: {
+            label: "Assistenza",
+            desc: "Inserisci il numero/chiave licenza: il sistema collegher&agrave; automaticamente il nome dello script alla tua richiesta.",
+            msgPh: "Descrivi il comportamento riscontrato, eventuali messaggi di errore o aggiornamenti richiesti..."
           },
           LICENZA: {
             label: "Licenza",
@@ -1882,6 +1942,10 @@ FILE: index.html
         cookieBannerText: "This website uses only essential technical cookies for operation and language, without profiling cookies; for extended information on data processing and cookies visit (click on)",
         cookieBannerLink: "Privacy & Cookie Policy",
         secTabTitle: "Request Details",
+        lblCategoriaObbligatoria: "Required request category *",
+        optCatPlaceholder: "-- Select category --",
+        msgBubbleLabel: "Write here",
+        msgMissingCategory: "Please select a required category first so your request is classified properly.",
         secSenderTitle: "Sender Information",
         secMsgTitle: "Message",
         lblOggetto: "Subject / Topic *",
@@ -1915,19 +1979,19 @@ FILE: index.html
         msgSentErr: "Error while sending: ",
         tabs: {
           PRIMO_CONTATTO: {
-            label: "First contact",
+            label: "First<br>contact",
             desc: "Reach out for an initial inquiry, questions, or general details about our CAD routines.",
             msgPh: "Write your inquiry or message here..."
-          },
-          ASSISTENZA: {
-            label: "Support",
-            desc: "Enter your license number/key: the system will automatically link the script name to your request.",
-            msgPh: "Describe the observed behavior, error messages, or update needed..."
           },
           SVILUPPO_PERSONALIZZATO: {
             label: "Custom development",
             desc: "Request a tailored routine or workflow automation specifying scope and copyright option.",
             msgPh: "Describe inputs, expected outputs, workflow, and desired timeline..."
+          },
+          ASSISTENZA: {
+            label: "Support",
+            desc: "Enter your license number/key: the system will automatically link the script name to your request.",
+            msgPh: "Describe the observed behavior, error messages, or update needed..."
           },
           LICENZA: {
             label: "License",
@@ -1958,6 +2022,10 @@ FILE: index.html
       const shell = document.getElementById("msgEditorShell");
       if (!ta || !shell) return;
       shell.classList.toggle("has-text", ta.value.trim().length > 0);
+    }
+
+    function openMessageBoxQuick() {
+      setMessageExpanded(true, true);
     }
 
     function fitInfoCards() {
@@ -1996,7 +2064,6 @@ FILE: index.html
         const computedCell = Math.max(96, Math.min(220, Math.floor((containerW - 12) / 3.15)));
         document.documentElement.style.setProperty("--net-cell", computedCell + "px");
 
-        /* Scala ingrandimento scheda centrata in base all'orientamento */
         const maxZoomW = (vw - 12) / Math.max(80, computedCell);
         const maxZoomH = portrait
           ? (vh - 76) / Math.max(80, computedCell)
@@ -2006,7 +2073,6 @@ FILE: index.html
           : Math.max(1.45, Math.min(1.95, Math.min(maxZoomW * 0.82, maxZoomH)));
         document.documentElement.style.setProperty("--mobile-zoom", targetZoom.toFixed(2));
 
-        /* Dimensioni larghezza/altezza del pannello messaggio in base all'orientamento */
         if (portrait) {
           document.documentElement.style.setProperty("--msg-modal-w", Math.min(vw - 16, 560) + "px");
           document.documentElement.style.setProperty("--msg-modal-ta-h", Math.max(250, Math.min(400, Math.floor(vh * 0.42))) + "px");
@@ -2034,7 +2100,6 @@ FILE: index.html
       setTimeout(updateResponsiveLayout, 140);
     }, { passive: true });
 
-    /* Sposta il box messaggio fuori da .form-col quando espanso così resta sempre nitido */
     function syncMessageModalState() {
       const wrap = document.getElementById("msgBoxWrap");
       const anchor = document.getElementById("msgAnchor");
@@ -2110,7 +2175,7 @@ FILE: index.html
     function getCatSigla(cat) {
       if (cat.id === "AUTOCAD") return "CAD";
       if (cat.id === "OFFICE") return "OFF";
-      if (cat.id === "MODELLI_EW") return "XLS";
+      if (cat.id === "MODELLI_EW") return "MOD";
       return "APP";
     }
 
@@ -2413,11 +2478,39 @@ FILE: index.html
     }
 
     function updateRequiredAttributes() {
+      const catSelect = document.getElementById("categoria_richiesta");
+      if (catSelect) catSelect.required = true;
       document.getElementById("oggetto_contatto").required = (currentTipo === "PRIMO_CONTATTO");
       document.getElementById("chiave_licenza").required = (currentTipo === "ASSISTENZA");
       document.getElementById("ambito").required = (currentTipo === "SVILUPPO_PERSONALIZZATO");
       document.getElementById("script_richiesto").required = (currentTipo === "LICENZA");
       document.getElementById("num_postazioni").required = (currentTipo === "LICENZA");
+    }
+
+    function syncCategoryVisualState() {
+      const catSelect = document.getElementById("categoria_richiesta");
+      const selectedCat = catSelect ? catSelect.value : "";
+
+      document.querySelectorAll(".tab-btn").forEach(b => {
+        b.classList.toggle("active", Boolean(selectedCat) && b.dataset.tab === selectedCat);
+      });
+
+      document.querySelectorAll(".tab-fields").forEach(el => el.classList.remove("active"));
+      if (selectedCat) {
+        currentTipo = selectedCat;
+        const activeBox = document.getElementById("fields_" + selectedCat);
+        if (activeBox) activeBox.classList.add("active");
+      }
+      updateRequiredAttributes();
+    }
+
+    function onCategorySelectChange(val) {
+      if (val) {
+        currentTipo = val;
+      }
+      syncCategoryVisualState();
+      hideFeedback();
+      applyTranslations();
     }
 
     function applyTranslations() {
@@ -2455,8 +2548,15 @@ FILE: index.html
         dict.cookieBannerText + ' <a href="privacy-cookies.html" id="cookieBannerLink">' + dict.cookieBannerLink + "</a>.";
 
       document.getElementById("secTabTitle").innerHTML = dict.secTabTitle;
+      document.getElementById("lblCategoriaObbligatoria").innerHTML = dict.lblCategoriaObbligatoria;
+      document.getElementById("optCatPlaceholder").innerHTML = dict.optCatPlaceholder;
+      document.getElementById("optCatPrimo").innerHTML = dict.tabs.PRIMO_CONTATTO.label.replace(/<br>/gi, " ");
+      document.getElementById("optCatSviluppo").innerHTML = dict.tabs.SVILUPPO_PERSONALIZZATO.label.replace(/<br>/gi, " ");
+      document.getElementById("optCatAssistenza").innerHTML = dict.tabs.ASSISTENZA.label.replace(/<br>/gi, " ");
+      document.getElementById("optCatLicenza").innerHTML = dict.tabs.LICENZA.label.replace(/<br>/gi, " ");
       document.getElementById("secSenderTitle").innerHTML = dict.secSenderTitle;
-      document.getElementById("secMsgTitle").innerHTML = dict.secMsgTitle;
+      document.getElementById("secMsgLabel").innerHTML = dict.secMsgTitle;
+      document.getElementById("msgBubbleBtn").textContent = dict.msgBubbleLabel;
 
       document.getElementById("lblOggetto").innerHTML = dict.lblOggetto;
       document.getElementById("oggetto_contatto").placeholder = dict.phOggetto;
@@ -2521,15 +2621,12 @@ FILE: index.html
     }
 
     function selectTab(btn) {
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      currentTipo = btn.dataset.tab;
+      const clickedTipo = btn.dataset.tab;
+      currentTipo = clickedTipo;
+      const catSelect = document.getElementById("categoria_richiesta");
+      if (catSelect) catSelect.value = clickedTipo;
 
-      document.querySelectorAll(".tab-fields").forEach(el => el.classList.remove("active"));
-      const activeBox = document.getElementById("fields_" + currentTipo);
-      if (activeBox) activeBox.classList.add("active");
-
-      updateRequiredAttributes();
+      syncCategoryVisualState();
       hideFeedback();
       applyTranslations();
     }
@@ -2624,6 +2721,15 @@ FILE: index.html
       hideFeedback();
       const dict = i18n[currentLang] || i18n.it;
 
+      const catSelect = document.getElementById("categoria_richiesta");
+      const selectedCat = catSelect ? catSelect.value.trim() : "";
+      if (!selectedCat) {
+        showFeedback("err", dict.msgMissingCategory);
+        if (catSelect) catSelect.focus();
+        return;
+      }
+      currentTipo = selectedCat;
+
       const messaggio = document.getElementById("messaggio").value.trim();
 
       if (!WEB_APP_URL || !WEB_APP_URL.startsWith("https://script.google.com/macros/s/")) {
@@ -2668,9 +2774,11 @@ FILE: index.html
 
         showFeedback("ok", dict.msgSentOk);
         document.getElementById("roceForm").reset();
+        document.getElementById("categoria_richiesta").value = "";
         document.getElementById("tipo_soggetto").value = "Azienda";
         document.getElementById("consenso_mailing_list").checked = false;
         document.getElementById("mlQuickStatus").textContent = "";
+        syncCategoryVisualState();
         syncFadedMessageLabel();
       } catch (err) {
         showFeedback("err", dict.msgSentErr + err.message);
@@ -2693,7 +2801,7 @@ FILE: index.html
     }
 
     updateResponsiveLayout();
-    updateRequiredAttributes();
+    syncCategoryVisualState();
     syncWorkspaceMode();
     setLanguage(currentLang);
   </script>
