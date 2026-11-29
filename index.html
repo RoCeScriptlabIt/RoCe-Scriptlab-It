@@ -36,7 +36,7 @@ FILE: index.html
       --header-h: 46px;
       --form-w: 312px;
       --net-cell: 142px;
-      --mobile-zoom: 2.4;
+      --mobile-zoom: 2.55;
       --msg-modal-w: min(640px, calc(100vw - 24px));
       --msg-modal-ta-h: 240px;
     }
@@ -48,11 +48,15 @@ FILE: index.html
       padding: 0;
       width: 100%;
       max-width: 100%;
-      overflow-x: hidden;
+      overflow-x: clip;
       font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.45;
+    }
+
+    button {
+      text-align: center;
     }
 
     .top-strip {
@@ -119,6 +123,7 @@ FILE: index.html
       color: var(--muted);
       font-size: 11px;
       font-weight: 700;
+      text-align: center;
       cursor: pointer;
     }
 
@@ -130,7 +135,7 @@ FILE: index.html
     .page-shell {
       max-width: 1380px;
       margin: 0 auto;
-      padding: calc(var(--header-h) + 18px) 20px 96px;
+      padding: calc(var(--header-h) + 18px) 20px 110px;
     }
 
     .content-col {
@@ -220,10 +225,28 @@ FILE: index.html
       margin: 0 auto;
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px 14px;
+      gap: 14px 14px;
       justify-items: center;
       padding: 6px 0;
       transition: padding-top 0.3s ease;
+    }
+
+    .rc-grid-mid-prompt {
+      grid-column: 1 / -1;
+      width: 100%;
+      text-align: center;
+      color: var(--accent);
+      font-size: 1.05rem;
+      font-weight: 800;
+      line-height: 1.3;
+      letter-spacing: 0.02em;
+      padding: 4px 8px;
+      white-space: pre-line;
+      text-shadow: 0 0 12px rgba(56, 189, 248, 0.52);
+    }
+
+    .rc-workspace.is-unfolding .rc-grid-mid-prompt {
+      display: none;
     }
 
     .rc-workspace.is-unfolding {
@@ -231,15 +254,20 @@ FILE: index.html
       gap: 14px;
       margin-top: 28px;
       justify-items: stretch;
+      align-items: start;
     }
 
     .rc-workspace.is-unfolding .rc-cubes-col {
+      position: sticky;
+      top: calc(var(--header-h) + 20px);
+      align-self: start;
       grid-column: 1;
       max-width: none;
       grid-template-columns: 1fr;
-      gap: 14px;
+      gap: 12px;
       justify-items: center;
-      padding: 44px 0 0;
+      padding: 8px 0 0;
+      z-index: 35;
     }
 
     .rc-cube-trigger {
@@ -257,8 +285,11 @@ FILE: index.html
       transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .rc-cube-trigger:hover {
+    .rc-cube-trigger:hover,
+    .rc-cube-trigger:active,
+    .rc-cube-trigger:focus-visible {
       transform: translateY(-3px);
+      outline: none;
     }
 
     .rc-cube-trigger.is-active {
@@ -276,8 +307,8 @@ FILE: index.html
     }
 
     .rc-workspace.is-unfolding .rc-cube-scene {
-      width: 96px;
-      height: 96px;
+      width: 92px;
+      height: 92px;
     }
 
     .rc-cube-svg {
@@ -287,13 +318,16 @@ FILE: index.html
       transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease;
     }
 
-    .rc-cube-trigger:hover .rc-cube-svg {
-      transform: scale(1.06);
+    .rc-cube-trigger:hover .rc-cube-svg,
+    .rc-cube-trigger:active .rc-cube-svg,
+    .rc-cube-trigger:focus-visible .rc-cube-svg {
+      transform: scale(1.1);
+      filter: drop-shadow(0 0 14px rgba(56, 189, 248, 0.92));
     }
 
     .rc-cube-trigger.is-active .rc-cube-svg {
       transform: scale(1.08);
-      filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.72));
+      filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.82));
     }
 
     .rc-cube-label {
@@ -301,7 +335,15 @@ FILE: index.html
       font-weight: 800;
       color: var(--text);
       line-height: 1.2;
-      transition: color 0.2s ease;
+      text-align: center;
+      transition: color 0.2s ease, text-shadow 0.2s ease;
+    }
+
+    .rc-cube-trigger:hover .rc-cube-label,
+    .rc-cube-trigger:active .rc-cube-label,
+    .rc-cube-trigger:focus-visible .rc-cube-label {
+      color: var(--accent);
+      text-shadow: 0 0 10px rgba(56, 189, 248, 0.65);
     }
 
     .rc-workspace.is-unfolding .rc-cube-label {
@@ -317,8 +359,9 @@ FILE: index.html
 
     .rc-cube-sub {
       font-size: 0.68rem;
-      color: var(--muted);
-      font-weight: 600;
+      color: var(--accent);
+      font-weight: 700;
+      text-align: center;
     }
 
     .rc-workspace.is-unfolding .rc-cube-sub {
@@ -340,7 +383,7 @@ FILE: index.html
       background: transparent;
       border: none;
       box-shadow: none;
-      padding: 18px 4px 24px;
+      padding: 8px 4px 24px;
       min-height: 520px;
       opacity: 0;
       transform: translateY(8px) scale(0.985);
@@ -358,20 +401,38 @@ FILE: index.html
     }
 
     .rc-stage-header {
+      position: sticky;
+      top: calc(var(--header-h) + 8px);
+      z-index: 40;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
       flex-wrap: wrap;
-      padding-bottom: 10px;
+      padding: 8px 12px;
       margin-bottom: 14px;
-      border-bottom: 1px solid var(--border);
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 20px rgba(2, 6, 23, 0.45);
     }
 
     .rc-stage-title {
       margin: 0;
       font-size: 1.15rem;
       color: var(--text);
+    }
+
+    .rc-stage-guide {
+      flex: 1 1 220px;
+      margin: 0;
+      color: var(--accent);
+      font-size: 0.9rem;
+      font-weight: 800;
+      line-height: 1.25;
+      text-align: center;
+      text-shadow: 0 0 12px rgba(56, 189, 248, 0.52);
     }
 
     .rc-stage-actions {
@@ -387,11 +448,12 @@ FILE: index.html
       border-radius: 8px;
       border: 1px solid var(--accent);
       background: var(--surface);
-      color: var(--text);
+      color: var(--accent);
       font-size: 0.84rem;
-      font-weight: 700;
-      text-align: left;
+      font-weight: 800;
+      text-align: center;
       cursor: pointer;
+      box-shadow: 0 4px 12px rgba(2, 6, 23, 0.55);
     }
 
     .rc-close-btn:hover {
@@ -472,25 +534,32 @@ FILE: index.html
       }
     }
 
-    /* Bottone Riduci: su telefono appare solo quando la scheda è ingrandita al centro */
+    /* Bottone Riduci: appare solo quando la scheda è ingrandita al centro su telefono/schermo ridotto */
     .rc-card-reduce-btn {
       display: none;
       position: absolute;
       z-index: 10;
       padding: 4px 10px;
       border-radius: 6px;
-      border: 1px solid #f59e0b;
-      background: #0b1220;
-      color: #fde68a;
-      font-size: 0.92rem;
-      font-weight: 800;
+      border: 1px solid var(--accent);
+      background: var(--surface-2);
+      color: var(--accent);
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-align: center;
       cursor: pointer;
       white-space: nowrap;
       box-shadow: 0 6px 14px rgba(0, 0, 0, 0.65);
     }
 
-    /* Telefono: faccia ingrandita al centro con scala calcolata per orientamento */
-    body.is-mobile-layout .rc-face-card.is-settled.is-touch-zoomed {
+    .rc-card-reduce-btn:hover {
+      background: var(--accent);
+      color: #062033;
+    }
+
+    /* Telefono / schermo ridotto: faccia ingrandita al centro con scala calcolata per orientamento */
+    body.is-mobile-layout .rc-face-card.is-settled.is-touch-zoomed,
+    body.is-narrow-layout .rc-face-card.is-settled.is-touch-zoomed {
       position: fixed !important;
       left: 50% !important;
       top: 50% !important;
@@ -504,12 +573,14 @@ FILE: index.html
       overflow: visible;
     }
 
-    body.is-mobile-layout .rc-face-card.is-settled.is-touch-zoomed .rc-card-reduce-btn {
+    body.is-mobile-layout .rc-face-card.is-settled.is-touch-zoomed .rc-card-reduce-btn,
+    body.is-narrow-layout .rc-face-card.is-settled.is-touch-zoomed .rc-card-reduce-btn {
       display: inline-block;
     }
 
     /* Schermo verticale: bottone SOPRA la scheda */
-    body.is-mobile-layout.is-portrait .rc-face-card.is-settled.is-touch-zoomed .rc-card-reduce-btn {
+    body.is-mobile-layout.is-portrait .rc-face-card.is-settled.is-touch-zoomed .rc-card-reduce-btn,
+    body.is-narrow-layout.is-portrait .rc-face-card.is-settled.is-touch-zoomed .rc-card-reduce-btn {
       top: -18px;
       right: 0;
       left: auto;
@@ -518,7 +589,8 @@ FILE: index.html
     }
 
     /* Schermo orizzontale: bottone DI FIANCO alla scheda a destra */
-    body.is-mobile-layout.is-landscape .rc-face-card.is-settled.is-touch-zoomed .rc-card-reduce-btn {
+    body.is-mobile-layout.is-landscape .rc-face-card.is-settled.is-touch-zoomed .rc-card-reduce-btn,
+    body.is-narrow-layout.is-landscape .rc-face-card.is-settled.is-touch-zoomed .rc-card-reduce-btn {
       top: 50%;
       left: calc(100% + 6px);
       right: auto;
@@ -695,6 +767,7 @@ FILE: index.html
     .legal-links {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       gap: 16px;
       margin-top: 10px;
       font-size: 0.86rem;
@@ -707,6 +780,23 @@ FILE: index.html
     }
 
     .legal-links a:hover { text-decoration: underline; }
+
+    .cookie-reopen-btn {
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--accent);
+      background: var(--surface-2);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .cookie-reopen-btn:hover {
+      background: var(--accent);
+      color: #062033;
+    }
 
     .form-col {
       position: fixed;
@@ -742,7 +832,7 @@ FILE: index.html
       border-radius: 7px;
       font-weight: 600;
       font-size: 0.8rem;
-      text-align: left;
+      text-align: center;
       cursor: pointer;
     }
 
@@ -800,7 +890,8 @@ FILE: index.html
       margin-bottom: 6px;
     }
 
-    .msg-expand-btn {
+    .msg-reduce-btn {
+      display: none;
       padding: 4px 10px;
       border-radius: 6px;
       border: 1px solid var(--accent);
@@ -808,31 +899,14 @@ FILE: index.html
       color: var(--accent);
       font-size: 0.76rem;
       font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .msg-expand-btn:hover {
-      background: var(--accent);
-      color: #062033;
-    }
-
-    .msg-reduce-btn {
-      display: none;
-      padding: 4px 10px;
-      border-radius: 6px;
-      border: 1px solid #f59e0b;
-      background: var(--surface-2);
-      color: #fde68a;
-      font-size: 0.76rem;
-      font-weight: 700;
+      text-align: center;
       cursor: pointer;
       white-space: nowrap;
     }
 
     .msg-reduce-btn:hover {
-      background: #f59e0b;
-      color: #0f172a;
+      background: var(--accent);
+      color: #062033;
     }
 
     .msg-editor-shell {
@@ -864,14 +938,26 @@ FILE: index.html
 
     .msg-modal-submit {
       display: none;
-      margin-top: 10px;
     }
 
-    .msg-modal-actions-col {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-top: 10px;
+    .msg-modal-submit .submit-btn.msg-modal-send-compact {
+      margin-top: 0;
+      min-height: 0;
+      width: auto;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--accent);
+      background: var(--surface-2);
+      color: var(--accent);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .msg-modal-submit .submit-btn.msg-modal-send-compact:hover {
+      background: var(--accent);
+      color: #062033;
     }
 
     /* Backdrop e finestra modale centrata SOLO per la parte messaggio */
@@ -918,12 +1004,8 @@ FILE: index.html
     }
 
     .msg-box-wrap.is-centered-modal .msg-modal-submit {
-      display: block;
-      margin-top: 0;
-    }
-
-    .msg-box-wrap.is-centered-modal .msg-modal-submit .submit-btn {
-      margin-top: 0;
+      display: inline-flex;
+      align-items: center;
     }
 
     /* In orientamento orizzontale: modale compatto con pulsanti in colonna a lato */
@@ -948,7 +1030,12 @@ FILE: index.html
     }
 
     body.is-mobile-layout.is-landscape .msg-box-wrap.is-centered-modal .msg-modal-submit {
+      display: block;
       margin-top: auto;
+    }
+
+    body.is-mobile-layout.is-landscape .msg-box-wrap.is-centered-modal .msg-modal-submit .submit-btn.msg-modal-send-compact {
+      width: 100%;
     }
 
     input, select, textarea {
@@ -1011,7 +1098,7 @@ FILE: index.html
       border-radius: 6px;
       font-weight: 700;
       font-size: 0.8rem;
-      text-align: left;
+      text-align: center;
       cursor: pointer;
     }
 
@@ -1043,7 +1130,7 @@ FILE: index.html
       border-radius: 7px;
       font-weight: 700;
       font-size: 0.88rem;
-      text-align: left;
+      text-align: center;
       cursor: pointer;
     }
 
@@ -1064,13 +1151,14 @@ FILE: index.html
       position: fixed;
       bottom: 14px;
       left: 20px;
+      right: 20px;
       max-width: 780px;
-      z-index: 120;
+      z-index: 220;
       background: var(--surface-2);
       border: 1px solid var(--accent);
       border-radius: 10px;
       padding: 12px 14px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -1094,7 +1182,7 @@ FILE: index.html
       color: #062033;
       font-weight: 700;
       font-size: 0.82rem;
-      text-align: left;
+      text-align: center;
       cursor: pointer;
       flex-shrink: 0;
     }
@@ -1114,7 +1202,7 @@ FILE: index.html
     }
 
     body.is-mobile-layout .rights-line { white-space: normal; }
-    body.is-mobile-layout .page-shell { padding: 16px 10px 58px; }
+    body.is-mobile-layout .page-shell { padding: 16px 10px 92px; }
     body.is-mobile-layout .content-col { margin-right: 0; }
 
     body.is-mobile-layout .maintenance-title {
@@ -1142,13 +1230,21 @@ FILE: index.html
 
     body.is-mobile-layout .rc-cubes-col,
     body.is-mobile-layout .rc-workspace.is-unfolding .rc-cubes-col {
+      position: static;
+      top: auto;
       grid-column: 1 / -1;
       width: 100%;
       max-width: 560px;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px 12px;
+      gap: 14px 12px;
       padding-top: 0;
       justify-items: center;
+    }
+
+    body.is-mobile-layout .rc-grid-mid-prompt {
+      font-size: 1.38rem;
+      line-height: 1.32;
+      padding: 6px 6px;
     }
 
     body.is-mobile-layout .rc-cube-scene,
@@ -1176,13 +1272,23 @@ FILE: index.html
       padding: 14px 0 22px;
     }
 
+    body.is-mobile-layout .rc-stage-header {
+      position: sticky;
+      top: 6px;
+    }
+
     body.is-mobile-layout .rc-stage-title {
       font-size: 1.65rem;
+    }
+
+    body.is-mobile-layout .rc-stage-guide {
+      font-size: 1.24rem;
     }
 
     body.is-mobile-layout .rc-close-btn {
       font-size: 1.2rem;
       padding: 10px 16px;
+      text-align: center;
     }
 
     body.is-mobile-layout .rc-net-scroll {
@@ -1225,6 +1331,7 @@ FILE: index.html
       min-height: 50px;
       padding: 10px 12px;
       font-size: 1.2rem;
+      text-align: center;
     }
 
     body.is-mobile-layout .tab-desc {
@@ -1248,10 +1355,11 @@ FILE: index.html
       left: 13px;
     }
 
-    body.is-mobile-layout .msg-expand-btn,
-    body.is-mobile-layout .msg-reduce-btn {
+    body.is-mobile-layout .msg-reduce-btn,
+    body.is-mobile-layout .msg-modal-submit .submit-btn.msg-modal-send-compact {
       font-size: 1.12rem;
       padding: 7px 13px;
+      text-align: center;
     }
 
     body.is-mobile-layout .grid,
@@ -1287,6 +1395,7 @@ FILE: index.html
       min-height: 48px;
       font-size: 1.18rem;
       padding: 8px 16px;
+      text-align: center;
     }
 
     body.is-mobile-layout textarea#messaggio {
@@ -1298,15 +1407,26 @@ FILE: index.html
       min-height: 52px;
       font-size: 1.24rem;
       padding: 12px 16px;
+      text-align: center;
     }
 
     body.is-mobile-layout .cookie-banner {
-      left: 12px;
-      right: 12px;
-      bottom: 12px;
+      position: fixed;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      width: auto;
+      max-width: none;
+      z-index: 220;
       flex-direction: column;
-      align-items: flex-start;
-      font-size: 1.18rem;
+      align-items: stretch;
+      font-size: 1.14rem;
+    }
+
+    body.is-mobile-layout .cookie-btn {
+      min-height: 46px;
+      font-size: 1.16rem;
+      text-align: center;
     }
 
     @media (max-width: 1024px) {
@@ -1318,7 +1438,7 @@ FILE: index.html
 
       .top-strip-inner { flex-wrap: wrap; }
       .rights-line { white-space: normal; }
-      .page-shell { padding: 16px 10px 58px; }
+      .page-shell { padding: 16px 10px 92px; }
       .content-col { margin-right: 0; }
 
       .form-col {
@@ -1329,6 +1449,13 @@ FILE: index.html
         max-height: none;
         overflow-y: visible;
         margin-top: 22px;
+      }
+
+      .cookie-banner {
+        left: 10px;
+        right: 10px;
+        bottom: 10px;
+        max-width: none;
       }
     }
   </style>
@@ -1397,6 +1524,7 @@ FILE: index.html
         <div class="legal-links">
           <a href="privacy-cookies.html" id="linkExtendedPolicy">Informativa estesa Privacy &amp; Cookie</a>
           <a href="mailto:RoCe.ScriptLab.It@gmail.com" id="linkPrivacyMail">Contatta il Titolare: RoCe.ScriptLab.It@gmail.com</a>
+          <button type="button" id="btnReopenCookie" class="cookie-reopen-btn" onclick="riapriBannerCookie()">Avviso Cookie</button>
         </div>
       </section>
     </main>
@@ -1502,10 +1630,9 @@ FILE: index.html
                   <textarea id="messaggio" required placeholder="Scrivi qui il tuo messaggio..."></textarea>
                 </div>
                 <div class="msg-top-bar">
-                  <button type="button" id="btnToggleMsgExpand" class="msg-expand-btn" onclick="toggleMessageExpand()">Espandi campo</button>
                   <button type="button" id="btnReduceMsgModal" class="msg-reduce-btn" onclick="closeMessageModalOnly()">Riduci</button>
                   <div class="msg-modal-submit">
-                    <button type="submit" id="submitBtnModal" class="submit-btn">Invia Richiesta</button>
+                    <button type="submit" id="submitBtnModal" class="submit-btn msg-modal-send-compact">Invia Richiesta</button>
                   </div>
                 </div>
               </div>
@@ -1609,17 +1736,16 @@ FILE: index.html
         maintenanceTitle: "Sito in manutenzione",
         maintenanceSub: "Aggiornamenti e collaudo in corso. L'invio pubblico del modulo &egrave; temporaneamente sospeso.",
         mainTitle: "Routine per Automazione CAD, Office e Sviluppo su Misura",
-        mainSubtitle: "Premi su un cubo per svolgerlo; passa su una faccia (o toccala su telefono) per ingrandirla, e premila di nuovo per aprire la scheda.",
+        mainSubtitle: "",
+        stageFaceGuide: "Passa su una faccia (o toccala su telefono) per ingrandirla, e premila di nuovo per aprire la scheda.",
+        midGridPrompt: "Premi per svolgere\nil cubo di interesse",
         closeCube: "Avvolgi sviluppo",
         reduceLabel: "Riduci",
-        openHint: "Svolgi cubo",
         activeHint: "Aperto",
         inLavorazione: "In lavorazione",
         apriElenco: "Apri elenco",
         vediAltre: "Vedi {k} altre",
         elencoCompleto: "Elenco completo categoria",
-        expandMsg: "Espandi campo",
-        restoreMsg: "Ripristina",
         info1Title: "Automazione CAD e Routine AutoLISP",
         info1Body: "Routine pronte o dedicate per ispezionare blocchi, gestire cartigli, velocizzare flussi tecnici e ridurre le operazioni ripetitive in ambiente CAD.",
         info2Title: "Licenze per Postazione e Sviluppo su Misura",
@@ -1632,6 +1758,7 @@ FILE: index.html
         cookieBody: "Cookie Policy: questo sito utilizza esclusivamente cookie tecnici essenziali per il funzionamento e la lingua, senza cookie di profilazione; per informativa estesa su trattamento dati e cookie visita (premi su) Privacy & Cookie Policy.",
         linkExtendedPolicy: "Informativa estesa Privacy & Cookie",
         linkPrivacyMail: "Contatta il Titolare: RoCe.ScriptLab.It@gmail.com",
+        btnReopenCookie: "Avviso Cookie",
         cookieBannerText: "Questo sito utilizza esclusivamente cookie tecnici essenziali per il funzionamento e la lingua, senza cookie di profilazione; per informativa estesa su trattamento dati e cookie visita (premi su)",
         cookieBannerLink: "Privacy & Cookie Policy",
         secTabTitle: "Dettagli Categoria",
@@ -1696,17 +1823,16 @@ FILE: index.html
         maintenanceTitle: "Site under maintenance",
         maintenanceSub: "Updates and testing in progress. Public form submission is temporarily suspended.",
         mainTitle: "CAD Automation, Office Routines & Custom Development",
-        mainSubtitle: "Click a cube to unfold it; hover or tap a face on mobile to scale it, and tap it again to open its page.",
+        mainSubtitle: "",
+        stageFaceGuide: "Hover or tap a face on mobile to scale it, and tap it again to open its page.",
+        midGridPrompt: "Tap to unfold\nthe cube of interest",
         closeCube: "Close cube",
         reduceLabel: "Reduce",
-        openHint: "Unfold cube",
         activeHint: "Open",
         inLavorazione: "In lavorazione",
         apriElenco: "Open list",
         vediAltre: "See {k} more",
         elencoCompleto: "Full category list",
-        expandMsg: "Expand box",
-        restoreMsg: "Restore size",
         info1Title: "CAD Automation & AutoLISP Routines",
         info1Body: "Ready-to-use or tailored routines to inspect blocks, automate title blocks, speed up technical workflows, and reduce repetitive tasks.",
         info2Title: "Per-Seat Licenses & Custom Development",
@@ -1719,6 +1845,7 @@ FILE: index.html
         cookieBody: "Cookie Policy: this website uses only essential technical cookies for operation and language, without profiling cookies; for extended information on data processing and cookies visit (click on) Privacy & Cookie Policy.",
         linkExtendedPolicy: "Extended Privacy & Cookie Policy",
         linkPrivacyMail: "Contact Data Controller: RoCe.ScriptLab.It@gmail.com",
+        btnReopenCookie: "Cookie Notice",
         cookieBannerText: "This website uses only essential technical cookies for operation and language, without profiling cookies; for extended information on data processing and cookies visit (click on)",
         cookieBannerLink: "Privacy & Cookie Policy",
         secTabTitle: "Request Details",
@@ -1818,30 +1945,32 @@ FILE: index.html
         window.innerHeight || 0
       );
       const isMobile = vw <= 1024 || isTouchDevice();
+      const isNarrow = vw <= 1024;
       const portrait = isPortraitScreen();
 
       document.body.classList.toggle("is-mobile-layout", isMobile);
-      document.body.classList.toggle("is-portrait", isMobile && portrait);
-      document.body.classList.toggle("is-landscape", isMobile && !portrait);
+      document.body.classList.toggle("is-narrow-layout", isNarrow);
+      document.body.classList.toggle("is-portrait", (isMobile || isNarrow) && portrait);
+      document.body.classList.toggle("is-landscape", (isMobile || isNarrow) && !portrait);
 
       const stageEl = document.getElementById("rcUnfoldStage");
       const contentEl = document.querySelector(".content-col");
 
-      if (isMobile) {
+      if (isMobile || isNarrow) {
         const containerW = (stageEl && stageEl.clientWidth > 180)
           ? stageEl.clientWidth
           : Math.max(280, vw - 20);
-        const computedCell = Math.max(92, Math.min(220, Math.floor((containerW - 12) / 3.2)));
+        const computedCell = Math.max(96, Math.min(220, Math.floor((containerW - 12) / 3.15)));
         document.documentElement.style.setProperty("--net-cell", computedCell + "px");
 
         /* Scala ingrandimento scheda centrata in base all'orientamento */
-        const maxZoomW = (vw - 16) / Math.max(80, computedCell);
+        const maxZoomW = (vw - 12) / Math.max(80, computedCell);
         const maxZoomH = portrait
-          ? (vh - 86) / Math.max(80, computedCell)
-          : (vh - 54) / Math.max(80, computedCell);
+          ? (vh - 76) / Math.max(80, computedCell)
+          : (vh - 48) / Math.max(80, computedCell);
         const targetZoom = portrait
-          ? Math.max(2.1, Math.min(2.85, Math.min(maxZoomW, maxZoomH)))
-          : Math.max(1.35, Math.min(1.85, Math.min(maxZoomW * 0.78, maxZoomH)));
+          ? Math.max(2.35, Math.min(2.95, Math.min(maxZoomW, maxZoomH)))
+          : Math.max(1.45, Math.min(1.95, Math.min(maxZoomW * 0.82, maxZoomH)));
         document.documentElement.style.setProperty("--mobile-zoom", targetZoom.toFixed(2));
 
         /* Dimensioni larghezza/altezza del pannello messaggio in base all'orientamento */
@@ -1876,7 +2005,6 @@ FILE: index.html
     function syncMessageModalState() {
       const wrap = document.getElementById("msgBoxWrap");
       const anchor = document.getElementById("msgAnchor");
-      const btn = document.getElementById("btnToggleMsgExpand");
       const reduceBtn = document.getElementById("btnReduceMsgModal");
       const dict = i18n[currentLang] || i18n.it;
 
@@ -1894,7 +2022,6 @@ FILE: index.html
           }
         }
       }
-      if (btn) btn.textContent = isMsgExpanded ? dict.restoreMsg : dict.expandMsg;
       if (reduceBtn) reduceBtn.textContent = dict.reduceLabel;
       updateResponsiveLayout();
     }
@@ -1906,10 +2033,6 @@ FILE: index.html
         const ta = document.getElementById("messaggio");
         if (ta) ta.focus({ preventScroll: true });
       }
-    }
-
-    function toggleMessageExpand() {
-      setMessageExpanded(!isMsgExpanded, !isMsgExpanded);
     }
 
     function closeMessageModalOnly() {
@@ -2030,7 +2153,7 @@ FILE: index.html
       const dock = document.getElementById("rcCubesDock");
       dock.innerHTML = "";
 
-      CATEGORIE_DATA.forEach(cat => {
+      CATEGORIE_DATA.forEach((cat, idx) => {
         const catTitle = cat[currentLang] || cat.it;
         const isOpen = (openCubeId === cat.id);
         const sigla = getCatSigla(cat);
@@ -2046,10 +2169,17 @@ FILE: index.html
             ${buildCubeSvg(sigla, isOpen)}
           </div>
           <span class="rc-cube-label">${escapeHtml(catTitle)}</span>
-          <span class="rc-cube-sub">${escapeHtml(isOpen ? dict.activeHint : dict.openHint)}</span>
+          ${isOpen ? `<span class="rc-cube-sub">${escapeHtml(dict.activeHint)}</span>` : ""}
         `;
 
         dock.appendChild(btn);
+
+        if (idx === 1) {
+          const midPrompt = document.createElement("div");
+          midPrompt.className = "rc-grid-mid-prompt";
+          midPrompt.textContent = dict.midGridPrompt;
+          dock.appendChild(midPrompt);
+        }
       });
     }
 
@@ -2093,7 +2223,10 @@ FILE: index.html
 
       const header = document.createElement("div");
       header.className = "rc-stage-header";
-      header.innerHTML = `<h2 class="rc-stage-title">${escapeHtml(catTitle)}</h2>`;
+      header.innerHTML = `
+        <h2 class="rc-stage-title">${escapeHtml(catTitle)}</h2>
+        <p class="rc-stage-guide">${escapeHtml(dict.stageFaceGuide)}</p>
+      `;
 
       const actions = document.createElement("div");
       actions.className = "rc-stage-actions";
@@ -2124,9 +2257,8 @@ FILE: index.html
         }, { once: true });
 
         card.addEventListener("click", () => {
-          if (!isTouchDevice()) return;
           const isLinkCard = Boolean(card.querySelector(".rc-face-link"));
-          if (!isLinkCard) {
+          if (!isLinkCard && (isTouchDevice() || window.innerWidth <= 1024)) {
             const wasZoomed = card.classList.contains("is-touch-zoomed");
             clearTouchZoom(null);
             if (!wasZoomed) {
@@ -2162,7 +2294,7 @@ FILE: index.html
             a.href = targetHref;
 
             a.addEventListener("click", (ev) => {
-              if (!isTouchDevice()) return;
+              if (!isTouchDevice() && window.innerWidth > 1024) return;
               if (!card.classList.contains("is-touch-zoomed")) {
                 ev.preventDefault();
                 ev.stopPropagation();
@@ -2280,6 +2412,7 @@ FILE: index.html
       document.getElementById("cookieBody").innerHTML = dict.cookieBody;
       document.getElementById("linkExtendedPolicy").innerHTML = dict.linkExtendedPolicy;
       document.getElementById("linkPrivacyMail").innerHTML = dict.linkPrivacyMail;
+      document.getElementById("btnReopenCookie").textContent = dict.btnReopenCookie;
 
       document.getElementById("cookieBannerText").innerHTML =
         dict.cookieBannerText + ' <a href="privacy-cookies.html" id="cookieBannerLink">' + dict.cookieBannerLink + "</a>.";
@@ -2313,9 +2446,6 @@ FILE: index.html
       document.getElementById("lblMessaggio").innerHTML = dict.lblMessaggio;
       document.getElementById("lblMailingList").innerHTML = dict.lblMailingList;
       document.getElementById("btnSubscribeQuick").innerHTML = dict.btnSubscribeQuick;
-
-      const expandBtn = document.getElementById("btnToggleMsgExpand");
-      if (expandBtn) expandBtn.textContent = isMsgExpanded ? dict.restoreMsg : dict.expandMsg;
 
       const reduceBtn = document.getElementById("btnReduceMsgModal");
       if (reduceBtn) reduceBtn.textContent = dict.reduceLabel;
@@ -2386,12 +2516,25 @@ FILE: index.html
       document.getElementById("cookieBanner").style.display = "none";
     }
 
+    function riapriBannerCookie() {
+      try {
+        localStorage.removeItem("roce_cookie_notice_ok");
+      } catch (e) {}
+      document.getElementById("cookieBanner").style.display = "flex";
+    }
+
     (function initCookieBanner() {
+      const banner = document.getElementById("cookieBanner");
+      if (!banner) return;
       try {
         if (localStorage.getItem("roce_cookie_notice_ok") === "1") {
-          document.getElementById("cookieBanner").style.display = "none";
+          banner.style.display = "none";
+        } else {
+          banner.style.display = "flex";
         }
-      } catch (e) {}
+      } catch (e) {
+        banner.style.display = "flex";
+      }
     })();
 
     async function subscribeMailingListDirect() {
