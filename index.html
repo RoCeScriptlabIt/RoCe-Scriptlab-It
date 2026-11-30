@@ -821,6 +821,22 @@ FILE: index.html
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
     }
 
+    .tabs-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .tabs-guide-label {
+      font-size: 0.69rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
     .tabs {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -876,42 +892,6 @@ FILE: index.html
     }
 
     .section-title:first-of-type { margin-top: 0; }
-
-    /* Fumetto discreto accanto al titolo Messaggio per indirizzare subito all'area testo */
-    .msg-bubble-btn {
-      appearance: none;
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 2px 8px;
-      border-radius: 999px;
-      border: 1px solid var(--accent);
-      background: rgba(56, 189, 248, 0.14);
-      color: #e0f2fe;
-      font-size: 0.68rem;
-      font-weight: 700;
-      text-transform: none;
-      letter-spacing: 0;
-      cursor: pointer;
-      line-height: 1.2;
-      box-shadow: 0 2px 8px rgba(2, 6, 23, 0.45);
-    }
-
-    .msg-bubble-btn::after {
-      content: "";
-      position: absolute;
-      bottom: -4px;
-      left: 10px;
-      border-width: 4px 4px 0;
-      border-style: solid;
-      border-color: var(--accent) transparent transparent;
-    }
-
-    .msg-bubble-btn:hover {
-      background: var(--accent);
-      color: #062033;
-    }
 
     .grid {
       display: grid;
@@ -1008,6 +988,21 @@ FILE: index.html
       color: #062033;
     }
 
+    .msg-alert-inline {
+      display: none;
+      margin-top: 6px;
+      padding: 6px 9px;
+      border-radius: 6px;
+      background: var(--err-bg);
+      color: var(--err-text);
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .msg-alert-inline.is-visible {
+      display: block;
+    }
+
     .msg-backdrop {
       display: none;
       position: fixed;
@@ -1093,6 +1088,13 @@ FILE: index.html
       color: var(--text);
       font-size: 0.82rem;
       font-family: inherit;
+    }
+
+    input.is-field-error,
+    select.is-field-error,
+    textarea.is-field-error {
+      border-color: #f87171;
+      box-shadow: 0 0 0 1px rgba(248, 113, 113, 0.45);
     }
 
     input[type="checkbox"] {
@@ -1382,6 +1384,10 @@ FILE: index.html
       margin-top: 20px;
     }
 
+    body.is-mobile-layout .tabs-guide-label {
+      font-size: 0.96rem;
+    }
+
     body.is-mobile-layout .tab-btn {
       min-height: 44px;
       padding: 8px 10px;
@@ -1397,11 +1403,6 @@ FILE: index.html
     body.is-mobile-layout .section-title {
       font-size: 0.96rem;
       margin: 12px 0 6px;
-    }
-
-    body.is-mobile-layout .msg-bubble-btn {
-      font-size: 0.9rem;
-      padding: 3px 9px;
     }
 
     body.is-mobile-layout label {
@@ -1420,6 +1421,11 @@ FILE: index.html
       font-size: 0.98rem;
       padding: 6px 12px;
       text-align: center;
+    }
+
+    body.is-mobile-layout .msg-alert-inline {
+      font-size: 0.96rem;
+      padding: 8px 10px;
     }
 
     body.is-mobile-layout .grid,
@@ -1598,6 +1604,10 @@ FILE: index.html
 
     <aside id="formCol" class="form-col" aria-label="Modulo richieste">
       <section class="card">
+        <div class="tabs-header-row">
+          <span id="tabsGuideLabel" class="tabs-guide-label">Tipo richiesta</span>
+        </div>
+
         <nav class="tabs" aria-label="Request sections">
           <button type="button" class="tab-btn active" data-tab="PRIMO_CONTATTO" onclick="selectTab(this)" id="tab_PRIMO_CONTATTO">Primo<br>contatto</button>
           <button type="button" class="tab-btn" data-tab="SVILUPPO_PERSONALIZZATO" onclick="selectTab(this)" id="tab_SVILUPPO_PERSONALIZZATO">Sviluppo personalizzato</button>
@@ -1608,22 +1618,32 @@ FILE: index.html
         <p id="tabDescription" class="tab-desc"></p>
 
         <form id="roceForm" onsubmit="submitForm(event)">
-          <div id="secTabTitle" class="section-title">Dettagli Categoria</div>
-
-          <div class="full">
-            <label id="lblCategoriaObbligatoria" for="categoria_richiesta">Categoria richiesta (obbligatoria) *</label>
-            <select id="categoria_richiesta" required onchange="onCategorySelectChange(this.value)">
-              <option value="" id="optCatPlaceholder">-- Seleziona categoria --</option>
-              <option value="PRIMO_CONTATTO" id="optCatPrimo">Primo contatto</option>
-              <option value="SVILUPPO_PERSONALIZZATO" id="optCatSviluppo">Sviluppo personalizzato</option>
-              <option value="ASSISTENZA" id="optCatAssistenza">Assistenza</option>
-              <option value="LICENZA" id="optCatLicenza">Licenza</option>
-            </select>
+          <div id="secMsgTitle" class="section-title">
+            <span id="secMsgLabel">Messaggio</span>
           </div>
+          <div id="msgAnchor">
+            <div id="msgBoxWrap" class="grid msg-box-wrap">
+              <div class="full msg-modal-body">
+                <div id="msgEditorShell" class="msg-editor-shell">
+                  <label id="lblMessaggio" class="msg-faded-label" for="messaggio">Descrizione *</label>
+                  <textarea id="messaggio" required placeholder="Scrivi qui il tuo messaggio..."></textarea>
+                </div>
+                <div class="msg-top-bar">
+                  <button type="button" id="btnReduceMsgModal" class="msg-reduce-btn" onclick="reduceMessageModalWithEmailCheck()">Riduci</button>
+                  <div class="msg-modal-submit">
+                    <button type="button" id="submitBtnModal" class="submit-btn msg-modal-send-compact" onclick="handleSendMailAction()">Invia Mail</button>
+                  </div>
+                </div>
+                <div id="msgEmailAlert" class="msg-alert-inline" role="alert"></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="secTabTitle" class="section-title">Oggetto Mail</div>
 
           <div id="fields_PRIMO_CONTATTO" class="tab-fields active">
             <div class="full">
-              <label id="lblOggetto" for="oggetto_contatto">Oggetto / Argomento *</label>
+              <label id="lblOggetto" for="oggetto_contatto">Oggetto mail *</label>
               <input type="text" id="oggetto_contatto" placeholder="Es. Informazioni su routine e compatibilit&agrave; CAD">
             </div>
           </div>
@@ -1660,27 +1680,6 @@ FILE: index.html
             </div>
           </div>
 
-          <div id="secMsgTitle" class="section-title">
-            <span id="secMsgLabel">Messaggio</span>
-            <button type="button" id="msgBubbleBtn" class="msg-bubble-btn" onclick="openMessageBoxQuick()">Scrivi qui</button>
-          </div>
-          <div id="msgAnchor">
-            <div id="msgBoxWrap" class="grid msg-box-wrap">
-              <div class="full msg-modal-body">
-                <div id="msgEditorShell" class="msg-editor-shell">
-                  <label id="lblMessaggio" class="msg-faded-label" for="messaggio">Descrizione *</label>
-                  <textarea id="messaggio" required placeholder="Scrivi qui il tuo messaggio..."></textarea>
-                </div>
-                <div class="msg-top-bar">
-                  <button type="button" id="btnReduceMsgModal" class="msg-reduce-btn" onclick="closeMessageModalOnly()">Riduci</button>
-                  <div class="msg-modal-submit">
-                    <button type="submit" id="submitBtnModal" class="submit-btn msg-modal-send-compact">Invia Richiesta</button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
           <div id="secSenderTitle" class="section-title">Dati dello Scrivente</div>
           <div class="grid">
             <div>
@@ -1698,7 +1697,7 @@ FILE: index.html
 
             <div>
               <label id="lblEmail" for="email">Email di Riscontro *</label>
-              <input type="email" id="email" required placeholder="nome@studio.it">
+              <input type="email" id="email" required placeholder="nome@studio.it" oninput="clearEmailValidationNotice()">
             </div>
 
             <div class="full ml-quick-box">
@@ -1720,7 +1719,7 @@ FILE: index.html
             </div>
           </div>
 
-          <button type="submit" id="submitBtn" class="submit-btn">Invia Richiesta</button>
+          <button type="submit" id="submitBtn" class="submit-btn">Invia Mail</button>
           <div id="feedback" class="feedback" role="status"></div>
         </form>
       </section>
@@ -1846,14 +1845,12 @@ FILE: index.html
         btnReopenCookie: "Avviso Cookie",
         cookieBannerText: "Questo sito utilizza esclusivamente cookie tecnici essenziali per il funzionamento e la lingua, senza cookie di profilazione; per informativa estesa su trattamento dati e cookie visita (premi su)",
         cookieBannerLink: "Privacy & Cookie Policy",
-        secTabTitle: "Dettagli Categoria",
-        lblCategoriaObbligatoria: "Categoria richiesta (obbligatoria) *",
-        optCatPlaceholder: "-- Seleziona categoria --",
-        msgBubbleLabel: "Scrivi qui",
-        msgMissingCategory: "Seleziona prima una categoria obbligatoria per classificare correttamente la richiesta.",
+        tabsGuideLabel: "Tipo richiesta",
+        secTabTitle: "Oggetto Mail",
+        msgMissingEmail: "Inserisci un indirizzo email di riscontro valido prima di procedere.",
         secSenderTitle: "Dati dello Scrivente",
         secMsgTitle: "Messaggio",
-        lblOggetto: "Oggetto / Argomento *",
+        lblOggetto: "Oggetto mail *",
         phOggetto: "Es. Informazioni su routine e compatibilit&agrave; CAD",
         lblChiaveLic: "Numero / Chiave Licenza *",
         phChiaveLic: "Es. 2026_11_20_01",
@@ -1877,7 +1874,7 @@ FILE: index.html
         lblMessaggio: "Descrizione *",
         lblMailingList: "Desidero iscrivermi alla mailing list di RoCe ScriptLab It (facoltativo; alla data successiva dello scadere dei 90 giorni dalla disiscrizione i dati verranno eliminati dalla banca dati di RoCe ScriptLab It).",
         btnSubscribeQuick: "Iscrivi",
-        btnSubmit: "Invia Richiesta",
+        btnSubmit: "Invia Mail",
         btnSending: "Invio in corso...",
         msgMissingUrl: "Configura prima WEB_APP_URL con l'indirizzo /exec della Web App di Google Apps Script.",
         msgSentOk: "Richiesta inviata correttamente. Riceverai riscontro all'indirizzo indicato.",
@@ -1885,7 +1882,7 @@ FILE: index.html
         tabs: {
           PRIMO_CONTATTO: {
             label: "Primo<br>contatto",
-            desc: "Scrivici per un primo contatto, chiarimenti o informazioni generali sulle routine CAD.",
+            desc: "Scegli uno dei 4 pulsanti per impostare l'oggetto mail e i campi dedicati.",
             msgPh: "Scrivi qui la tua richiesta o domanda..."
           },
           SVILUPPO_PERSONALIZZATO: {
@@ -1941,14 +1938,12 @@ FILE: index.html
         btnReopenCookie: "Cookie Notice",
         cookieBannerText: "This website uses only essential technical cookies for operation and language, without profiling cookies; for extended information on data processing and cookies visit (click on)",
         cookieBannerLink: "Privacy & Cookie Policy",
-        secTabTitle: "Request Details",
-        lblCategoriaObbligatoria: "Required request category *",
-        optCatPlaceholder: "-- Select category --",
-        msgBubbleLabel: "Write here",
-        msgMissingCategory: "Please select a required category first so your request is classified properly.",
+        tabsGuideLabel: "Request type",
+        secTabTitle: "Mail Subject",
+        msgMissingEmail: "Please enter a valid reply email address before continuing.",
         secSenderTitle: "Sender Information",
         secMsgTitle: "Message",
-        lblOggetto: "Subject / Topic *",
+        lblOggetto: "Mail subject *",
         phOggetto: "e.g. Routine capabilities and CAD compatibility",
         lblChiaveLic: "License Number / Key *",
         phChiaveLic: "e.g. 2026_11_20_01",
@@ -1972,7 +1967,7 @@ FILE: index.html
         lblMessaggio: "Description *",
         lblMailingList: "I would like to subscribe to the RoCe ScriptLab It mailing list (optional; on the day following the expiry of 90 days from unsubscription, your data will be deleted from the RoCe ScriptLab It database).",
         btnSubscribeQuick: "Subscribe",
-        btnSubmit: "Send Request",
+        btnSubmit: "Send Mail",
         btnSending: "Sending...",
         msgMissingUrl: "Please set WEB_APP_URL to your Google Apps Script /exec Web App URL first.",
         msgSentOk: "Request sent successfully. We will reply to your email address.",
@@ -1980,7 +1975,7 @@ FILE: index.html
         tabs: {
           PRIMO_CONTATTO: {
             label: "First<br>contact",
-            desc: "Reach out for an initial inquiry, questions, or general details about our CAD routines.",
+            desc: "Pick one of the 4 buttons to set the mail subject and dedicated fields.",
             msgPh: "Write your inquiry or message here..."
           },
           SVILUPPO_PERSONALIZZATO: {
@@ -2024,8 +2019,75 @@ FILE: index.html
       shell.classList.toggle("has-text", ta.value.trim().length > 0);
     }
 
-    function openMessageBoxQuick() {
-      setMessageExpanded(true, true);
+    function clearEmailValidationNotice() {
+      const emailEl = document.getElementById("email");
+      const alertEl = document.getElementById("msgEmailAlert");
+      if (emailEl) emailEl.classList.remove("is-field-error");
+      if (alertEl) {
+        alertEl.textContent = "";
+        alertEl.classList.remove("is-visible");
+      }
+    }
+
+    function checkEmailFieldReady(focusOnFail) {
+      const dict = i18n[currentLang] || i18n.it;
+      const emailEl = document.getElementById("email");
+      const alertEl = document.getElementById("msgEmailAlert");
+      const val = emailEl ? (emailEl.value || "").trim() : "";
+      const valid = Boolean(val && emailEl.checkValidity());
+
+      if (!valid) {
+        if (emailEl) emailEl.classList.add("is-field-error");
+        if (alertEl) {
+          alertEl.textContent = dict.msgMissingEmail;
+          alertEl.classList.add("is-visible");
+        }
+        showFeedback("err", dict.msgMissingEmail);
+        if (focusOnFail && emailEl) {
+          emailEl.focus();
+        }
+        return false;
+      }
+
+      clearEmailValidationNotice();
+      return true;
+    }
+
+    function handleSendMailAction() {
+      const okEmail = checkEmailFieldReady(false);
+      if (!isMsgExpanded) {
+        setMessageExpanded(true, okEmail);
+        if (!okEmail) {
+          const emailEl = document.getElementById("email");
+          if (emailEl) emailEl.focus();
+        }
+        return;
+      }
+      if (!okEmail) {
+        const emailEl = document.getElementById("email");
+        if (emailEl) emailEl.focus();
+        return;
+      }
+      const formEl = document.getElementById("roceForm");
+      if (formEl) {
+        if (typeof formEl.requestSubmit === "function") {
+          formEl.requestSubmit();
+        } else {
+          submitForm(new Event("submit", { cancelable: true }));
+        }
+      }
+    }
+
+    function reduceMessageModalWithEmailCheck() {
+      const okEmail = checkEmailFieldReady(false);
+      closeMessageModalOnly();
+      if (!okEmail) {
+        const emailEl = document.getElementById("email");
+        if (emailEl) {
+          emailEl.scrollIntoView({ behavior: "smooth", block: "center" });
+          emailEl.focus();
+        }
+      }
     }
 
     function fitInfoCards() {
@@ -2478,39 +2540,11 @@ FILE: index.html
     }
 
     function updateRequiredAttributes() {
-      const catSelect = document.getElementById("categoria_richiesta");
-      if (catSelect) catSelect.required = true;
       document.getElementById("oggetto_contatto").required = (currentTipo === "PRIMO_CONTATTO");
       document.getElementById("chiave_licenza").required = (currentTipo === "ASSISTENZA");
       document.getElementById("ambito").required = (currentTipo === "SVILUPPO_PERSONALIZZATO");
       document.getElementById("script_richiesto").required = (currentTipo === "LICENZA");
       document.getElementById("num_postazioni").required = (currentTipo === "LICENZA");
-    }
-
-    function syncCategoryVisualState() {
-      const catSelect = document.getElementById("categoria_richiesta");
-      const selectedCat = catSelect ? catSelect.value : "";
-
-      document.querySelectorAll(".tab-btn").forEach(b => {
-        b.classList.toggle("active", Boolean(selectedCat) && b.dataset.tab === selectedCat);
-      });
-
-      document.querySelectorAll(".tab-fields").forEach(el => el.classList.remove("active"));
-      if (selectedCat) {
-        currentTipo = selectedCat;
-        const activeBox = document.getElementById("fields_" + selectedCat);
-        if (activeBox) activeBox.classList.add("active");
-      }
-      updateRequiredAttributes();
-    }
-
-    function onCategorySelectChange(val) {
-      if (val) {
-        currentTipo = val;
-      }
-      syncCategoryVisualState();
-      hideFeedback();
-      applyTranslations();
     }
 
     function applyTranslations() {
@@ -2547,16 +2581,10 @@ FILE: index.html
       document.getElementById("cookieBannerText").innerHTML =
         dict.cookieBannerText + ' <a href="privacy-cookies.html" id="cookieBannerLink">' + dict.cookieBannerLink + "</a>.";
 
+      document.getElementById("tabsGuideLabel").innerHTML = dict.tabsGuideLabel;
       document.getElementById("secTabTitle").innerHTML = dict.secTabTitle;
-      document.getElementById("lblCategoriaObbligatoria").innerHTML = dict.lblCategoriaObbligatoria;
-      document.getElementById("optCatPlaceholder").innerHTML = dict.optCatPlaceholder;
-      document.getElementById("optCatPrimo").innerHTML = dict.tabs.PRIMO_CONTATTO.label.replace(/<br>/gi, " ");
-      document.getElementById("optCatSviluppo").innerHTML = dict.tabs.SVILUPPO_PERSONALIZZATO.label.replace(/<br>/gi, " ");
-      document.getElementById("optCatAssistenza").innerHTML = dict.tabs.ASSISTENZA.label.replace(/<br>/gi, " ");
-      document.getElementById("optCatLicenza").innerHTML = dict.tabs.LICENZA.label.replace(/<br>/gi, " ");
       document.getElementById("secSenderTitle").innerHTML = dict.secSenderTitle;
       document.getElementById("secMsgLabel").innerHTML = dict.secMsgTitle;
-      document.getElementById("msgBubbleBtn").textContent = dict.msgBubbleLabel;
 
       document.getElementById("lblOggetto").innerHTML = dict.lblOggetto;
       document.getElementById("oggetto_contatto").placeholder = dict.phOggetto;
@@ -2621,12 +2649,14 @@ FILE: index.html
     }
 
     function selectTab(btn) {
-      const clickedTipo = btn.dataset.tab;
-      currentTipo = clickedTipo;
-      const catSelect = document.getElementById("categoria_richiesta");
-      if (catSelect) catSelect.value = clickedTipo;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentTipo = btn.dataset.tab;
 
-      syncCategoryVisualState();
+      document.querySelectorAll(".tab-fields").forEach(el => el.classList.remove("active"));
+      document.getElementById("fields_" + currentTipo).classList.add("active");
+
+      updateRequiredAttributes();
       hideFeedback();
       applyTranslations();
     }
@@ -2721,14 +2751,9 @@ FILE: index.html
       hideFeedback();
       const dict = i18n[currentLang] || i18n.it;
 
-      const catSelect = document.getElementById("categoria_richiesta");
-      const selectedCat = catSelect ? catSelect.value.trim() : "";
-      if (!selectedCat) {
-        showFeedback("err", dict.msgMissingCategory);
-        if (catSelect) catSelect.focus();
+      if (!checkEmailFieldReady(true)) {
         return;
       }
-      currentTipo = selectedCat;
 
       const messaggio = document.getElementById("messaggio").value.trim();
 
@@ -2774,11 +2799,10 @@ FILE: index.html
 
         showFeedback("ok", dict.msgSentOk);
         document.getElementById("roceForm").reset();
-        document.getElementById("categoria_richiesta").value = "";
         document.getElementById("tipo_soggetto").value = "Azienda";
         document.getElementById("consenso_mailing_list").checked = false;
         document.getElementById("mlQuickStatus").textContent = "";
-        syncCategoryVisualState();
+        clearEmailValidationNotice();
         syncFadedMessageLabel();
       } catch (err) {
         showFeedback("err", dict.msgSentErr + err.message);
@@ -2801,7 +2825,7 @@ FILE: index.html
     }
 
     updateResponsiveLayout();
-    syncCategoryVisualState();
+    updateRequiredAttributes();
     syncWorkspaceMode();
     setLanguage(currentLang);
   </script>
