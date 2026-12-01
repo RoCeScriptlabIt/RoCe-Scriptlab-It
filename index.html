@@ -388,6 +388,8 @@ FILE: index.html
       color: var(--accent);
       font-weight: 700;
       text-align: center;
+      white-space: pre-line;
+      line-height: 1.22;
     }
 
     .rc-workspace.is-unfolding .rc-cube-sub {
@@ -447,7 +449,7 @@ FILE: index.html
     .rc-stage-title {
       margin: 0;
       font-size: 1.15rem;
-      color: var(--text);
+      color: var(--accent);
     }
 
     .rc-stage-guide {
@@ -581,6 +583,7 @@ FILE: index.html
       color: #062033;
     }
 
+    /* Scheda selezionata su mobile/touch: al centro schermo e adattata alla larghezza in verticale / altezza in orizzontale */
     body.is-mobile-layout .rc-face-card.is-settled.is-touch-zoomed,
     body.is-narrow-layout .rc-face-card.is-settled.is-touch-zoomed {
       position: fixed !important;
@@ -603,7 +606,7 @@ FILE: index.html
 
     body.is-mobile-layout.is-portrait .rc-face-card.is-settled.is-touch-zoomed .rc-card-reduce-btn,
     body.is-narrow-layout.is-portrait .rc-face-card.is-settled.is-touch-zoomed .rc-card-reduce-btn {
-      top: -18px;
+      top: -16px;
       right: 0;
       left: auto;
       transform: scale(calc(1 / var(--mobile-zoom)));
@@ -805,822 +808,551 @@ FILE: index.html
       flex-wrap: wrap;
       align-items: center;
       gap: 16px;
-  margin-top: 10px;
-  font-size: 0.86rem;
-}
-
-.legal-links a {
-  color: var(--accent);
-  text-decoration: none;
-  font-weight: 600;
-}
-
-.legal-links a:hover { text-decoration: underline; }
-
-.cookie-reopen-btn {
-  padding: 4px 10px;
-  border-radius: 6px;
-  border: 1px solid var(--accent);
-  background: var(--surface-2);
-  color: var(--accent);
-  font-size: 0.8rem;
-  font-weight: 700;
-  text-align: center;
-  cursor: pointer;
-}
-
-.cookie-reopen-btn:hover {
-  background: var(--accent);
-  color: #062033;
-}
-
-.form-col {
-  position: fixed;
-  top: calc(var(--header-h) + 18px);
-  right: max(20px, calc((100vw - 1380px) / 2 + 20px));
-  width: var(--form-w);
-  max-height: calc(100vh - var(--header-h) - 32px);
-  overflow-y: auto;
-  z-index: 90;
-}
-
-.form-col .card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 14px;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
-}
-
-.tabs-header-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  margin-bottom: 6px;
-}
-
-.tabs-guide-label {
-  font-size: 0.69rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--accent);
-  font-weight: 700;
-}
-
-.tabs {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 5px;
-  margin-bottom: 10px;
-}
-
-.tab-btn {
-  min-height: 40px;
-  padding: 6px 8px;
-  background: var(--surface-2);
-  color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: 7px;
-  font-weight: 600;
-  font-size: 0.78rem;
-  line-height: 1.2;
-  text-align: center;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.tab-btn:hover { border-color: var(--accent); }
-
-.tab-btn.active {
-  background: var(--accent);
-  color: #062033;
-  border-color: var(--accent);
-}
-
-.tab-desc {
-  margin: 0 0 10px;
-  color: var(--muted);
-  font-size: 0.78rem;
-  line-height: 1.35;
-}
-
-.section-title {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  font-size: 0.69rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--accent);
-  font-weight: 700;
-  margin: 11px 0 6px;
-  padding-bottom: 3px;
-  border-bottom: 1px solid var(--border);
-}
-
-.section-title:first-of-type { margin-top: 0; }
-
-.grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 8px;
-}
-
-.full { grid-column: 1 / -1; }
-.tab-fields { display: none; }
-.tab-fields.active { display: grid; grid-template-columns: 1fr; gap: 8px; }
-
-label {
-  display: block;
-  font-size: 0.75rem;
-  font-weight: 600;
-  margin-bottom: 3px;
-  color: #e2e8f0;
-}
-
-.msg-top-bar {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 6px;
-  margin-bottom: 6px;
-}
-
-.msg-reduce-btn {
-  display: none;
-  padding: 4px 10px;
-  border-radius: 6px;
-  border: 1px solid var(--accent);
-  background: var(--surface-2);
-  color: var(--accent);
-  font-size: 0.76rem;
-  font-weight: 700;
-  text-align: center;
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.msg-reduce-btn:hover {
-  background: var(--accent);
-  color: #062033;
-}
-
-.msg-editor-shell {
-  position: relative;
-  width: 100%;
-}
-
-.msg-faded-label {
-  position: absolute;
-  top: 9px;
-  left: 11px;
-  margin: 0 !important;
-  pointer-events: none;
-  color: rgba(226, 232, 240, 0.48) !important;
-  font-size: 0.84rem !important;
-  font-weight: 600 !important;
-  transition: opacity 0.16s ease;
-  z-index: 2;
-}
-
-.msg-editor-shell.has-text .msg-faded-label {
-  opacity: 0;
-}
-
-.msg-editor-shell textarea#messaggio {
-  padding-top: 28px;
-}
-
-.msg-modal-submit {
-  display: none;
-}
-
-.msg-modal-submit .submit-btn.msg-modal-send-compact {
-  margin-top: 0;
-  min-height: 0;
-  width: auto;
-  padding: 4px 10px;
-  border-radius: 6px;
-  border: 1px solid var(--accent);
-  background: var(--surface-2);
-  color: var(--accent);
-  font-size: 0.76rem;
-  font-weight: 700;
-  text-align: center;
-  white-space: nowrap;
-}
-
-.msg-modal-submit .submit-btn.msg-modal-send-compact:hover {
-  background: var(--accent);
-  color: #062033;
-}
-
-.msg-alert-inline {
-  display: none;
-  margin-top: 6px;
-  padding: 6px 9px;
-  border-radius: 6px;
-  background: var(--err-bg);
-  color: var(--err-text);
-  font-size: 0.75rem;
-  font-weight: 600;
-}
-
-.msg-alert-inline.is-visible {
-  display: block;
-}
-
-.msg-backdrop {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(2, 6, 23, 0.78);
-  z-index: 160;
-}
-
-body.is-msg-modal-open .msg-backdrop {
-  display: block;
-}
-
-.msg-box-wrap.is-centered-modal {
-  position: fixed !important;
-  left: 50% !important;
-  top: 50% !important;
-  transform: translate(-50%, -50%) !important;
-  width: var(--msg-modal-w) !important;
-  max-height: calc(100vh - 16px);
-  overflow-y: auto;
-  z-index: 170 !important;
-  background: #1e293b !important;
-  border: 2px solid var(--accent) !important;
-  border-radius: 12px;
-  padding: 14px;
-  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.95);
-}
-
-.msg-box-wrap.is-centered-modal .msg-reduce-btn {
-  display: inline-block;
-}
-
-.msg-box-wrap.is-centered-modal textarea#messaggio {
-  min-height: var(--msg-modal-ta-h);
-  padding-top: 30px;
-  font-size: 1rem;
-  line-height: 1.5;
-  background: #0b1220 !important;
-  color: #f8fafc !important;
-  border-color: var(--accent);
-}
-
-.msg-box-wrap.is-centered-modal .msg-modal-submit {
-  display: inline-flex;
-  align-items: center;
-}
-
-body.is-mobile-layout.is-landscape .msg-box-wrap.is-centered-modal .msg-modal-body {
-  display: flex;
-  gap: 10px;
-  align-items: stretch;
-}
-
-body.is-mobile-layout.is-landscape .msg-box-wrap.is-centered-modal .msg-editor-shell {
-  flex: 1 1 auto;
-  min-width: 0;
-}
-
-body.is-mobile-layout.is-landscape .msg-box-wrap.is-centered-modal .msg-top-bar {
-  flex-direction: column;
-  align-items: stretch;
-  justify-content: flex-start;
-  margin-bottom: 0;
-  min-width: 132px;
-  flex-shrink: 0;
-}
-
-body.is-mobile-layout.is-landscape .msg-box-wrap.is-centered-modal .msg-modal-submit {
-  display: block;
-  margin-top: auto;
-}
-
-body.is-mobile-layout.is-landscape .msg-box-wrap.is-centered-modal .msg-modal-submit .submit-btn.msg-modal-send-compact {
-  width: 100%;
-}
-
-input, select, textarea {
-  width: 100%;
-  padding: 6px 9px;
-  border-radius: 7px;
-  border: 1px solid var(--border);
-  background: var(--surface-2);
-  color: var(--text);
-  font-size: 0.82rem;
-  font-family: inherit;
-}
-
-input.is-field-error,
-select.is-field-error,
-textarea.is-field-error {
-  border-color: #f87171;
-  box-shadow: 0 0 0 1px rgba(248, 113, 113, 0.45);
-}
-
-input[type="checkbox"] {
-  width: auto;
-  margin: 2px 0 0 0;
-  flex-shrink: 0;
-  cursor: pointer;
-}
-
-.ml-quick-box {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin-top: 2px;
-}
-
-.checkbox-wrap {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  padding: 8px;
-  border-radius: 7px;
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-}
-
-.checkbox-label {
-  margin: 0;
-  font-size: 0.72rem;
-  font-weight: 400;
-  color: #cbd5e1;
-  line-height: 1.35;
-  cursor: pointer;
-}
-
-.ml-action-row {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-}
-
-.ml-sub-btn {
-  min-height: 34px;
-  padding: 6px 14px;
-  background: var(--surface-2);
-  color: var(--accent);
-  border: 1px solid var(--accent);
-  border-radius: 6px;
-  font-weight: 700;
-  font-size: 0.8rem;
-  text-align: center;
-  cursor: pointer;
-  flex-shrink: 0;
-}
-
-.ml-sub-btn:hover {
-  background: var(--accent);
-  color: #062033;
-}
-
-.ml-note-text {
-  flex: 1 1 auto;
-  min-width: 0;
-  font-size: 0.71rem;
-  color: var(--muted);
-  line-height: 1.32;
-}
-
-.ml-quick-status {
-  font-size: 0.73rem;
-  color: var(--muted);
-  line-height: 1.3;
-}
-
-textarea {
-  min-height: 92px;
-  resize: vertical;
-  line-height: 1.45;
-}
-
-.submit-btn {
-  margin-top: 11px;
-  min-height: 38px;
-  width: 100%;
-  padding: 9px 14px;
-  background: var(--accent-dark);
-  color: #fff;
-  border: none;
-  border-radius: 7px;
-  font-weight: 700;
-  font-size: 0.88rem;
-  text-align: center;
-  cursor: pointer;
-}
-
-.submit-btn:hover { background: var(--accent); color: #062033; }
-
-.feedback {
-  margin-top: 10px;
-  padding: 8px 10px;
-  border-radius: 7px;
-  display: none;
-  font-size: 0.8rem;
-}
-
-.feedback.ok { display: block; background: var(--ok-bg); color: var(--ok-text); }
-.feedback.err { display: block; background: var(--err-bg); color: var(--err-text); }
-
-.cookie-banner {
-  position: fixed;
-  bottom: 14px;
-  left: 20px;
-  right: 20px;
-  max-width: 780px;
-  z-index: 220;
-  background: var(--surface-2);
-  border: 1px solid var(--accent);
-  border-radius: 10px;
-  padding: 12px 14px;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
-  display: flex !important;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  font-size: 0.8rem;
-  color: #e2e8f0;
-}
-
-.cookie-banner.is-hidden {
-  display: none !important;
-}
-
-.cookie-banner a {
-  color: var(--accent);
-  font-weight: 600;
-  text-decoration: underline;
-}
-
-.cookie-btn {
-  min-height: 34px;
-  padding: 6px 14px;
-  border: none;
-  border-radius: 6px;
-  background: var(--accent);
-  color: #062033;
-  font-weight: 700;
-  font-size: 0.82rem;
-  text-align: center;
-  cursor: pointer;
-  flex-shrink: 0;
-}
-
-   /* =========================================================================
-   LAYOUT MOBILE / TELEFONO
-   ========================================================================= */
-body.is-mobile-layout .top-strip {
-  position: static;
-  height: auto;
-  padding: 8px 0;
-}
-
-body.is-mobile-layout .top-strip-inner {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  font-size: 1rem;
-}
-
-body.is-mobile-layout .top-strip-spacer {
-  display: none;
-}
-
-body.is-mobile-layout .lang-switch {
-  border-radius: 10px;
-}
-
-body.is-mobile-layout .lang-btn {
-  min-width: 54px;
-  min-height: 40px;
-  padding: 8px 16px;
-  font-size: 1.05rem;
-}
-
-body.is-mobile-layout .page-shell { padding: 14px 10px 92px; }
-body.is-mobile-layout .content-col { margin-right: 0; }
-
-body.is-mobile-layout .maintenance-title {
-  font-size: 1.55rem;
-}
-
-body.is-mobile-layout .maintenance-sub {
-  font-size: 1.05rem;
-}
-
-body.is-mobile-layout .hero-rights-main {
-  font-size: 1.55rem;
-}
-
-body.is-mobile-layout .hero-rights-sub {
-  font-size: 1.05rem;
-}
-
-body.is-mobile-layout .rc-showcase-title {
-  font-size: 1.32rem;
-}
-
-body.is-mobile-layout .rc-showcase-sub {
-  font-size: 1.05rem;
-}
-
-body.is-mobile-layout .rc-workspace,
-body.is-mobile-layout .rc-workspace.is-unfolding {
-  grid-template-columns: 1fr;
-  margin-top: 12px;
-  justify-items: center;
-}
-
-body.is-mobile-layout .rc-cubes-col,
-body.is-mobile-layout .rc-workspace.is-unfolding .rc-cubes-col {
-  position: static;
-  top: auto;
-  grid-column: 1 / -1;
-  width: 100%;
-  max-width: 560px;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px 12px;
-  padding-top: 0;
-  justify-items: center;
-}
-
-body.is-mobile-layout .rc-grid-mid-prompt {
-  display: block;
-  grid-column: 1 / -1;
-  font-size: 1.15rem;
-  line-height: 1.3;
-  padding: 6px 6px;
-}
-
-body.is-mobile-layout .rc-workspace.is-unfolding .rc-grid-mid-prompt {
-  display: none;
-}
-
-body.is-mobile-layout .rc-cube-scene,
-body.is-mobile-layout .rc-workspace.is-unfolding .rc-cube-scene {
-  width: 132px;
-  height: 132px;
-}
-
-body.is-mobile-layout .rc-cube-label,
-body.is-mobile-layout .rc-workspace.is-unfolding .rc-cube-label {
-  font-size: 1.12rem;
-  max-width: none;
-}
-
-body.is-mobile-layout .rc-cube-sub,
-body.is-mobile-layout .rc-workspace.is-unfolding .rc-cube-sub {
-  font-size: 0.92rem;
-  line-height: 1.22;
-}
-
-body.is-mobile-layout .rc-workspace.is-unfolding .rc-unfold-stage {
-  grid-column: 1 / -1;
-  width: 100%;
-  max-width: 100%;
-  min-height: 420px;
-  padding: 12px 0 20px;
-}
-
-body.is-mobile-layout .rc-stage-header {
-  position: sticky;
-  top: 6px;
-}
-
-body.is-mobile-layout .rc-stage-title {
-  font-size: 1.38rem;
-  color: var(--accent);
-}
-
-body.is-mobile-layout .rc-stage-guide {
-  font-size: 1.05rem;
-}
-
-body.is-mobile-layout .rc-close-btn {
-  font-size: 1.02rem;
-  padding: 8px 14px;
-  text-align: center;
-}
-
-body.is-mobile-layout .rc-net-scroll {
-  width: 100%;
-  padding: 22px 4px 26px;
-  display: flex;
-  justify-content: center;
-  overflow: visible;
-}
-
-body.is-mobile-layout .rc-net-exact {
-  display: grid;
-  grid-template-columns: repeat(3, var(--net-cell));
-  grid-template-rows: repeat(4, var(--net-cell));
-  gap: 1px;
-  justify-content: center;
-  margin: 0 auto;
-}
-
-/* Dimensioni interne alle facce dello sviluppo invariate */
-body.is-mobile-layout .rc-face-caption,
-body.is-mobile-layout .rc-face-work,
-body.is-mobile-layout .rc-face-more-btn {
-  font-size: clamp(1.22rem, 4.4vw, 1.48rem);
-  padding: 10px;
-}
-
-body.is-mobile-layout .info-card h2,
-body.is-mobile-layout .legal-card h2 {
-  font-size: 1.24rem;
-}
-
-body.is-mobile-layout .legal-accent-title {
-  font-size: 1.16rem;
-}
-
-body.is-mobile-layout .info-card p,
-body.is-mobile-layout .legal-card p {
-  font-size: 1.08rem;
-  line-height: 1.52;
-}
-
-body.is-mobile-layout .legal-links {
-  font-size: 1.02rem;
-}
-
-body.is-mobile-layout .form-col {
-  position: static !important;
-  top: auto;
-  right: auto;
-  width: 100%;
-  max-height: none;
-  overflow-y: visible;
-  margin-top: 20px;
-}
-
-body.is-mobile-layout .tabs-guide-label {
-  font-size: 0.96rem;
-}
-
-body.is-mobile-layout .tab-btn {
-  min-height: 44px;
-  padding: 8px 10px;
-  font-size: 1.02rem;
-  text-align: center;
-}
-
-body.is-mobile-layout .tab-desc {
-  font-size: 1.02rem;
-  line-height: 1.45;
-}
-
-body.is-mobile-layout .section-title {
-  font-size: 0.96rem;
-  margin: 12px 0 6px;
-}
-
-body.is-mobile-layout label {
-  font-size: 1.08rem;
-  margin-bottom: 5px;
-}
-
-body.is-mobile-layout .msg-faded-label {
-  font-size: 1.05rem !important;
-  top: 10px;
-  left: 12px;
-}
-
-body.is-mobile-layout .msg-reduce-btn,
-body.is-mobile-layout .msg-modal-submit .submit-btn.msg-modal-send-compact {
-  font-size: 0.98rem;
-  padding: 6px 12px;
-  text-align: center;
-}
-
-body.is-mobile-layout .msg-alert-inline {
-  font-size: 0.96rem;
-  padding: 8px 10px;
-}
-
-body.is-mobile-layout .grid,
-body.is-mobile-layout .tab-fields.active {
-  gap: 10px;
-}
-
-body.is-mobile-layout input,
-body.is-mobile-layout select,
-body.is-mobile-layout textarea {
-  font-size: 1.08rem;
-  line-height: 1.48;
-  padding: 10px 12px;
-  min-height: 46px;
-}
-
-body.is-mobile-layout .msg-editor-shell textarea#messaggio {
-  padding-top: 34px;
-}
-
-body.is-mobile-layout .msg-box-wrap.is-centered-modal textarea#messaggio {
-  padding-top: 36px;
-  font-size: 1.12rem;
-  line-height: 1.5;
-}
-
-body.is-mobile-layout .checkbox-label {
-  font-size: 1rem;
-  line-height: 1.42;
-}
-
-body.is-mobile-layout .ml-sub-btn {
-  min-height: 42px;
-  font-size: 1rem;
-  padding: 7px 14px;
-  text-align: center;
-}
-
-body.is-mobile-layout .ml-note-text {
-  font-size: 0.96rem;
-  line-height: 1.4;
-}
-
-body.is-mobile-layout textarea#messaggio {
-  min-height: 125px;
-  overflow-y: auto;
-}
-
-body.is-mobile-layout .submit-btn {
-  min-height: 46px;
-  font-size: 1.06rem;
-  padding: 10px 14px;
-  text-align: center;
-}
-
-body.is-mobile-layout .cookie-banner {
-  position: fixed;
-  left: 10px;
-  right: 10px;
-  bottom: 10px;
-  width: auto;
-  max-width: none;
-  z-index: 220;
-  flex-direction: column;
-  align-items: stretch;
-  font-size: 0.98rem;
-}
-
-body.is-mobile-layout .cookie-btn {
-  min-height: 40px;
-  font-size: 1rem;
-  text-align: center;
-}
-
-@media (max-width: 1024px) {
-  .top-strip {
-    position: static;
-    height: auto;
-    padding: 10px 0;
-  }
-
-  .top-strip-inner {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-  }
-
-  .top-strip-spacer {
-    display: none;
-  }
-
-  .page-shell { padding: 16px 10px 92px; }
-  .content-col { margin-right: 0; }
-
-  .form-col {
-    position: static !important;
-    top: auto;
-    right: auto;
-    width: 100%;
-    max-height: none;
-    overflow-y: visible;
-    margin-top: 22px;
-  }
-
-  .cookie-banner {
-    left: 10px;
-    right: 10px;
-    bottom: 10px;
-    max-width: none;
-  }
-}
+      margin-top: 10px;
+      font-size: 0.86rem;
+    }
+
+    .legal-links a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .legal-links a:hover { text-decoration: underline; }
+
+    .cookie-reopen-btn {
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--accent);
+      background: var(--surface-2);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .cookie-reopen-btn:hover {
+      background: var(--accent);
+      color: #062033;
+    }
+
+    .form-col {
+      position: fixed;
+      top: calc(var(--header-h) + 18px);
+      right: max(20px, calc((100vw - 1380px) / 2 + 20px));
+      width: var(--form-w);
+      max-height: calc(100vh - var(--header-h) - 32px);
+      overflow-y: auto;
+      z-index: 90;
+    }
+
+    .form-col .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .tabs-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .tabs-guide-label {
+      font-size: 0.69rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+
+    .tab-btn {
+      min-height: 40px;
+      padding: 6px 8px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-weight: 600;
+      font-size: 0.78rem;
+      line-height: 1.2;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tab-btn:hover { border-color: var(--accent); }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #062033;
+      border-color: var(--accent);
+    }
+
+    .tab-desc {
+      margin: 0 0 10px;
+      color: var(--muted);
+      font-size: 0.78rem;
+      line-height: 1.35;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.69rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      font-weight: 700;
+      margin: 11px 0 6px;
+      padding-bottom: 3px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title:first-of-type { margin-top: 0; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .full { grid-column: 1 / -1; }
+    .tab-fields { display: none; }
+    .tab-fields.active { display: grid; grid-template-columns: 1fr; gap: 8px; }
+
+    label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-bottom: 3px;
+      color: #e2e8f0;
+    }
+
+    .msg-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .msg-reduce-btn {
+      display: none;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--accent);
+      background: var(--surface-2);
+      color: var(--accent);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .msg-reduce-btn:hover {
+      background: var(--accent);
+      color: #062033;
+    }
+
+    .msg-editor-shell {
+      position: relative;
+      width: 100%;
+    }
+
+    .msg-faded-label {
+      position: absolute;
+      top: 9px;
+      left: 11px;
+      margin: 0 !important;
+      pointer-events: none;
+      color: rgba(226, 232, 240, 0.48) !important;
+      font-size: 0.84rem !important;
+      font-weight: 600 !important;
+      transition: opacity 0.16s ease;
+      z-index: 2;
+    }
+
+    .msg-editor-shell.has-text .msg-faded-label {
+      opacity: 0;
+    }
+
+    .msg-editor-shell textarea#messaggio {
+      padding-top: 28px;
+    }
+
+    .msg-modal-submit {
+      display: none;
+    }
+
+    .msg-modal-submit .submit-btn.msg-modal-send-compact {
+      margin-top: 0;
+      min-height: 0;
+      width: auto;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--accent);
+      background: var(--surface-2);
+      color: var(--accent);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .msg-modal-submit .submit-btn.msg-modal-send-compact:hover {
+      background: var(--accent);
+      color: #062033;
+    }
+
+    .msg-alert-inline {
+      display: none;
+      margin-top: 6px;
+      padding: 6px 9px;
+      border-radius: 6px;
+      background: var(--err-bg);
+      color: var(--err-text);
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .msg-alert-inline.is-visible {
+      display: block;
+    }
+
+    .msg-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      z-index: 160;
+    }
+
+    body.is-msg-modal-open .msg-backdrop {
+      display: block;
+    }
+
+    .msg-box-wrap.is-centered-modal {
+      position: fixed !important;
+      left: 50% !important;
+      top: 50% !important;
+      transform: translate(-50%, -50%) !important;
+      width: var(--msg-modal-w) !important;
+      max-height: calc(100vh - 16px);
+      overflow-y: auto;
+      z-index: 170 !important;
+      background: #1e293b !important;
+      border: 2px solid var(--accent) !important;
+      border-radius: 12px;
+      padding: 14px;
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.95);
+    }
+
+    .msg-box-wrap.is-centered-modal .msg-reduce-btn {
+      display: inline-block;
+    }
+
+    .msg-box-wrap.is-centered-modal textarea#messaggio {
+      min-height: var(--msg-modal-ta-h);
+      padding-top: 30px;
+      font-size: 1rem;
+      line-height: 1.5;
+      background: #0b1220 !important;
+      color: #f8fafc !important;
+      border-color: var(--accent);
+    }
+
+    .msg-box-wrap.is-centered-modal .msg-modal-submit {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    body.is-mobile-layout.is-landscape .msg-box-wrap.is-centered-modal .msg-modal-body {
+      display: flex;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    body.is-mobile-layout.is-landscape .msg-box-wrap.is-centered-modal .msg-editor-shell {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    body.is-mobile-layout.is-landscape .msg-box-wrap.is-centered-modal .msg-top-bar {
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: flex-start;
+      margin-bottom: 0;
+      min-width: 132px;
+      flex-shrink: 0;
+    }
+
+    body.is-mobile-layout.is-landscape .msg-box-wrap.is-centered-modal .msg-modal-submit {
+      display: block;
+      margin-top: auto;
+    }
+
+    body.is-mobile-layout.is-landscape .msg-box-wrap.is-centered-modal .msg-modal-submit .submit-btn.msg-modal-send-compact {
+      width: 100%;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 6px 9px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-family: inherit;
+    }
+
+    input.is-field-error,
+    select.is-field-error,
+    textarea.is-field-error {
+      border-color: #f87171;
+      box-shadow: 0 0 0 1px rgba(248, 113, 113, 0.45);
+    }
+
+    input[type="checkbox"] {
+      width: auto;
+      margin: 2px 0 0 0;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .ml-quick-box {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .checkbox-wrap {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 8px;
+      border-radius: 7px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .checkbox-label {
+      margin: 0;
+      font-size: 0.72rem;
+      font-weight: 400;
+      color: #cbd5e1;
+      line-height: 1.35;
+      cursor: pointer;
+    }
+
+    .ml-action-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .ml-sub-btn {
+      min-height: 34px;
+      padding: 6px 14px;
+      background: var(--surface-2);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-align: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .ml-sub-btn:hover {
+      background: var(--accent);
+      color: #062033;
+    }
+
+    .ml-note-text {
+      flex: 1 1 auto;
+      min-width: 0;
+      font-size: 0.71rem;
+      color: var(--muted);
+      line-height: 1.32;
+    }
+
+    .ml-quick-status {
+      font-size: 0.73rem;
+      color: var(--muted);
+      line-height: 1.3;
+    }
+
+    textarea {
+      min-height: 92px;
+      resize: vertical;
+      line-height: 1.45;
+    }
+
+    .submit-btn {
+      margin-top: 11px;
+      min-height: 38px;
+      width: 100%;
+      padding: 9px 14px;
+      background: var(--accent-dark);
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .submit-btn:hover { background: var(--accent); color: #062033; }
+
+    .feedback {
+      margin-top: 10px;
+      padding: 8px 10px;
+      border-radius: 7px;
+      display: none;
+      font-size: 0.8rem;
+    }
+
+    .feedback.ok { display: block; background: var(--ok-bg); color: var(--ok-text); }
+    .feedback.err { display: block; background: var(--err-bg); color: var(--err-text); }
+
+    .cookie-banner {
+      position: fixed;
+      bottom: 14px;
+      left: 20px;
+      right: 20px;
+      max-width: 780px;
+      z-index: 220;
+      background: var(--surface-2);
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      padding: 12px 14px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+      display: flex !important;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.8rem;
+      color: #e2e8f0;
+    }
+
+    .cookie-banner.is-hidden {
+      display: none !important;
+    }
+
+    .cookie-banner a {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    .cookie-btn {
+      min-height: 34px;
+      padding: 6px 14px;
+      border: none;
+      border-radius: 6px;
+      background: var(--accent);
+      color: #062033;
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-align: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* =========================================================================
+       DISPOSIZIONE COLONNE SU SCHERMI STRETTI / MOBILE (STILE DESKTOP PRESERVATO)
+       ========================================================================= */
+    @media (max-width: 1024px) {
+      .top-strip {
+        position: static;
+        height: auto;
+        padding: 10px 0;
+      }
+
+      .top-strip-inner {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+      }
+
+      .top-strip-spacer {
+        display: none;
+      }
+
+      .page-shell {
+        padding: 16px 10px 92px;
+      }
+
+      .content-col {
+        margin-right: 0;
+      }
+
+      .rc-workspace.is-unfolding {
+        grid-template-columns: 1fr;
+        margin-top: 16px;
+        justify-items: center;
+      }
+
+      .rc-workspace.is-unfolding .rc-cubes-col {
+        position: static;
+        top: auto;
+        grid-column: 1 / -1;
+        width: 100%;
+        max-width: 540px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px 14px;
+        padding-top: 0;
+        justify-items: center;
+      }
+
+      .rc-workspace.is-unfolding .rc-unfold-stage {
+        grid-column: 1 / -1;
+        width: 100%;
+      }
+
+      .rc-stage-header {
+        top: 6px;
+      }
+
+      .form-col {
+        position: static !important;
+        top: auto;
+        right: auto;
+        width: 100%;
+        max-height: none;
+        overflow-y: visible;
+        margin-top: 22px;
+      }
+
+      .cookie-banner {
+        left: 10px;
+        right: 10px;
+        bottom: 10px;
+        max-width: none;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1648,179 +1380,179 @@ body.is-mobile-layout .cookie-btn {
         </div>
       </div>
 
-<!-- SEZIONE 4 CUBI 3D NELLA HOME -->
-  <section class="rc-home-showcase" aria-label="Catalogo per categoria">
-    <div class="rc-showcase-bar">
-      <div class="rc-showcase-heading-wrap">
-        <div class="hero-rights-banner">
-          <p id="heroRightsMain" class="hero-rights-main">RoCe ScriptLab It</p>
-          <p id="heroRightsSub" class="hero-rights-sub">Cessione &amp; Concessione Diritti d'Autore per Ottimizzazioni Software</p>
-        </div>
-        <h1 id="mainTitle" class="rc-showcase-title">Routine per Automazione CAD, Office e Sviluppo su Misura</h1>
-        <p id="mainSubtitle" class="rc-showcase-sub"></p>
-      </div>
-    </div>
-
-    <div id="rcWorkspace" class="rc-workspace">
-      <div id="rcCubesDock" class="rc-cubes-col"></div>
-      <div id="rcUnfoldStage" class="rc-unfold-stage" aria-live="polite"></div>
-    </div>
-  </section>
-
-  <article class="info-card">
-    <h2 id="info1Title">Automazione CAD e Routine AutoLISP</h2>
-    <p id="info1Body">Routine pronte o dedicate per ispezionare blocchi, gestire cartigli, velocizzare flussi tecnici e ridurre le operazioni ripetitive in ambiente CAD.</p>
-
-    <h2 id="info2Title">Licenze per Postazione e Sviluppo su Misura</h2>
-    <p id="info2Body">Concessione d'uso per postazione o sviluppo personalizzato con opzioni di licenza non esclusiva o cessione dei diritti.</p>
-
-    <h2 id="info3Title">Assistenza Tecnica Tracciata</h2>
-    <p id="info3Body">Ogni richiesta di assistenza legata a una chiave licenza abbina automaticamente la routine di riferimento per velocizzare il supporto.</p>
-  </article>
-
-  <section id="privacy-cookies" class="legal-card" aria-label="Informativa Privacy e Cookie">
-    <h2 id="privacyTitle">Informativa Privacy (GDPR) &amp; Cookie Policy</h2>
-    <p id="privacyBody1">Titolare del trattamento: RoCe ScriptLab It (RoCe.ScriptLab.It@gmail.com). I dati inseriti nel modulo sono trattati per rispondere a richieste di contatto, assistenza, preventivi o licenze.</p>
-    <p id="privacyBody2">Conservazione dati: le richieste senza ordine confermato vengono rimosse trascorsi 90 giorni solari. L'iscrizione alla mailing list &egrave; facoltativa e revocabile in qualsiasi momento: alla data successiva dello scadere dei 90 giorni dalla disiscrizione i dati verranno eliminati dalla banca dati di RoCe ScriptLab It.</p>
-    <p id="cookieBody">Cookie Policy: questo sito utilizza esclusivamente cookie tecnici essenziali per il funzionamento e la lingua, senza cookie di profilazione; per informativa estesa su trattamento dati e cookie visita (premi su) Privacy &amp; Cookie Policy.</p>
-
-    <h3 id="reqTitle" class="legal-accent-title">Requisiti e Compatibilit&agrave;</h3>
-    <p id="reqBody">Script sviluppati per operare in ambiente Windows e integrarsi con flussi di lavoro basati su software CAD e strumenti di produttività d'ufficio.</p>
-
-    <h3 id="trademarksTitle" class="legal-accent-title">Nota sui marchi</h3>
-    <p id="trademarksBody">Tutti i marchi, denominazioni commerciali e loghi citati appartengono ai rispettivi proprietari. I software/script presentati sono sviluppati in modo indipendente e non sono sponsorizzati, approvati o affiliati alle società produttrici delle piattaforme menzionate.</p>
-
-    <div class="legal-links">
-      <a href="privacy-cookies.html" id="linkExtendedPolicy">Informativa estesa Privacy &amp; Cookie</a>
-      <a href="mailto:RoCe.ScriptLab.It@gmail.com" id="linkPrivacyMail">Contatta il Titolare: RoCe.ScriptLab.It@gmail.com</a>
-      <button type="button" id="btnReopenCookie" class="cookie-reopen-btn" onclick="riapriBannerCookie()">Avviso Cookie</button>
-    </div>
-  </section>
-</main>
-
-<aside id="formCol" class="form-col" aria-label="Modulo richieste">
-  <section class="card">
-    <div class="tabs-header-row">
-      <span id="tabsGuideLabel" class="tabs-guide-label">Tipo richiesta</span>
-    </div>
-
-    <nav class="tabs" aria-label="Request sections">
-      <button type="button" class="tab-btn" data-tab="PRIMO_CONTATTO" onclick="selectTab(this)" id="tab_PRIMO_CONTATTO">Primo<br>contatto</button>
-      <button type="button" class="tab-btn" data-tab="SVILUPPO_PERSONALIZZATO" onclick="selectTab(this)" id="tab_SVILUPPO_PERSONALIZZATO">Sviluppo personalizzato</button>
-      <button type="button" class="tab-btn" data-tab="ASSISTENZA" onclick="selectTab(this)" id="tab_ASSISTENZA">Assistenza</button>
-      <button type="button" class="tab-btn" data-tab="LICENZA" onclick="selectTab(this)" id="tab_LICENZA">Licenza</button>
-    </nav>
-
-    <p id="tabDescription" class="tab-desc"></p>
-
-    <form id="roceForm" onsubmit="submitForm(event)">
-      <div id="secMsgTitle" class="section-title">
-        <span id="secMsgLabel">Messaggio</span>
-      </div>
-      <div id="msgAnchor">
-        <div id="msgBoxWrap" class="grid msg-box-wrap">
-          <div class="full msg-modal-body">
-            <div id="msgEditorShell" class="msg-editor-shell">
-              <label id="lblMessaggio" class="msg-faded-label" for="messaggio">Descrizione *</label>
-              <textarea id="messaggio" required placeholder="Scrivi qui il tuo messaggio..."></textarea>
+      <!-- SEZIONE 4 CUBI 3D NELLA HOME -->
+      <section class="rc-home-showcase" aria-label="Catalogo per categoria">
+        <div class="rc-showcase-bar">
+          <div class="rc-showcase-heading-wrap">
+            <div class="hero-rights-banner">
+              <p id="heroRightsMain" class="hero-rights-main">RoCe ScriptLab It</p>
+              <p id="heroRightsSub" class="hero-rights-sub">Cessione &amp; Concessione Diritti d'Autore per Ottimizzazioni Software</p>
             </div>
-            <div class="msg-top-bar">
-              <button type="button" id="btnReduceMsgModal" class="msg-reduce-btn" onclick="reduceMessageModalWithEmailCheck()">Riduci</button>
-              <div class="msg-modal-submit">
-                <button type="button" id="submitBtnModal" class="submit-btn msg-modal-send-compact" onclick="handleSendMailAction()">Invia Mail</button>
+            <h1 id="mainTitle" class="rc-showcase-title">Routine per Automazione CAD, Office e Sviluppo su Misura</h1>
+            <p id="mainSubtitle" class="rc-showcase-sub"></p>
+          </div>
+        </div>
+
+        <div id="rcWorkspace" class="rc-workspace">
+          <div id="rcCubesDock" class="rc-cubes-col"></div>
+          <div id="rcUnfoldStage" class="rc-unfold-stage" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <article class="info-card">
+        <h2 id="info1Title">Automazione CAD e Routine AutoLISP</h2>
+        <p id="info1Body">Routine pronte o dedicate per ispezionare blocchi, gestire cartigli, velocizzare flussi tecnici e ridurre le operazioni ripetitive in ambiente CAD.</p>
+
+        <h2 id="info2Title">Licenze per Postazione e Sviluppo su Misura</h2>
+        <p id="info2Body">Concessione d'uso per postazione o sviluppo personalizzato con opzioni di licenza non esclusiva o cessione dei diritti.</p>
+
+        <h2 id="info3Title">Assistenza Tecnica Tracciata</h2>
+        <p id="info3Body">Ogni richiesta di assistenza legata a una chiave licenza abbina automaticamente la routine di riferimento per velocizzare il supporto.</p>
+      </article>
+
+      <section id="privacy-cookies" class="legal-card" aria-label="Informativa Privacy e Cookie">
+        <h2 id="privacyTitle">Informativa Privacy (GDPR) &amp; Cookie Policy</h2>
+        <p id="privacyBody1">Titolare del trattamento: RoCe ScriptLab It (RoCe.ScriptLab.It@gmail.com). I dati inseriti nel modulo sono trattati per rispondere a richieste di contatto, assistenza, preventivi o licenze.</p>
+        <p id="privacyBody2">Conservazione dati: le richieste senza ordine confermato vengono rimosse trascorsi 90 giorni solari. L'iscrizione alla mailing list &egrave; facoltativa e revocabile in qualsiasi momento: alla data successiva dello scadere dei 90 giorni dalla disiscrizione i dati verranno eliminati dalla banca dati di RoCe ScriptLab It.</p>
+        <p id="cookieBody">Cookie Policy: questo sito utilizza esclusivamente cookie tecnici essenziali per il funzionamento e la lingua, senza cookie di profilazione; per informativa estesa su trattamento dati e cookie visita (premi su) Privacy &amp; Cookie Policy.</p>
+
+        <h3 id="reqTitle" class="legal-accent-title">Requisiti e Compatibilit&agrave;</h3>
+        <p id="reqBody">Script sviluppati per operare in ambiente Windows e integrarsi con flussi di lavoro basati su software CAD e strumenti di produttività d'ufficio.</p>
+
+        <h3 id="trademarksTitle" class="legal-accent-title">Nota sui marchi</h3>
+        <p id="trademarksBody">Tutti i marchi, denominazioni commerciali e loghi citati appartengono ai rispettivi proprietari. I software/script presentati sono sviluppati in modo indipendente e non sono sponsorizzati, approvati o affiliati alle società produttrici delle piattaforme menzionate.</p>
+
+        <div class="legal-links">
+          <a href="privacy-cookies.html" id="linkExtendedPolicy">Informativa estesa Privacy &amp; Cookie</a>
+          <a href="mailto:RoCe.ScriptLab.It@gmail.com" id="linkPrivacyMail">Contatta il Titolare: RoCe.ScriptLab.It@gmail.com</a>
+          <button type="button" id="btnReopenCookie" class="cookie-reopen-btn" onclick="riapriBannerCookie()">Avviso Cookie</button>
+        </div>
+      </section>
+    </main>
+
+    <aside id="formCol" class="form-col" aria-label="Modulo richieste">
+      <section class="card">
+        <div class="tabs-header-row">
+          <span id="tabsGuideLabel" class="tabs-guide-label">Tipo richiesta</span>
+        </div>
+
+        <nav class="tabs" aria-label="Request sections">
+          <button type="button" class="tab-btn" data-tab="PRIMO_CONTATTO" onclick="selectTab(this)" id="tab_PRIMO_CONTATTO">Primo<br>contatto</button>
+          <button type="button" class="tab-btn" data-tab="SVILUPPO_PERSONALIZZATO" onclick="selectTab(this)" id="tab_SVILUPPO_PERSONALIZZATO">Sviluppo personalizzato</button>
+          <button type="button" class="tab-btn" data-tab="ASSISTENZA" onclick="selectTab(this)" id="tab_ASSISTENZA">Assistenza</button>
+          <button type="button" class="tab-btn" data-tab="LICENZA" onclick="selectTab(this)" id="tab_LICENZA">Licenza</button>
+        </nav>
+
+        <p id="tabDescription" class="tab-desc"></p>
+
+        <form id="roceForm" onsubmit="submitForm(event)">
+          <div id="secMsgTitle" class="section-title">
+            <span id="secMsgLabel">Messaggio</span>
+          </div>
+          <div id="msgAnchor">
+            <div id="msgBoxWrap" class="grid msg-box-wrap">
+              <div class="full msg-modal-body">
+                <div id="msgEditorShell" class="msg-editor-shell">
+                  <label id="lblMessaggio" class="msg-faded-label" for="messaggio">Descrizione *</label>
+                  <textarea id="messaggio" required placeholder="Scrivi qui il tuo messaggio..."></textarea>
+                </div>
+                <div class="msg-top-bar">
+                  <button type="button" id="btnReduceMsgModal" class="msg-reduce-btn" onclick="reduceMessageModalWithEmailCheck()">Riduci</button>
+                  <div class="msg-modal-submit">
+                    <button type="button" id="submitBtnModal" class="submit-btn msg-modal-send-compact" onclick="handleSendMailAction()">Invia Mail</button>
+                  </div>
+                </div>
+                <div id="msgEmailAlert" class="msg-alert-inline" role="alert"></div>
               </div>
             </div>
-            <div id="msgEmailAlert" class="msg-alert-inline" role="alert"></div>
           </div>
-        </div>
-      </div>
 
-      <div id="secTabTitle" class="section-title">Oggetto Mail</div>
+          <div id="secTabTitle" class="section-title">Oggetto Mail</div>
 
-      <div id="fields_PRIMO_CONTATTO" class="tab-fields">
-        <div class="full">
-          <label id="lblOggetto" for="oggetto_contatto">Oggetto mail *</label>
-          <input type="text" id="oggetto_contatto" placeholder="Es. Informazioni su routine e compatibilit&agrave; CAD">
-        </div>
-      </div>
-
-      <div id="fields_ASSISTENZA" class="tab-fields">
-        <div class="full">
-          <label id="lblChiaveLic" for="chiave_licenza">Numero / Chiave Licenza *</label>
-          <input type="text" id="chiave_licenza" placeholder="Es. 2026_11_20_01">
-        </div>
-      </div>
-
-      <div id="fields_SVILUPPO_PERSONALIZZATO" class="tab-fields">
-        <div>
-          <label id="lblAmbito" for="ambito">Ambito / Software Target *</label>
-          <input type="text" id="ambito" placeholder="Es. AutoLISP / Automazione cartigli">
-        </div>
-        <div>
-          <label id="lblDiritti" for="tipo_diritti">Tipologia Diritti d'Autore</label>
-          <select id="tipo_diritti">
-            <option value="Non Esclusivo" id="optNonEscl">Non Esclusivo (Licenza d'uso)</option>
-            <option value="Esclusivo" id="optEscl">Esclusivo (Cessione ad personam)</option>
-          </select>
-        </div>
-      </div>
-
-      <div id="fields_LICENZA" class="tab-fields">
-        <div>
-          <label id="lblScriptRichiesto" for="script_richiesto">Nome Script / Routine *</label>
-          <input type="text" id="script_richiesto" placeholder="Es. Gestione Blocchi">
-        </div>
-        <div>
-          <label id="lblNumPostazioni" for="num_postazioni">Numero Postazioni / PC *</label>
-          <input type="number" id="num_postazioni" value="1" min="1">
-        </div>
-      </div>
-
-      <div id="secSenderTitle" class="section-title">Dati dello Scrivente</div>
-      <div class="grid">
-        <div>
-          <label id="lblSoggetto" for="tipo_soggetto">Tipologia *</label>
-          <select id="tipo_soggetto">
-            <option value="Azienda" id="optAzienda" selected>Azienda / Studio Professionale</option>
-            <option value="Privato" id="optPrivato">Privato</option>
-          </select>
-        </div>
-
-        <div>
-          <label id="lblNome" for="nome">Nome / Ragione Sociale *</label>
-          <input type="text" id="nome" required placeholder="Es. Studio Rossi Srl / Mario Rossi">
-        </div>
-
-        <div>
-          <label id="lblEmail" for="email">Email di Riscontro *</label>
-          <input type="email" id="email" required placeholder="nome@studio.it" oninput="clearEmailValidationNotice()">
-        </div>
-
-        <div class="full ml-quick-box">
-          <div class="checkbox-wrap">
-            <input type="checkbox" id="consenso_mailing_list" name="consenso_mailing_list">
-            <label for="consenso_mailing_list" id="lblMailingList" class="checkbox-label">
-              Desidero iscrivermi alla mailing list di RoCe ScriptLab It (facoltativo; alla data successiva dello scadere dei 90 giorni dalla disiscrizione i dati verranno eliminati dalla banca dati di RoCe ScriptLab It).
-            </label>
+          <div id="fields_PRIMO_CONTATTO" class="tab-fields">
+            <div class="full">
+              <label id="lblOggetto" for="oggetto_contatto">Oggetto mail *</label>
+              <input type="text" id="oggetto_contatto" placeholder="Es. Informazioni su routine e compatibilit&agrave; CAD">
+            </div>
           </div>
-          <div class="ml-action-row">
-            <button type="button" id="btnSubscribeQuick" class="ml-sub-btn" onclick="subscribeMailingListDirect()">Iscrivi</button>
-            <span id="mlSubscribeNote" class="ml-note-text">Iscrive subito senza inviare la mail; se la casella &egrave; spuntata, l'iscrizione avviene in automatico con Invia Mail.</span>
+
+          <div id="fields_ASSISTENZA" class="tab-fields">
+            <div class="full">
+              <label id="lblChiaveLic" for="chiave_licenza">Numero / Chiave Licenza *</label>
+              <input type="text" id="chiave_licenza" placeholder="Es. 2026_11_20_01">
+            </div>
           </div>
-          <span id="mlQuickStatus" class="ml-quick-status" role="status"></span>
-        </div>
 
-        <div>
-          <label id="lblOs" for="os">Sistema Operativo *</label>
-          <input type="text" id="os" required placeholder="Es. Windows 11">
-        </div>
-      </div>
+          <div id="fields_SVILUPPO_PERSONALIZZATO" class="tab-fields">
+            <div>
+              <label id="lblAmbito" for="ambito">Ambito / Software Target *</label>
+              <input type="text" id="ambito" placeholder="Es. AutoLISP / Automazione cartigli">
+            </div>
+            <div>
+              <label id="lblDiritti" for="tipo_diritti">Tipologia Diritti d'Autore</label>
+              <select id="tipo_diritti">
+                <option value="Non Esclusivo" id="optNonEscl">Non Esclusivo (Licenza d'uso)</option>
+                <option value="Esclusivo" id="optEscl">Esclusivo (Cessione ad personam)</option>
+              </select>
+            </div>
+          </div>
 
-      <button type="submit" id="submitBtn" class="submit-btn">Invia Mail</button>
-      <div id="feedback" class="feedback" role="status"></div>
-    </form>
-  </section>
-</aside>
+          <div id="fields_LICENZA" class="tab-fields">
+            <div>
+              <label id="lblScriptRichiesto" for="script_richiesto">Nome Script / Routine *</label>
+              <input type="text" id="script_richiesto" placeholder="Es. Gestione Blocchi">
+            </div>
+            <div>
+              <label id="lblNumPostazioni" for="num_postazioni">Numero Postazioni / PC *</label>
+              <input type="number" id="num_postazioni" value="1" min="1">
+            </div>
+          </div>
+
+          <div id="secSenderTitle" class="section-title">Dati dello Scrivente</div>
+          <div class="grid">
+            <div>
+              <label id="lblSoggetto" for="tipo_soggetto">Tipologia *</label>
+              <select id="tipo_soggetto">
+                <option value="Azienda" id="optAzienda" selected>Azienda / Studio Professionale</option>
+                <option value="Privato" id="optPrivato">Privato</option>
+              </select>
+            </div>
+
+            <div>
+              <label id="lblNome" for="nome">Nome / Ragione Sociale *</label>
+              <input type="text" id="nome" required placeholder="Es. Studio Rossi Srl / Mario Rossi">
+            </div>
+
+            <div>
+              <label id="lblEmail" for="email">Email di Riscontro *</label>
+              <input type="email" id="email" required placeholder="nome@studio.it" oninput="clearEmailValidationNotice()">
+            </div>
+
+            <div class="full ml-quick-box">
+              <div class="checkbox-wrap">
+                <input type="checkbox" id="consenso_mailing_list" name="consenso_mailing_list">
+                <label for="consenso_mailing_list" id="lblMailingList" class="checkbox-label">
+                  Desidero iscrivermi alla mailing list di RoCe ScriptLab It (facoltativo; alla data successiva dello scadere dei 90 giorni dalla disiscrizione i dati verranno eliminati dalla banca dati di RoCe ScriptLab It).
+                </label>
+              </div>
+              <div class="ml-action-row">
+                <button type="button" id="btnSubscribeQuick" class="ml-sub-btn" onclick="subscribeMailingListDirect()">Iscrivi</button>
+                <span id="mlSubscribeNote" class="ml-note-text">Iscrive subito senza inviare la mail; se la casella &egrave; spuntata, l'iscrizione avviene in automatico con Invia Mail.</span>
+              </div>
+              <span id="mlQuickStatus" class="ml-quick-status" role="status"></span>
+            </div>
+
+            <div>
+              <label id="lblOs" for="os">Sistema Operativo *</label>
+              <input type="text" id="os" required placeholder="Es. Windows 11">
+            </div>
+          </div>
+
+          <button type="submit" id="submitBtn" class="submit-btn">Invia Mail</button>
+          <div id="feedback" class="feedback" role="status"></div>
+        </form>
+      </section>
+    </aside>
   </div>
 
   <div id="cookieBanner" class="cookie-banner" role="region" aria-label="Cookie notice">
@@ -1919,7 +1651,7 @@ body.is-mobile-layout .cookie-btn {
         midGridPrompt: "Premi per svolgere\nil cubo di interesse",
         closeCube: "Avvolgi sviluppo",
         reduceLabel: "Riduci",
-        activeHint: "Aperto",
+        activeHint: "Scorri in basso\nper i prodotti",
         inLavorazione: "In lavorazione",
         apriElenco: "Apri elenco",
         vediAltre: "Vedi {k} altre",
@@ -2016,7 +1748,7 @@ body.is-mobile-layout .cookie-btn {
         midGridPrompt: "Tap to unfold\nthe cube of interest",
         closeCube: "Close cube",
         reduceLabel: "Reduce",
-        activeHint: "Open",
+        activeHint: "Scroll down\nfor products",
         inLavorazione: "In lavorazione",
         apriElenco: "Open list",
         vediAltre: "See {k} more",
@@ -2228,24 +1960,25 @@ body.is-mobile-layout .cookie-btn {
         const containerW = (stageEl && stageEl.clientWidth > 180)
           ? stageEl.clientWidth
           : Math.max(280, vw - 20);
-        const computedCell = Math.max(96, Math.min(220, Math.floor((containerW - 12) / 3.15)));
+        const computedCell = Math.max(96, Math.min(210, Math.floor((containerW - 16) / 3.25)));
         document.documentElement.style.setProperty("--net-cell", computedCell + "px");
 
-        const maxZoomW = (vw - 12) / Math.max(80, computedCell);
-        const maxZoomH = portrait
-          ? (vh - 76) / Math.max(80, computedCell)
-          : (vh - 48) / Math.max(80, computedCell);
-        const targetZoom = portrait
-          ? Math.max(2.35, Math.min(2.95, Math.min(maxZoomW, maxZoomH)))
-          : Math.max(1.45, Math.min(1.95, Math.min(maxZoomW * 0.82, maxZoomH)));
-        document.documentElement.style.setProperty("--mobile-zoom", targetZoom.toFixed(2));
+        /* Scheda selezionata al centro schermo: larga quanto lo schermo in verticale, basata sull'altezza in orizzontale */
+        const targetSize = portrait
+          ? Math.max(220, vw - 20)
+          : Math.max(200, vh - 36);
+        const targetZoom = Math.max(1.25, targetSize / Math.max(80, computedCell));
+        document.documentElement.style.setProperty("--mobile-zoom", targetZoom.toFixed(3));
 
+        /* Campo corpo messaggio al centro schermo: adattato alla larghezza in verticale, in base all'altezza in orizzontale */
         if (portrait) {
-          document.documentElement.style.setProperty("--msg-modal-w", Math.min(vw - 16, 560) + "px");
-          document.documentElement.style.setProperty("--msg-modal-ta-h", Math.max(250, Math.min(400, Math.floor(vh * 0.42))) + "px");
+          document.documentElement.style.setProperty("--msg-modal-w", Math.max(260, vw - 16) + "px");
+          document.documentElement.style.setProperty("--msg-modal-ta-h", Math.max(240, Math.min(420, Math.floor(vh * 0.44))) + "px");
         } else {
-          document.documentElement.style.setProperty("--msg-modal-w", Math.min(Math.floor(vw * 0.78), 680) + "px");
-          document.documentElement.style.setProperty("--msg-modal-ta-h", Math.max(165, Math.min(270, Math.floor(vh * 0.44))) + "px");
+          const landscapeModalH = Math.max(210, vh - 24);
+          const landscapeModalW = Math.min(vw - 24, Math.max(460, Math.floor(vh * 1.35)));
+          document.documentElement.style.setProperty("--msg-modal-w", landscapeModalW + "px");
+          document.documentElement.style.setProperty("--msg-modal-ta-h", Math.max(150, landscapeModalH - 56) + "px");
         }
       } else {
         document.documentElement.style.setProperty("--mobile-zoom", "1.75");
