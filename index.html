@@ -1,7 +1,7 @@
 <!--
 ================================================================================
 PROGETTO: RoCe ScriptLab It - Home Vetrina 4 Cubi 3D & Modulo Richieste
-FILE: index.html
+FILE: index.html (versione solo desktop)
 ================================================================================
 -->
 <!DOCTYPE html>
@@ -36,7 +36,6 @@ FILE: index.html
       --header-h: 52px;
       --form-w: 312px;
       --net-cell: 142px;
-      --mobile-zoom: 2.55;
       --msg-modal-w: min(640px, calc(100vw - 24px));
       --msg-modal-ta-h: 240px;
     }
@@ -199,7 +198,10 @@ FILE: index.html
       color: var(--muted);
       line-height: 1.35;
     }
+```[cite: 3]
 
+### Blocco 2 — CSS cubi 3D e palco di sviluppo
+```css
     /* =========================================================================
        VETRINA 4 CUBI 3D SNELLI (GRIGLIA 2x2 <-> COLONNA STRETTA + SVILUPPO)
        ========================================================================= */
@@ -312,7 +314,6 @@ FILE: index.html
     }
 
     .rc-cube-trigger:hover,
-    .rc-cube-trigger:active,
     .rc-cube-trigger:focus-visible {
       transform: translateY(-3px);
       outline: none;
@@ -345,7 +346,6 @@ FILE: index.html
     }
 
     .rc-cube-trigger:hover .rc-cube-svg,
-    .rc-cube-trigger:active .rc-cube-svg,
     .rc-cube-trigger:focus-visible .rc-cube-svg {
       transform: scale(1.1);
       filter: drop-shadow(0 0 14px rgba(56, 189, 248, 0.92));
@@ -366,7 +366,6 @@ FILE: index.html
     }
 
     .rc-cube-trigger:hover .rc-cube-label,
-    .rc-cube-trigger:active .rc-cube-label,
     .rc-cube-trigger:focus-visible .rc-cube-label {
       color: var(--accent);
       text-shadow: 0 0 10px rgba(56, 189, 248, 0.65);
@@ -551,75 +550,16 @@ FILE: index.html
       transform: scale(1);
     }
 
-    @media (hover: hover) and (pointer: fine) {
-      .rc-face-card.is-settled:hover {
-        transform: scale(1.75);
-        border-radius: 8px;
-        border-color: var(--accent);
-        box-shadow: 0 24px 42px rgba(2, 6, 23, 0.92), 0 0 0 2px rgba(56, 189, 248, 0.75);
-        z-index: 30;
-      }
+    .rc-face-card.is-settled:hover {
+      transform: scale(1.75);
+      border-radius: 8px;
+      border-color: var(--accent);
+      box-shadow: 0 24px 42px rgba(2, 6, 23, 0.92), 0 0 0 2px rgba(56, 189, 248, 0.75);
+      z-index: 30;
     }
 
     .rc-card-reduce-btn {
       display: none;
-      position: absolute;
-      z-index: 10;
-      padding: 4px 10px;
-      border-radius: 6px;
-      border: 1px solid var(--accent);
-      background: var(--surface-2);
-      color: var(--accent);
-      font-size: 0.84rem;
-      font-weight: 700;
-      text-align: center;
-      cursor: pointer;
-      white-space: nowrap;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.65);
-    }
-
-    .rc-card-reduce-btn:hover {
-      background: var(--accent);
-      color: #062033;
-    }
-
-    /* Scheda selezionata su mobile/touch: al centro schermo e adattata alla larghezza in verticale / altezza in orizzontale */
-    body.is-mobile-layout .rc-face-card.is-settled.is-touch-zoomed,
-    body.is-narrow-layout .rc-face-card.is-settled.is-touch-zoomed {
-      position: fixed !important;
-      left: 50% !important;
-      top: 50% !important;
-      width: var(--net-cell) !important;
-      height: var(--net-cell) !important;
-      transform: translate(-50%, -50%) scale(var(--mobile-zoom)) !important;
-      border-radius: 8px;
-      border-color: var(--accent);
-      box-shadow: 0 28px 54px rgba(2, 6, 23, 0.96), 0 0 0 2px rgba(56, 189, 248, 0.85);
-      z-index: 150 !important;
-      overflow: visible;
-    }
-
-    body.is-mobile-layout .rc-face-card.is-settled.is-touch-zoomed .rc-card-reduce-btn,
-    body.is-narrow-layout .rc-face-card.is-settled.is-touch-zoomed .rc-card-reduce-btn {
-      display: inline-block;
-    }
-
-    body.is-mobile-layout.is-portrait .rc-face-card.is-settled.is-touch-zoomed .rc-card-reduce-btn,
-    body.is-narrow-layout.is-portrait .rc-face-card.is-settled.is-touch-zoomed .rc-card-reduce-btn {
-      top: -16px;
-      right: 0;
-      left: auto;
-      transform: scale(calc(1 / var(--mobile-zoom)));
-      transform-origin: bottom right;
-    }
-
-    body.is-mobile-layout.is-landscape .rc-face-card.is-settled.is-touch-zoomed .rc-card-reduce-btn,
-    body.is-narrow-layout.is-landscape .rc-face-card.is-settled.is-touch-zoomed .rc-card-reduce-btn {
-      top: 50%;
-      left: calc(100% + 6px);
-      right: auto;
-      transform: translateY(-50%) scale(calc(1 / var(--mobile-zoom)));
-      transform-origin: left center;
     }
 
     .rc-face-link {
@@ -741,7 +681,10 @@ FILE: index.html
       border-color: var(--accent);
       color: var(--accent);
     }
+```[cite: 3]
 
+### Blocco 3 — CSS card informative, form, modale messaggio e cookie banner
+```css
     /* =========================================================================
        CONTENUTI DESCRITTIVI, PRIVACY & FORM
        ========================================================================= */
@@ -1084,35 +1027,6 @@ FILE: index.html
       align-items: center;
     }
 
-    body.is-mobile-layout.is-landscape .msg-box-wrap.is-centered-modal .msg-modal-body {
-      display: flex;
-      gap: 10px;
-      align-items: stretch;
-    }
-
-    body.is-mobile-layout.is-landscape .msg-box-wrap.is-centered-modal .msg-editor-shell {
-      flex: 1 1 auto;
-      min-width: 0;
-    }
-
-    body.is-mobile-layout.is-landscape .msg-box-wrap.is-centered-modal .msg-top-bar {
-      flex-direction: column;
-      align-items: stretch;
-      justify-content: flex-start;
-      margin-bottom: 0;
-      min-width: 132px;
-      flex-shrink: 0;
-    }
-
-    body.is-mobile-layout.is-landscape .msg-box-wrap.is-centered-modal .msg-modal-submit {
-      display: block;
-      margin-top: auto;
-    }
-
-    body.is-mobile-layout.is-landscape .msg-box-wrap.is-centered-modal .msg-modal-submit .submit-btn.msg-modal-send-compact {
-      width: 100%;
-    }
-
     input, select, textarea {
       width: 100%;
       padding: 6px 9px;
@@ -1280,81 +1194,12 @@ FILE: index.html
       cursor: pointer;
       flex-shrink: 0;
     }
-
-    /* =========================================================================
-       DISPOSIZIONE COLONNE SU SCHERMI STRETTI / MOBILE (STILE DESKTOP PRESERVATO)
-       ========================================================================= */
-    @media (max-width: 1024px) {
-      .top-strip {
-        position: static;
-        height: auto;
-        padding: 10px 0;
-      }
-
-      .top-strip-inner {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
-      }
-
-      .top-strip-spacer {
-        display: none;
-      }
-
-      .page-shell {
-        padding: 16px 10px 92px;
-      }
-
-      .content-col {
-        margin-right: 0;
-      }
-
-      .rc-workspace.is-unfolding {
-        grid-template-columns: 1fr;
-        margin-top: 16px;
-        justify-items: center;
-      }
-
-      .rc-workspace.is-unfolding .rc-cubes-col {
-        position: static;
-        top: auto;
-        grid-column: 1 / -1;
-        width: 100%;
-        max-width: 540px;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 14px 14px;
-        padding-top: 0;
-        justify-items: center;
-      }
-
-      .rc-workspace.is-unfolding .rc-unfold-stage {
-        grid-column: 1 / -1;
-        width: 100%;
-      }
-
-      .rc-stage-header {
-        top: 6px;
-      }
-
-      .form-col {
-        position: static !important;
-        top: auto;
-        right: auto;
-        width: 100%;
-        max-height: none;
-        overflow-y: visible;
-        margin-top: 22px;
-      }
-
-      .cookie-banner {
-        left: 10px;
-        right: 10px;
-        bottom: 10px;
-        max-width: none;
-      }
-    }
   </style>
 </head>
+```[cite: 3]
+
+### Blocco 4 — Corpo HTML (`<body>`)
+```html
 <body>
   <div id="msgBackdrop" class="msg-backdrop" onclick="closeMessageModalOnly()"></div>
 
@@ -1380,7 +1225,6 @@ FILE: index.html
         </div>
       </div>
 
-      <!-- SEZIONE 4 CUBI 3D NELLA HOME -->
       <section class="rc-home-showcase" aria-label="Catalogo per categoria">
         <div class="rc-showcase-bar">
           <div class="rc-showcase-heading-wrap">
@@ -1562,7 +1406,10 @@ FILE: index.html
     </span>
     <button type="button" id="cookieAcceptBtn" class="cookie-btn" onclick="accettaCookieTecnici()">OK</button>
   </div>
+```[cite: 3]
 
+### Blocco 5 — JavaScript (prima metà: dati, traduzioni, modale e cubi 3D)
+```html
   <script src="catalogo.js"></script>
   <script>
     const WEB_APP_URL = "https://script.google.com/macros/s/AKfycby6jJGPAIzVHJ-aogjHg5cUrS2_FXZ7nnTts2Iqr6dh4iLj2iuuOr4Jcl-9Z21Tk_w0ig/exec";
@@ -1647,7 +1494,7 @@ FILE: index.html
         maintenanceSub: "Aggiornamenti e collaudo in corso. L'invio pubblico del modulo &egrave; temporaneamente sospeso.",
         mainTitle: "Routine per Automazione CAD, Office e Sviluppo su Misura",
         mainSubtitle: "",
-        stageFaceGuide: "Passa su una faccia (o toccala su telefono) per ingrandirla, e premila di nuovo per aprire la scheda.",
+        stageFaceGuide: "Passa su una faccia per ingrandirla e premila per aprire la scheda.",
         midGridPrompt: "Premi per svolgere\nil cubo di interesse",
         closeCube: "Avvolgi sviluppo",
         reduceLabel: "Riduci",
@@ -1744,8 +1591,8 @@ FILE: index.html
         maintenanceSub: "Updates and testing in progress. Public form submission is temporarily suspended.",
         mainTitle: "CAD Automation, Office Routines & Custom Development",
         mainSubtitle: "",
-        stageFaceGuide: "Hover or tap a face on mobile to scale it, and tap it again to open its page.",
-        midGridPrompt: "Tap to unfold\nthe cube of interest",
+        stageFaceGuide: "Hover a face to scale it and click to open its page.",
+        midGridPrompt: "Click to unfold\nthe cube of interest",
         closeCube: "Close cube",
         reduceLabel: "Reduce",
         activeHint: "Scroll down\nfor products",
@@ -1836,19 +1683,6 @@ FILE: index.html
 
     const slotClasses = ["rc-slot-1", "rc-slot-2", "rc-slot-3", "rc-slot-4", "rc-slot-5", "rc-slot-6"];
 
-    function isTouchDevice() {
-      return (window.matchMedia && window.matchMedia("(pointer: coarse)").matches) || ("ontouchstart" in window);
-    }
-
-    function isPortraitScreen() {
-      const vw = Math.max(document.documentElement.clientWidth || 0, window.innerWidth || 0);
-      const vh = Math.max(document.documentElement.clientHeight || 0, window.innerHeight || 0);
-      if (window.matchMedia && window.matchMedia("(orientation: portrait)").matches && vw <= vh * 1.15) {
-        return true;
-      }
-      return vh >= vw;
-    }
-
     function syncFadedMessageLabel() {
       const ta = document.getElementById("messaggio");
       const shell = document.getElementById("msgEditorShell");
@@ -1935,70 +1769,22 @@ FILE: index.html
       });
     }
 
-    function updateResponsiveLayout() {
-      const vw = Math.max(
-        document.documentElement.clientWidth || 0,
-        window.innerWidth || 0
-      );
-      const vh = Math.max(
-        document.documentElement.clientHeight || 0,
-        window.innerHeight || 0
-      );
-      const isMobile = vw <= 1024 || isTouchDevice();
-      const isNarrow = vw <= 1024;
-      const portrait = isPortraitScreen();
-
-      document.body.classList.toggle("is-mobile-layout", isMobile);
-      document.body.classList.toggle("is-narrow-layout", isNarrow);
-      document.body.classList.toggle("is-portrait", (isMobile || isNarrow) && portrait);
-      document.body.classList.toggle("is-landscape", (isMobile || isNarrow) && !portrait);
+    function updateDesktopLayout() {
+      document.documentElement.style.setProperty("--msg-modal-w", "min(640px, calc(100vw - 24px))");
+      document.documentElement.style.setProperty("--msg-modal-ta-h", "240px");
 
       const stageEl = document.getElementById("rcUnfoldStage");
       const contentEl = document.querySelector(".content-col");
-
-      if (isMobile || isNarrow) {
-        const containerW = (stageEl && stageEl.clientWidth > 180)
-          ? stageEl.clientWidth
-          : Math.max(280, vw - 20);
-        const computedCell = Math.max(96, Math.min(210, Math.floor((containerW - 16) / 3.25)));
-        document.documentElement.style.setProperty("--net-cell", computedCell + "px");
-
-        /* Scheda selezionata al centro schermo: larga quanto lo schermo in verticale, basata sull'altezza in orizzontale */
-        const targetSize = portrait
-          ? Math.max(220, vw - 20)
-          : Math.max(200, vh - 36);
-        const targetZoom = Math.max(1.25, targetSize / Math.max(80, computedCell));
-        document.documentElement.style.setProperty("--mobile-zoom", targetZoom.toFixed(3));
-
-        /* Campo corpo messaggio al centro schermo: adattato alla larghezza in verticale, in base all'altezza in orizzontale */
-        if (portrait) {
-          document.documentElement.style.setProperty("--msg-modal-w", Math.max(260, vw - 16) + "px");
-          document.documentElement.style.setProperty("--msg-modal-ta-h", Math.max(240, Math.min(420, Math.floor(vh * 0.44))) + "px");
-        } else {
-          const landscapeModalH = Math.max(210, vh - 24);
-          const landscapeModalW = Math.min(vw - 24, Math.max(460, Math.floor(vh * 1.35)));
-          document.documentElement.style.setProperty("--msg-modal-w", landscapeModalW + "px");
-          document.documentElement.style.setProperty("--msg-modal-ta-h", Math.max(150, landscapeModalH - 56) + "px");
-        }
-      } else {
-        document.documentElement.style.setProperty("--mobile-zoom", "1.75");
-        document.documentElement.style.setProperty("--msg-modal-w", "min(640px, calc(100vw - 24px))");
-        document.documentElement.style.setProperty("--msg-modal-ta-h", "240px");
-
-        const availableW = (stageEl && stageEl.clientWidth > 260)
-          ? stageEl.clientWidth
-          : (contentEl ? Math.max(420, contentEl.clientWidth - 150) : 520);
-        const desktopCell = Math.max(134, Math.min(210, Math.floor((availableW - 24) / 3.75)));
-        document.documentElement.style.setProperty("--net-cell", desktopCell + "px");
-      }
+      const availableW = (stageEl && stageEl.clientWidth > 260)
+        ? stageEl.clientWidth
+        : (contentEl ? Math.max(420, contentEl.clientWidth - 150) : 520);
+      const desktopCell = Math.max(134, Math.min(210, Math.floor((availableW - 24) / 3.75)));
+      document.documentElement.style.setProperty("--net-cell", desktopCell + "px");
 
       fitInfoCards();
     }
 
-    window.addEventListener("resize", updateResponsiveLayout, { passive: true });
-    window.addEventListener("orientationchange", () => {
-      setTimeout(updateResponsiveLayout, 140);
-    }, { passive: true });
+    window.addEventListener("resize", updateDesktopLayout, { passive: true });
 
     function syncMessageModalState() {
       const wrap = document.getElementById("msgBoxWrap");
@@ -2021,7 +1807,7 @@ FILE: index.html
         }
       }
       if (reduceBtn) reduceBtn.textContent = dict.reduceLabel;
-      updateResponsiveLayout();
+      updateDesktopLayout();
     }
 
     function setMessageExpanded(expand, focusField) {
@@ -2056,22 +1842,6 @@ FILE: index.html
       }
     });
 
-    document.addEventListener("pointerdown", (e) => {
-      const card = e.target.closest(".rc-face-card");
-      if (!card) {
-        clearTouchZoom(null);
-      }
-    });
-
-    function clearTouchZoom(exceptCard) {
-      document.querySelectorAll(".rc-face-card.is-touch-zoomed").forEach(c => {
-        if (c !== exceptCard) c.classList.remove("is-touch-zoomed");
-      });
-      if (document.activeElement && document.activeElement.closest && document.activeElement.closest(".rc-face-card") !== exceptCard) {
-        document.activeElement.blur();
-      }
-    }
-
     function getCatSigla(cat) {
       if (cat.id === "AUTOCAD") return "CAD";
       if (cat.id === "OFFICE") return "OFF";
@@ -2082,7 +1852,7 @@ FILE: index.html
     function syncWorkspaceMode() {
       const isOpen = Boolean(openCubeId);
       document.getElementById("rcWorkspace").classList.toggle("is-unfolding", isOpen);
-      updateResponsiveLayout();
+      updateDesktopLayout();
     }
 
     function buildCubeSvg(sigla, isOpen) {
@@ -2145,7 +1915,10 @@ FILE: index.html
         </svg>
       `;
     }
+```[cite: 3]
 
+### Blocco 6 — JavaScript (seconda metà: rendering, form, invio e chiusura file)
+```javascript
     function renderHomeCubes() {
       const dict = i18n[currentLang] || i18n.it;
       const dock = document.getElementById("rcCubesDock");
@@ -2179,22 +1952,6 @@ FILE: index.html
           dock.appendChild(midPrompt);
         }
       });
-    }
-
-    function attachReduceButton(card, dict) {
-      const redBtn = document.createElement("button");
-      redBtn.type = "button";
-      redBtn.className = "rc-card-reduce-btn";
-      redBtn.textContent = dict.reduceLabel;
-      redBtn.addEventListener("click", (ev) => {
-        ev.preventDefault();
-        ev.stopPropagation();
-        card.classList.remove("is-touch-zoomed");
-        if (document.activeElement && card.contains(document.activeElement)) {
-          document.activeElement.blur();
-        }
-      });
-      card.appendChild(redBtn);
     }
 
     function renderHomeUnfoldStage() {
@@ -2248,23 +2005,10 @@ FILE: index.html
       for (let i = 0; i < 6; i++) {
         const card = document.createElement("div");
         card.className = "rc-face-card " + slotClasses[i];
-        attachReduceButton(card, dict);
 
         card.addEventListener("animationend", () => {
           card.classList.add("is-settled");
         }, { once: true });
-
-        card.addEventListener("click", () => {
-          const isLinkCard = Boolean(card.querySelector(".rc-face-link"));
-          if (!isLinkCard && (isTouchDevice() || window.innerWidth <= 1024)) {
-            const wasZoomed = card.classList.contains("is-touch-zoomed");
-            clearTouchZoom(null);
-            if (!wasZoomed) {
-              card.classList.add("is-settled");
-              card.classList.add("is-touch-zoomed");
-            }
-          }
-        });
 
         if (i === 5 && hasOverflow) {
           const moreBtn = document.createElement("button");
@@ -2272,7 +2016,6 @@ FILE: index.html
           moreBtn.className = "rc-face-more-btn";
           moreBtn.innerHTML = `<span class="rc-more-plus">+${remainingCount}</span><span>${escapeHtml(seeMoreLabel)}</span>`;
           moreBtn.onclick = () => {
-            clearTouchZoom(null);
             toggleOverflowList();
             const panel = document.getElementById("rcOverflowPanel");
             if (panel && panel.classList.contains("open")) {
@@ -2290,17 +2033,6 @@ FILE: index.html
             const a = document.createElement("a");
             a.className = "rc-face-link";
             a.href = targetHref;
-
-            a.addEventListener("click", (ev) => {
-              if (!isTouchDevice() && window.innerWidth > 1024) return;
-              if (!card.classList.contains("is-touch-zoomed")) {
-                ev.preventDefault();
-                ev.stopPropagation();
-                clearTouchZoom(card);
-                card.classList.add("is-settled");
-                card.classList.add("is-touch-zoomed");
-              }
-            });
 
             if (entry.immagine) {
               const img = document.createElement("img");
@@ -2353,7 +2085,7 @@ FILE: index.html
       stage.appendChild(ovPanel);
 
       requestAnimationFrame(() => {
-        updateResponsiveLayout();
+        updateDesktopLayout();
         stage.classList.add("is-visible");
       });
     }
@@ -2665,7 +2397,7 @@ FILE: index.html
         .replace(/"/g, "&quot;");
     }
 
-    updateResponsiveLayout();
+    updateDesktopLayout();
     updateRequiredAttributes();
     syncWorkspaceMode();
     setLanguage(currentLang);
