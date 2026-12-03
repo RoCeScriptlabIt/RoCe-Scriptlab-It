@@ -9,71 +9,98 @@ FILE: privacy-cookies.html
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title id="pageTitle">Informativa Privacy &amp; Cookie Policy &mdash; RoCe ScriptLab It</title>
-  <meta id="metaDesc" name="description" content="Informativa estesa sul trattamento dei dati personali (GDPR), cookie policy, requisiti di compatibilità e nota sui marchi di RoCe ScriptLab It.">
+  <title id="pageTitle">Informativa Estesa Privacy &amp; Cookie Policy &mdash; RoCe ScriptLab It</title>
+  <meta id="metaDesc" name="description" content="Informativa estesa sul trattamento dei dati personali (GDPR), cookie policy, tutela del diritto d'autore, requisiti di compatibilit&agrave; e nota sui marchi di RoCe ScriptLab It.">
+  <meta name="robots" content="index, follow">
+
   <style>
     :root {
       --bg: #0f172a;
       --surface: #1e293b;
       --surface-2: #0b1220;
       --text: #f8fafc;
-      --muted: #cbd5e1;
+      --muted: #94a3b8;
       --accent: #38bdf8;
+      --accent-dark: #0284c7;
       --border: #334155;
+      --header-h: 52px;
     }
 
     * { box-sizing: border-box; }
 
-    body {
+    html, body {
       margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
       font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.55;
+      line-height: 1.5;
     }
 
-    .top-bar {
+    button { text-align: center; }
+
+    /* =========================================================================
+       BARRA SUPERIORE IDENTICA ALLA HOME (LINGUA CENTRATA + SUPPORTO A DESTRA)
+       ========================================================================= */
+    .top-strip {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--header-h);
+      z-index: 100;
       border-bottom: 1px solid var(--border);
-      background: var(--surface-2);
-      padding: 10px 20px;
-    }
-
-    .top-bar-inner {
-      max-width: 960px;
-      margin: 0 auto;
+      background: rgba(11, 18, 32, 0.97);
+      backdrop-filter: blur(8px);
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 0.85rem;
     }
 
-    .back-link {
-      color: var(--accent);
-      text-decoration: none;
-      font-weight: 700;
+    .top-strip-inner {
+      width: 100%;
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.82rem;
     }
 
-    .back-link:hover { text-decoration: underline; }
+    .top-strip-spacer { min-width: 0; }
 
     .lang-switch {
       display: inline-flex;
-      border: 1px solid var(--border);
-      border-radius: 6px;
+      justify-self: center;
+      border: 1px solid var(--accent);
+      border-radius: 8px;
       overflow: hidden;
       background: var(--surface);
+      box-shadow: 0 2px 10px rgba(2, 6, 23, 0.45);
     }
 
     .lang-btn {
-      padding: 4px 10px;
+      min-width: 44px;
+      min-height: 32px;
+      padding: 6px 14px;
       border: none;
       background: transparent;
-      color: #94a3b8;
-      font-size: 11px;
-      font-weight: 700;
+      color: var(--muted);
+      font-size: 0.86rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
       text-align: center;
       cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+
+    .lang-btn:hover {
+      color: var(--text);
+      background: rgba(56, 189, 248, 0.14);
     }
 
     .lang-btn.active {
@@ -81,77 +108,317 @@ FILE: privacy-cookies.html
       color: #062033;
     }
 
-    .wrap {
-      max-width: 960px;
-      margin: 24px auto;
-      padding: 0 20px 64px;
+    .support-right {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
+      flex-shrink: 0;
     }
 
-    .card {
+    .support-mail {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .support-mail:hover { text-decoration: underline; }
+
+    /* =========================================================================
+       CONTENITORE PRINCIPALE E CARD LEGALE (COERENTE CON HOME)
+       ========================================================================= */
+    .page-shell {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: calc(var(--header-h) + 22px) 20px 110px;
+    }
+
+    .legal-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 24px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+      padding: 22px 24px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
     }
 
-    h1 {
-      margin: 0 0 8px;
-      font-size: 1.45rem;
-      color: var(--text);
-    }
-
-    .updated {
-      margin: 0 0 20px;
-      font-size: 0.85rem;
-      color: #94a3b8;
-    }
-
-    h2 {
-      margin: 22px 0 8px;
-      font-size: 1.08rem;
+    .legal-main-kicker {
+      margin: 0 0 12px;
+      font-size: 1.28rem;
+      font-weight: 900;
+      line-height: 1.2;
       color: var(--accent);
     }
 
-    p {
-      margin: 0 0 10px;
-      color: var(--muted);
-      font-size: 0.94rem;
+    .legal-card h1 {
+      margin: 0 0 12px;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--accent);
     }
 
-    ul {
-      margin: 6px 0 14px;
-      padding-left: 20px;
+    .legal-card h2 {
+      margin: 20px 0 6px;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .legal-card h3 {
+      margin: 14px 0 4px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .legal-card p {
+      margin: 0 0 10px;
       color: var(--muted);
       font-size: 0.93rem;
     }
 
-    li { margin-bottom: 6px; }
+    .legal-card ul {
+      margin: 6px 0 12px;
+      padding-left: 20px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
 
-    a {
+    .legal-card li {
+      margin-bottom: 6px;
+    }
+
+    .legal-card li:last-child {
+      margin-bottom: 0;
+    }
+
+    .gdpr-lead {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .legal-card a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .legal-card a:hover { text-decoration: underline; }
+
+   /* =========================================================================
+       TABELLA RIASSUNTIVA IN STILE CARD (LINEE GRIGIE NON CONTINUE + SCROLL MOBILE)
+       ========================================================================= */
+    .summary-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 12px 0 16px;
+    }
+
+    .summary-table {
+      width: 100%;
+      min-width: 640px;
+      table-layout: fixed;
+      border-collapse: separate;
+      border-spacing: 16px 0;
+      text-align: left;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .summary-table th,
+    .summary-table td {
+      padding: 12px 2px;
+      vertical-align: top;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.32);
+      overflow-wrap: break-word;
+    }
+
+    .summary-table th {
+      color: var(--accent);
+      font-weight: 700;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.5);
+    }
+
+    /* 1ª colonna: Formula */
+    .summary-table th:nth-child(1),
+    .summary-table td:nth-child(1) {
+      width: 22%;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    /* 2ª colonna: Ambito / Caratteristica */
+    .summary-table th:nth-child(2),
+    .summary-table td:nth-child(2) {
+      width: 21%;
+    }
+
+    /* 3ª colonna: Codice e Modifiche */
+    .summary-table th:nth-child(3),
+    .summary-table td:nth-child(3) {
+      width: 33%;
+    }
+
+    /* 4ª colonna: Ideale per... */
+    .summary-table th:nth-child(4),
+    .summary-table td:nth-child(4) {
+      width: 24%;
+    }
+
+    @media (max-width: 768px) {
+      .summary-table {
+        min-width: 620px;
+        border-spacing: 12px 0;
+        font-size: 0.86rem;
+      }
+    }
+
+    /* =========================================================================
+       RIGA FINALE (PREMI AFFIANCO PER + CONTATTO + TASTO AVVISO COOKIE)
+       ========================================================================= */
+    .legal-extended-row {
+      margin-top: 18px;
+      font-size: 1.02rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .legal-extended-prefix {
+      color: var(--muted);
+    }
+
+    .legal-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      margin-top: 10px;
+      font-size: 0.88rem;
+    }
+
+    .cookie-btn-row {
+      margin-top: 12px;
+      text-align: center;
+    }
+
+    .cookie-reopen-btn {
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--accent);
+      background: var(--surface-2);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .cookie-reopen-btn:hover {
+      background: var(--accent);
+      color: #062033;
+    }
+
+    /* =========================================================================
+       BANNER COOKIE IN BASSO (IDENTICO ALLA HOME -> RIMANDA A RISTRETTA)
+       ========================================================================= */
+    .cookie-banner {
+      position: fixed;
+      bottom: 14px;
+      left: 20px;
+      right: 20px;
+      max-width: 780px;
+      z-index: 220;
+      background: var(--surface-2);
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      padding: 12px 14px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+      display: flex !important;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .cookie-banner.is-hidden {
+      display: none !important;
+    }
+
+    .cookie-banner a {
       color: var(--accent);
       font-weight: 600;
+      text-decoration: underline;
+    }
+
+    .cookie-btn {
+      min-height: 34px;
+      padding: 6px 14px;
+      border: none;
+      border-radius: 6px;
+      background: var(--accent);
+      color: #062033;
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-align: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* =========================================================================
+       STANDBY MOBILE / SCHERMI STRETTI (NEL FLUSSO PER AGGIORNAMENTO FUTURO)
+       ========================================================================= */
+    @media (max-width: 1024px) {
+      .top-strip {
+        position: static;
+        height: auto;
+        padding: 10px 0;
+      }
+
+      .top-strip-inner {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+      }
+
+      .top-strip-spacer { display: none; }
+
+      .page-shell {
+        padding: 16px 12px 92px;
+      }
+
+      .cookie-banner {
+        left: 10px;
+        right: 10px;
+        bottom: 10px;
+        max-width: none;
+      }
     }
   </style>
 </head>
+
 <body>
-  <header class="top-bar">
-    <div class="top-bar-inner">
-      <a href="index.html" id="backHome" class="back-link">&larr; Torna alla Home e al Modulo</a>
+  <div class="top-strip">
+    <div class="top-strip-inner">
+      <div class="top-strip-spacer" aria-hidden="true"></div>
       <div class="lang-switch" role="group" aria-label="Language selector">
         <button type="button" id="btnIT" class="lang-btn active" onclick="setLang('it')">IT</button>
         <button type="button" id="btnEN" class="lang-btn" onclick="setLang('en')">EN</button>
       </div>
+      <div class="support-right">
+        <a class="support-mail" href="mailto:RoCe.ScriptLab.It@gmail.com">Supporto: RoCe.ScriptLab.It@gmail.com</a>
+      </div>
     </div>
-  </header>
+  </div>
 
-  <main class="wrap">
-    <article class="card">
-      <h1 id="h1Title">Informativa Privacy (GDPR) &amp; Cookie Policy</h1>
-      <p id="updatedText" class="updated">Titolare del trattamento: RoCe ScriptLab It &mdash; Contatto: RoCe.ScriptLab.It@gmail.com</p>
+  <main class="page-shell">
+    <article class="legal-card" aria-label="Informativa Estesa Privacy e Cookie">
+      <div id="extendedKicker" class="legal-main-kicker">Informativa estesa</div>
+      <h1 id="h1Title">Privacy (GDPR) &amp; Cookie Policy</h1>
 
-      <h2 id="s1Title">1. Titolare del Trattamento e Finalità</h2>
-      <p id="s1Body">Il Titolare del trattamento dei dati personali è <strong>RoCe ScriptLab It</strong> (contatto: <a href="mailto:RoCe.ScriptLab.It@gmail.com">RoCe.ScriptLab.It@gmail.com</a>). I dati raccolti tramite il modulo web (nome o ragione sociale, tipologia soggetto, email di riscontro, ambiente CAD/sistema operativo, chiave licenza o dettagli di richiesta e testo del messaggio) sono trattati esclusivamente per:</p>
+      <h2 id="s1Title">1. Titolare del Trattamento e Finalit&agrave;</h2>
+      <p id="s1Body">Il Titolare del trattamento dei dati personali &egrave; <span class="gdpr-lead">RoCe ScriptLab It</span> (contatto: <a href="mailto:RoCe.ScriptLab.It@gmail.com">RoCe.ScriptLab.It@gmail.com</a>). I dati raccolti tramite il modulo web (nome o ragione sociale, tipologia soggetto, email di riscontro, sistema operativo/ambiente CAD, chiave licenza o dettagli di richiesta e testo del messaggio) sono trattati esclusivamente per:</p>
       <ul id="s1List">
         <li>rispondere a richieste di primo contatto, informazioni tecniche o preventivi;</li>
         <li>fornire assistenza tecnica relativa a licenze o routine assegnate;</li>
@@ -160,34 +427,116 @@ FILE: privacy-cookies.html
       </ul>
 
       <h2 id="s2Title">2. Base Giuridica del Trattamento</h2>
-      <p id="s2Body">Il trattamento è basato sull'esecuzione di misure precontrattuali o contrattuali su richiesta dell'interessato (art. 6, par. 1, lett. b GDPR), sul legittimo interesse del Titolare alla sicurezza e tracciabilità tecnica delle richieste (art. 6, par. 1, lett. f GDPR) e, per l'eventuale invio di comunicazioni informative/mailing list, sul consenso facoltativo dell'interessato (art. 6, par. 1, lett. a GDPR).</p>
+      <p id="s2Body">Il trattamento &egrave; basato sull'esecuzione di misure precontrattuali o contrattuali su richiesta dell'interessato (art. 6, par. 1, lett. b GDPR), sul legittimo interesse del Titolare alla sicurezza e tracciabilit&agrave; tecnica delle richieste (art. 6, par. 1, lett. f GDPR) e, per l'eventuale invio di comunicazioni informative/mailing list, sul consenso facoltativo dell'interessato (art. 6, par. 1, lett. a GDPR).</p>
 
-      <h2 id="s3Title">3. Conservazione dei Dati e Cancellazione (90 Giorni)</h2>
-      <p id="s3Body1">Le richieste pervenute tramite modulo che non sfociano in un ordine o licenza confermata vengono rimosse trascorsi <strong>90 giorni solari</strong>.</p>
-      <p id="s3Body2">L'iscrizione alla mailing list è facoltativa e revocabile in qualsiasi momento: alla data successiva dello scadere dei 90 giorni dalla disiscrizione i dati verranno eliminati dalla banca dati di RoCe ScriptLab It.</p>
+      <h2 id="s3Title">3. Conservazione dei Dati e Cancellazione (90 Giorni Solari)</h2>
+      <p id="s3Body1">Le richieste pervenute tramite modulo che non sfociano in un ordine o licenza confermata vengono rimosse trascorsi <span class="gdpr-lead">90 giorni solari</span>.</p>
+      <p id="s3Body2">L'iscrizione alla mailing list &egrave; facoltativa e revocabile in qualsiasi momento: alla data successiva dello scadere dei <span class="gdpr-lead">90 giorni solari</span> dalla disiscrizione i dati verranno eliminati dalla banca dati di <span class="gdpr-lead">RoCe ScriptLab It</span>.</p>
 
-      <h2 id="s4Title">4. Diritti dell'Interessato</h2>
-      <p id="s4Body">In conformità agli artt. 15-22 del GDPR, l'interessato può richiedere in qualunque momento l'accesso ai propri dati, la rettifica, la cancellazione, la limitazione o l'opposizione al trattamento, nonché la revoca del consenso, scrivendo a <a href="mailto:RoCe.ScriptLab.It@gmail.com">RoCe.ScriptLab.It@gmail.com</a>.</p>
+      <h2 id="s4Title">4. Destinatari, Modalit&agrave; del Trattamento e Diritti dell'Interessato</h2>
+      <p id="s4Body1">I dati sono trattati dal Titolare mediante strumenti informatici e servizi tecnici strettamente necessari alla ricezione e gestione delle richieste web e delle comunicazioni email, senza diffusione pubblica n&eacute; cessione a terzi per finalit&agrave; commerciali o di marketing.</p>
+      <p id="s4Body2">In conformit&agrave; agli artt. 15-22 del GDPR, l'interessato pu&ograve; richiedere in qualunque momento l'accesso ai propri dati, la rettifica, la cancellazione, la limitazione o l'opposizione al trattamento, nonch&eacute; la revoca del consenso, scrivendo a <a href="mailto:RoCe.ScriptLab.It@gmail.com">RoCe.ScriptLab.It@gmail.com</a>, fatto salvo il diritto di proporre reclamo all'Autorit&agrave; Garante per la protezione dei dati personali.</p>
 
       <h2 id="s5Title">5. Cookie Policy</h2>
-      <p id="s5Body">Questo sito utilizza esclusivamente <strong>cookie tecnici essenziali</strong> e memorie locali necessarie al funzionamento dell'interfaccia e alla preferenza di lingua (IT/EN). Non vengono installati cookie di profilazione né strumenti di tracciamento pubblicitario di terze parti.</p>
+      <p id="s5Body">Questo sito utilizza esclusivamente <span class="gdpr-lead">cookie tecnici essenziali</span> per il funzionamento e la lingua, senza cookie di profilazione; per l'informativa ristretta visita la sezione dedicata nella <a href="index.html#privacy-cookies">pagina iniziale</a>.</p>
 
-      <h2 id="reqTitle">Requisiti e Compatibilità</h2>
-      <p id="reqBody">Script sviluppati per operare in ambiente Windows e integrarsi con flussi di lavoro basati su software CAD e strumenti di produttività d'ufficio.</p>
+      <h2 id="notesMainTitle">Note importanti</h2>
+      <h3 id="copyrightTitle">Tutela del Codice, Concessione e Cessione dei Diritti d'Autore</h3>
+      <p id="copyrightIntro">Ogni nostro prodotto e il relativo codice sono opere tutelate dalle normative sul diritto d'autore. Per garantire qualit&agrave;, sicurezza e continuit&agrave; operativa, il codice sorgente resta protetto e non modificabile dal cliente, e restano sempre salvi i diritti morali inalienabili dell'autore.</p>
+      <p id="copyrightSubIntro">A seconda delle esigenze del progetto, prevediamo formule di concessione e di cessione dei diritti di utilizzazione economica:</p>
+
+      <h3 id="f1Title">1. Concessione Non Esclusiva</h3>
+      <p id="f1Body">&Egrave; la formula pi&ugrave; flessibile e accessibile per utilizzare il prodotto secondo gli scopi concordati.</p>
+      <ul id="f1List">
+        <li><span class="gdpr-lead">Come funziona:</span> Il cliente ottiene il diritto d'uso, mentre l'autore mantiene la titolarit&agrave; e la facolt&agrave; di concedere lo stesso diritto anche ad altri clienti.</li>
+        <li><span class="gdpr-lead">Vantaggi:</span> Costi d'ingresso contenuti, attivazione rapida e gestione/manutenzione a cura dell'autore.</li>
+      </ul>
+
+      <h3 id="f2Title">2. Concessione in Esclusiva (Acquisto Esclusivo d'Uso)</h3>
+      <p id="f2Body">&Egrave; la soluzione pensata per chi vuole assicurarsi l'utilizzo riservato del prodotto in un determinato ambito (durata, territorio o settore).</p>
+      <ul id="f2List">
+        <li><span class="gdpr-lead">Come funziona:</span> Il cliente acquista il diritto d'uso in esclusiva nell'ambito concordato, e l'autore si impegna a non concederlo ad altri soggetti in quello stesso perimetro.</li>
+        <li><span class="gdpr-lead">Tutela del codice:</span> Il codice rimane protetto e non modificabile dal cliente; eventuali personalizzazioni o estensioni vengono realizzate su richiesta direttamente dall'autore.</li>
+      </ul>
+
+      <h3 id="f3Title">3. Cessione dei Diritti d'Autore (Diritti di Utilizzazione Economica)</h3>
+      <p id="f3Body">Prevede il trasferimento dei diritti patrimoniali d'autore (totale o parziale, secondo quanto pattuito) al soggetto cessionario, fermo restando che il codice resta protetto e non &egrave; concessa la facolt&agrave; di modifica o intervento autonomo sul codice senza specifico accordo.</p>
+      <ul id="f3List">
+        <li><span class="gdpr-lead">Come funziona:</span> Regola in modo formale e definito il trasferimento dei diritti economici legati all'opera/prodotto, nel rispetto delle previsioni contrattuali e della normativa sul diritto d'autore (inclusa la tutela dei diritti morali dell'autore).</li>
+      </ul>
+
+      <h2 id="tableTitle">Tabella riassuntiva</h2>
+      <div class="summary-table-wrap">
+        <table class="summary-table" aria-labelledby="tableTitle">
+          <thead>
+            <tr>
+              <th id="thFormula">Formula</th>
+              <th id="thAmbito">Ambito / Caratteristica</th>
+              <th id="thCodice">Codice e Modifiche</th>
+              <th id="thIdeale">Ideale per...</th>
+            </tr>
+          </thead>
+          <tbody id="summaryTableBody">
+            <tr>
+              <td>Concessione Non Esclusiva</td>
+              <td>Uso consentito, non esclusivo</td>
+              <td>Codice protetto (no modifiche)</td>
+              <td>Privati, professionisti e PMI</td>
+            </tr>
+            <tr>
+              <td>Concessione in Esclusiva</td>
+              <td>Uso riservato nell'ambito concordato</td>
+              <td>Codice protetto (eventuali sviluppi solo dall'autore)</td>
+              <td>Chi cerca un uso esclusivo senza perdere la tutela del codice</td>
+            </tr>
+            <tr>
+              <td>Cessione Diritti d'Autore</td>
+              <td>Trasferimento dei diritti economici pattuiti</td>
+              <td>Codice protetto (no modifiche autonome)</td>
+              <td>Accordi formali di trasferimento dei diritti patrimoniali</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="reqTitle">Requisiti e Compatibilit&agrave;</h2>
+      <p id="reqBody">Script sviluppati per operare in ambiente Windows / Macintosh e integrarsi con flussi di lavoro basati su software CAD e strumenti di produttivit&agrave; d'ufficio.</p>
 
       <h2 id="trademarksTitle">Nota sui marchi</h2>
-      <p id="trademarksBody">Tutti i marchi, denominazioni commerciali e loghi citati appartengono ai rispettivi proprietari. I software/script presentati sono sviluppati in modo indipendente e non sono sponsorizzati, approvati o affiliati alle società produttrici delle piattaforme menzionate.</p>
+      <p id="trademarksBody">Tutti i marchi, denominazioni commerciali e loghi citati appartengono ai rispettivi proprietari. I software/script presentati sono sviluppati in modo indipendente e non sono sponsorizzati, approvati o affiliati alle societ&agrave; produttrici delle piattaforme menzionate.</p>
+
+      <div class="legal-extended-row">
+        <span id="extendedPrefix" class="legal-extended-prefix">Premi affianco per:</span>
+        <a href="index.html" id="linkBackHome">pagina iniziale</a>
+      </div>
+
+      <div class="legal-links">
+        <a href="mailto:RoCe.ScriptLab.It@gmail.com" id="linkPrivacyMail">Contatta il Titolare: RoCe.ScriptLab.It@gmail.com</a>
+      </div>
+
+      <div class="cookie-btn-row">
+        <button type="button" id="btnReopenCookie" class="cookie-reopen-btn" onclick="riapriBannerCookie()">Avviso Cookie</button>
+      </div>
     </article>
   </main>
 
-  <script>
+  <div id="cookieBanner" class="cookie-banner" role="region" aria-label="Cookie notice">
+    <span id="cookieBannerText">
+      Questo sito utilizza esclusivamente cookie tecnici essenziali per il funzionamento e la lingua, senza cookie di profilazione; per informativa ristretta su trattamento dati e cookie visita (premi su)
+      <a href="index.html#privacy-cookies" id="cookieBannerLink">Informativa ristretta</a>.
+    </span>
+    <button type="button" id="cookieAcceptBtn" class="cookie-btn" onclick="accettaCookieTecnici()">OK</button>
+  </div>
+
+<script>
     const texts = {
       it: {
-        backHome: "&larr; Torna alla Home e al Modulo",
-        h1Title: "Informativa Privacy (GDPR) &amp; Cookie Policy",
-        updatedText: "Titolare del trattamento: RoCe ScriptLab It &mdash; Contatto: RoCe.ScriptLab.It@gmail.com",
-        s1Title: "1. Titolare del Trattamento e Finalità",
-        s1Body: "Il Titolare del trattamento dei dati personali è <strong>RoCe ScriptLab It</strong> (contatto: <a href=\"mailto:RoCe.ScriptLab.It@gmail.com\">RoCe.ScriptLab.It@gmail.com</a>). I dati raccolti tramite il modulo web (nome o ragione sociale, tipologia soggetto, email di riscontro, ambiente CAD/sistema operativo, chiave licenza o dettagli di richiesta e testo del messaggio) sono trattati esclusivamente per:",
+        pageTitle: "Informativa Estesa Privacy &amp; Cookie Policy &mdash; RoCe ScriptLab It",
+        metaDesc: "Informativa estesa sul trattamento dei dati personali (GDPR), cookie policy, tutela del diritto d'autore, requisiti di compatibilit&agrave; e nota sui marchi di RoCe ScriptLab It.",
+        extendedKicker: "Informativa estesa",
+        h1Title: "Privacy (GDPR) &amp; Cookie Policy",
+        s1Title: "1. Titolare del Trattamento e Finalit&agrave;",
+        s1Body: "Il Titolare del trattamento dei dati personali &egrave; <span class=\"gdpr-lead\">RoCe ScriptLab It</span> (contatto: <a href=\"mailto:RoCe.ScriptLab.It@gmail.com\">RoCe.ScriptLab.It@gmail.com</a>). I dati raccolti tramite il modulo web (nome o ragione sociale, tipologia soggetto, email di riscontro, sistema operativo/ambiente CAD, chiave licenza o dettagli di richiesta e testo del messaggio) sono trattati esclusivamente per:",
         s1List: [
           "rispondere a richieste di primo contatto, informazioni tecniche o preventivi;",
           "fornire assistenza tecnica relativa a licenze o routine assegnate;",
@@ -195,25 +544,79 @@ FILE: privacy-cookies.html
           "gestire l'iscrizione facoltativa alla mailing list, ove espressamente selezionata dall'utente."
         ],
         s2Title: "2. Base Giuridica del Trattamento",
-        s2Body: "Il trattamento è basato sull'esecuzione di misure precontrattuali o contrattuali su richiesta dell'interessato (art. 6, par. 1, lett. b GDPR), sul legittimo interesse del Titolare alla sicurezza e tracciabilità tecnica delle richieste (art. 6, par. 1, lett. f GDPR) e, per l'eventuale invio di comunicazioni informative/mailing list, sul consenso facoltativo dell'interessato (art. 6, par. 1, lett. a GDPR).",
-        s3Title: "3. Conservazione dei Dati e Cancellazione (90 Giorni)",
-        s3Body1: "Le richieste pervenute tramite modulo che non sfociano in un ordine o licenza confermata vengono rimosse trascorsi <strong>90 giorni solari</strong>.",
-        s3Body2: "L'iscrizione alla mailing list è facoltativa e revocabile in qualsiasi momento: alla data successiva dello scadere dei 90 giorni dalla disiscrizione i dati verranno eliminati dalla banca dati di RoCe ScriptLab It.",
-        s4Title: "4. Diritti dell'Interessato",
-        s4Body: "In conformità agli artt. 15-22 del GDPR, l'interessato può richiedere in qualunque momento l'accesso ai propri dati, la rettifica, la cancellazione, la limitazione o l'opposizione al trattamento, nonché la revoca del consenso, scrivendo a <a href=\"mailto:RoCe.ScriptLab.It@gmail.com\">RoCe.ScriptLab.It@gmail.com</a>.",
+        s2Body: "Il trattamento &egrave; basato sull'esecuzione di misure precontrattuali o contrattuali su richiesta dell'interessato (art. 6, par. 1, lett. b GDPR), sul legittimo interesse del Titolare alla sicurezza e tracciabilit&agrave; tecnica delle richieste (art. 6, par. 1, lett. f GDPR) e, per l'eventuale invio di comunicazioni informative/mailing list, sul consenso facoltativo dell'interessato (art. 6, par. 1, lett. a GDPR).",
+        s3Title: "3. Conservazione dei Dati e Cancellazione (90 Giorni Solari)",
+        s3Body1: "Le richieste pervenute tramite modulo che non sfociano in un ordine o licenza confermata vengono rimosse trascorsi <span class=\"gdpr-lead\">90 giorni solari</span>.",
+        s3Body2: "L'iscrizione alla mailing list &egrave; facoltativa e revocabile in qualsiasi momento: alla data successiva dello scadere dei <span class=\"gdpr-lead\">90 giorni solari</span> dalla disiscrizione i dati verranno eliminati dalla banca dati di <span class=\"gdpr-lead\">RoCe ScriptLab It</span>.",
+        s4Title: "4. Destinatari, Modalit&agrave; del Trattamento e Diritti dell'Interessato",
+        s4Body1: "I dati sono trattati dal Titolare mediante strumenti informatici e servizi tecnici strettamente necessari alla ricezione e gestione delle richieste web e delle comunicazioni email, senza diffusione pubblica n&eacute; cessione a terzi per finalit&agrave; commerciali o di marketing.",
+        s4Body2: "In conformit&agrave; agli artt. 15-22 del GDPR, l'interessato pu&ograve; richiedere in qualunque momento l'accesso ai propri dati, la rettifica, la cancellazione, la limitazione o l'opposizione al trattamento, nonch&eacute; la revoca del consenso, scrivendo a <a href=\"mailto:RoCe.ScriptLab.It@gmail.com\">RoCe.ScriptLab.It@gmail.com</a>, fatto salvo il diritto di proporre reclamo all'Autorit&agrave; Garante per la protezione dei dati personali.",
         s5Title: "5. Cookie Policy",
-        s5Body: "Questo sito utilizza esclusivamente <strong>cookie tecnici essenziali</strong> e memorie locali necessarie al funzionamento dell'interfaccia e alla preferenza di lingua (IT/EN). Non vengono installati cookie di profilazione né strumenti di tracciamento pubblicitario di terze parti.",
-        reqTitle: "Requisiti e Compatibilità",
-        reqBody: "Script sviluppati per operare in ambiente Windows e integrarsi con flussi di lavoro basati su software CAD e strumenti di produttività d'ufficio.",
+        s5Body: "Questo sito utilizza esclusivamente <span class=\"gdpr-lead\">cookie tecnici essenziali</span> per il funzionamento e la lingua, senza cookie di profilazione; per l'informativa ristretta visita la sezione dedicata nella <a href=\"index.html#privacy-cookies\">pagina iniziale</a>.",
+        notesMainTitle: "Note importanti",
+        copyrightTitle: "Tutela del Codice, Concessione e Cessione dei Diritti d'Autore",
+        copyrightIntro: "Ogni nostro prodotto e il relativo codice sono opere tutelate dalle normative sul diritto d'autore. Per garantire qualit&agrave;, sicurezza e continuit&agrave; operativa, il codice sorgente resta protetto e non modificabile dal cliente, e restano sempre salvi i diritti morali inalienabili dell'autore.",
+        copyrightSubIntro: "A seconda delle esigenze del progetto, prevediamo formule di concessione e di cessione dei diritti di utilizzazione economica:",
+        f1Title: "1. Concessione Non Esclusiva",
+        f1Body: "&Egrave; la formula pi&ugrave; flessibile e accessibile per utilizzare il prodotto secondo gli scopi concordati.",
+        f1List: [
+          "<span class=\"gdpr-lead\">Come funziona:</span> Il cliente ottiene il diritto d'uso, mentre l'autore mantiene la titolarit&agrave; e la facolt&agrave; di concedere lo stesso diritto anche ad altri clienti.",
+          "<span class=\"gdpr-lead\">Vantaggi:</span> Costi d'ingresso contenuti, attivazione rapida e gestione/manutenzione a cura dell'autore."
+        ],
+        f2Title: "2. Concessione in Esclusiva (Acquisto Esclusivo d'Uso)",
+        f2Body: "&Egrave; la soluzione pensata per chi vuole assicurarsi l'utilizzo riservato del prodotto in un determinato ambito (durata, territorio o settore).",
+        f2List: [
+          "<span class=\"gdpr-lead\">Come funziona:</span> Il cliente acquista il diritto d'uso in esclusiva nell'ambito concordato, e l'autore si impegna a non concederlo ad altri soggetti in quello stesso perimetro.",
+          "<span class=\"gdpr-lead\">Tutela del codice:</span> Il codice rimane protetto e non modificabile dal cliente; eventuali personalizzazioni o estensioni vengono realizzate su richiesta direttamente dall'autore."
+        ],
+        f3Title: "3. Cessione dei Diritti d'Autore (Diritti di Utilizzazione Economica)",
+        f3Body: "Prevede il trasferimento dei diritti patrimoniali d'autore (totale o parziale, secondo quanto pattuito) al soggetto cessionario, fermo restando che il codice resta protetto e non &egrave; concessa la facolt&agrave; di modifica o intervento autonomo sul codice senza specifico accordo.",
+        f3List: [
+          "<span class=\"gdpr-lead\">Come funziona:</span> Regola in modo formale e definito il trasferimento dei diritti economici legati all'opera/prodotto, nel rispetto delle previsioni contrattuali e della normativa sul diritto d'autore (inclusa la tutela dei diritti morali dell'autore)."
+        ],
+        tableTitle: "Tabella riassuntiva",
+        thFormula: "Formula",
+        thAmbito: "Ambito / Caratteristica",
+        thCodice: "Codice e Modifiche",
+        thIdeale: "Ideale per...",
+        tableRows: [
+          [
+            "Concessione Non Esclusiva",
+            "Uso consentito, non esclusivo",
+            "Codice protetto (no modifiche)",
+            "Privati, professionisti e PMI"
+          ],
+          [
+            "Concessione in Esclusiva",
+            "Uso riservato nell'ambito concordato",
+            "Codice protetto (eventuali sviluppi solo dall'autore)",
+            "Chi cerca un uso esclusivo senza perdere la tutela del codice"
+          ],
+          [
+            "Cessione Diritti d'Autore",
+            "Trasferimento dei diritti economici pattuiti",
+            "Codice protetto (no modifiche autonome)",
+            "Accordi formali di trasferimento dei diritti patrimoniali"
+          ]
+        ],
+        reqTitle: "Requisiti e Compatibilit&agrave;",
+        reqBody: "Script sviluppati per operare in ambiente Windows / Macintosh e integrarsi con flussi di lavoro basati su software CAD e strumenti di produttivit&agrave; d'ufficio.",
         trademarksTitle: "Nota sui marchi",
-        trademarksBody: "Tutti i marchi, denominazioni commerciali e loghi citati appartengono ai rispettivi proprietari. I software/script presentati sono sviluppati in modo indipendente e non sono sponsorizzati, approvati o affiliati alle società produttrici delle piattaforme menzionate."
+        trademarksBody: "Tutti i marchi, denominazioni commerciali e loghi citati appartengono ai rispettivi proprietari. I software/script presentati sono sviluppati in modo indipendente e non sono sponsorizzati, approvati o affiliati alle societ&agrave; produttrici delle piattaforme menzionate.",
+        extendedPrefix: "Premi affianco per:",
+        linkBackHome: "pagina iniziale",
+        linkPrivacyMail: "Contatta il Titolare: RoCe.ScriptLab.It@gmail.com",
+        btnReopenCookie: "Avviso Cookie",
+        cookieBannerText: "Questo sito utilizza esclusivamente cookie tecnici essenziali per il funzionamento e la lingua, senza cookie di profilazione; per informativa ristretta su trattamento dati e cookie visita (premi su)",
+        cookieBannerLink: "Informativa ristretta"
       },
       en: {
-        backHome: "&larr; Back to Home and Form",
-        h1Title: "Privacy Notice (GDPR) &amp; Cookie Policy",
-        updatedText: "Data Controller: RoCe ScriptLab It &mdash; Contact: RoCe.ScriptLab.It@gmail.com",
+        pageTitle: "Extended Privacy Notice &amp; Cookie Policy &mdash; RoCe ScriptLab It",
+        metaDesc: "Extended notice on personal data processing (GDPR), cookie policy, copyright protection, compatibility requirements, and trademark notice of RoCe ScriptLab It.",
+        extendedKicker: "Extended Notice",
+        h1Title: "Privacy (GDPR) &amp; Cookie Policy",
         s1Title: "1. Data Controller and Purposes",
-        s1Body: "The Data Controller is <strong>RoCe ScriptLab It</strong> (contact: <a href=\"mailto:RoCe.ScriptLab.It@gmail.com\">RoCe.ScriptLab.It@gmail.com</a>). Data submitted via the web form (name or company name, account type, reply email, CAD environment/operating system, license key or request details, and message text) is processed solely to:",
+        s1Body: "The Data Controller is <span class=\"gdpr-lead\">RoCe ScriptLab It</span> (contact: <a href=\"mailto:RoCe.ScriptLab.It@gmail.com\">RoCe.ScriptLab.It@gmail.com</a>). Data submitted via the web form (name or company name, account type, reply email, operating system/CAD environment, license key or request details, and message text) is processed solely to:",
         s1List: [
           "respond to initial inquiries, technical questions, or quote requests;",
           "provide technical support for licenses or assigned routines;",
@@ -222,25 +625,85 @@ FILE: privacy-cookies.html
         ],
         s2Title: "2. Lawful Basis for Processing",
         s2Body: "Processing is based on pre-contractual or contractual measures requested by the data subject (Art. 6(1)(b) GDPR), the Controller's legitimate interest in technical traceability and security (Art. 6(1)(f) GDPR), and, for optional mailing list communications, the data subject's consent (Art. 6(1)(a) GDPR).",
-        s3Title: "3. Data Retention and Deletion (90 Days)",
-        s3Body1: "Form inquiries that do not result in a confirmed order or license are removed after <strong>90 solar days</strong>.",
-        s3Body2: "Mailing list subscription is optional and revocable at any time: on the day following the expiry of 90 days from unsubscription, your data will be deleted from the RoCe ScriptLab It database.",
-        s4Title: "4. Data Subject Rights",
-        s4Body: "Under Articles 15-22 of the GDPR, you may at any time request access to your data, rectification, erasure, restriction, or object to processing, as well as withdraw consent, by writing to <a href=\"mailto:RoCe.ScriptLab.It@gmail.com\">RoCe.ScriptLab.It@gmail.com</a>.",
+        s3Title: "3. Data Retention and Deletion (90 Solar Days)",
+        s3Body1: "Form inquiries that do not result in a confirmed order or license are removed after <span class=\"gdpr-lead\">90 solar days</span>.",
+        s3Body2: "Mailing list subscription is optional and revocable at any time: on the day following the expiry of <span class=\"gdpr-lead\">90 solar days</span> from unsubscription, your data will be deleted from the <span class=\"gdpr-lead\">RoCe ScriptLab It</span> database.",
+        s4Title: "4. Recipients, Processing Methods, and Data Subject Rights",
+        s4Body1: "Data is processed by the Controller using IT tools and technical services strictly necessary to receive and manage web inquiries and email communications, without public disclosure or transfer to third parties for commercial or marketing purposes.",
+        s4Body2: "Under Articles 15-22 of the GDPR, you may at any time request access to your data, rectification, erasure, restriction, or object to processing, as well as withdraw consent, by writing to <a href=\"mailto:RoCe.ScriptLab.It@gmail.com\">RoCe.ScriptLab.It@gmail.com</a>, without prejudice to your right to lodge a complaint with the competent Data Protection Supervisory Authority.",
         s5Title: "5. Cookie Policy",
-        s5Body: "This website uses only <strong>essential technical cookies</strong> and local storage required for interface operation and language selection (IT/EN). No profiling cookies or third-party advertising trackers are used.",
+        s5Body: "This website uses only <span class=\"gdpr-lead\">essential technical cookies</span> for operation and language, without profiling cookies; for the short notice visit the dedicated section on the <a href=\"index.html#privacy-cookies\">home page</a>.",
+        notesMainTitle: "Important Notes",
+        copyrightTitle: "Code Protection, Licensing and Assignment of Copyright",
+        copyrightIntro: "Each of our products and its underlying code are works protected by copyright laws. To ensure quality, security, and operational continuity, the source code remains protected and cannot be modified by the client, and the author's inalienable moral rights always remain reserved.",
+        copyrightSubIntro: "Depending on project needs, we provide licensing and assignment formulas for economic exploitation rights:",
+        f1Title: "1. Non-Exclusive License",
+        f1Body: "This is the most flexible and accessible formula to use the product according to the agreed purposes.",
+        f1List: [
+          "<span class=\"gdpr-lead\">How it works:</span> The client obtains the right of use, while the author retains ownership and the right to grant the same license to other clients.",
+          "<span class=\"gdpr-lead\">Benefits:</span> Low entry costs, fast activation, and maintenance/management handled by the author."
+        ],
+        f2Title: "2. Exclusive License (Exclusive Right of Use)",
+        f2Body: "This solution is designed for clients who want reserved use of the product within a specific scope (duration, territory, or sector).",
+        f2List: [
+          "<span class=\"gdpr-lead\">How it works:</span> The client acquires exclusive usage rights within the agreed scope, and the author undertakes not to grant them to other parties within that same perimeter.",
+          "<span class=\"gdpr-lead\">Code protection:</span> The code remains protected and cannot be modified by the client; any customizations or extensions are developed upon request directly by the author."
+        ],
+        f3Title: "3. Assignment of Copyright (Economic Exploitation Rights)",
+        f3Body: "Provides for the transfer of economic copyrights (in whole or in part, as agreed) to the assignee, it being understood that the code remains protected and no right to modify or autonomously alter the code is granted without a specific agreement.",
+        f3List: [
+          "<span class=\"gdpr-lead\">How it works:</span> Formally and clearly governs the transfer of economic rights tied to the work/product, in compliance with contractual provisions and copyright law (including protection of the author's moral rights)."
+        ],
+        tableTitle: "Summary Table",
+        thFormula: "Formula",
+        thAmbito: "Scope / Feature",
+        thCodice: "Code & Modifications",
+        thIdeale: "Ideal for...",
+        tableRows: [
+          [
+            "Non-Exclusive License",
+            "Permitted, non-exclusive use",
+            "Protected code (no modifications)",
+            "Individuals, professionals, and SMEs"
+          ],
+          [
+            "Exclusive License",
+            "Reserved use within agreed scope",
+            "Protected code (any further development by author only)",
+            "Those seeking exclusive use without losing code protection"
+          ],
+          [
+            "Copyright Assignment",
+            "Transfer of agreed economic rights",
+            "Protected code (no autonomous modifications)",
+            "Formal agreements transferring economic rights"
+          ]
+        ],
         reqTitle: "Requirements & Compatibility",
-        reqBody: "Scripts developed to run on Windows and integrate with workflows based on CAD software and office productivity tools.",
+        reqBody: "Scripts developed to operate in Windows / Macintosh environments and integrate with workflows based on CAD software and office productivity tools.",
         trademarksTitle: "Trademark Notice",
-        trademarksBody: "All trademarks, trade names, and logos mentioned belong to their respective owners. The software/scripts presented are independently developed and are not sponsored, endorsed by, or affiliated with the manufacturers of the mentioned platforms."
+        trademarksBody: "All trademarks, trade names, and logos mentioned belong to their respective owners. The software/scripts presented are independently developed and are not sponsored, endorsed by, or affiliated with the manufacturers of the mentioned platforms.",
+        extendedPrefix: "Click beside to:",
+        linkBackHome: "home page",
+        linkPrivacyMail: "Contact Data Controller: RoCe.ScriptLab.It@gmail.com",
+        btnReopenCookie: "Cookie Notice",
+        cookieBannerText: "This website uses only essential technical cookies for operation and language, without profiling cookies; for short information on data processing and cookies visit (click on)",
+        cookieBannerLink: "Short Notice"
       }
     };
 
-    let lang = "it";
-    try {
-      const saved = localStorage.getItem("roce_lang");
-      if (saved === "en" || saved === "it") lang = saved;
-    } catch (e) {}
+    function detectBrowserLanguage() {
+      try {
+        const saved = localStorage.getItem("roce_lang");
+        if (saved === "en" || saved === "it") return saved;
+      } catch (e) {}
+      const candidates = Array.isArray(navigator.languages) && navigator.languages.length
+        ? navigator.languages
+        : [navigator.language || "it"];
+      return String(candidates[0] || "it").toLowerCase().startsWith("en") ? "en" : "it";
+    }
+
+    let lang = detectBrowserLanguage();
 
     function setLang(newLang) {
       lang = (newLang === "en") ? "en" : "it";
@@ -250,9 +713,11 @@ FILE: privacy-cookies.html
       document.getElementById("btnEN").classList.toggle("active", lang === "en");
 
       const t = texts[lang];
-      document.getElementById("backHome").innerHTML = t.backHome;
+      document.getElementById("pageTitle").innerHTML = t.pageTitle;
+      document.getElementById("metaDesc").setAttribute("content", t.metaDesc);
+      document.getElementById("extendedKicker").innerHTML = t.extendedKicker;
       document.getElementById("h1Title").innerHTML = t.h1Title;
-      document.getElementById("updatedText").innerHTML = t.updatedText;
+
       document.getElementById("s1Title").innerHTML = t.s1Title;
       document.getElementById("s1Body").innerHTML = t.s1Body;
       document.getElementById("s1List").innerHTML = t.s1List.map(item => "<li>" + item + "</li>").join("");
@@ -262,13 +727,57 @@ FILE: privacy-cookies.html
       document.getElementById("s3Body1").innerHTML = t.s3Body1;
       document.getElementById("s3Body2").innerHTML = t.s3Body2;
       document.getElementById("s4Title").innerHTML = t.s4Title;
-      document.getElementById("s4Body").innerHTML = t.s4Body;
+      document.getElementById("s4Body1").innerHTML = t.s4Body1;
+      document.getElementById("s4Body2").innerHTML = t.s4Body2;
       document.getElementById("s5Title").innerHTML = t.s5Title;
       document.getElementById("s5Body").innerHTML = t.s5Body;
+
+      document.getElementById("notesMainTitle").innerHTML = t.notesMainTitle;
+      document.getElementById("copyrightTitle").innerHTML = t.copyrightTitle;
+      document.getElementById("copyrightIntro").innerHTML = t.copyrightIntro;
+      document.getElementById("copyrightSubIntro").innerHTML = t.copyrightSubIntro;
+      document.getElementById("f1Title").innerHTML = t.f1Title;
+      document.getElementById("f1Body").innerHTML = t.f1Body;
+      document.getElementById("f1List").innerHTML = t.f1List.map(item => "<li>" + item + "</li>").join("");
+      document.getElementById("f2Title").innerHTML = t.f2Title;
+      document.getElementById("f2Body").innerHTML = t.f2Body;
+      document.getElementById("f2List").innerHTML = t.f2List.map(item => "<li>" + item + "</li>").join("");
+      document.getElementById("f3Title").innerHTML = t.f3Title;
+      document.getElementById("f3Body").innerHTML = t.f3Body;
+      document.getElementById("f3List").innerHTML = t.f3List.map(item => "<li>" + item + "</li>").join("");
+
+      document.getElementById("tableTitle").innerHTML = t.tableTitle;
+      document.getElementById("thFormula").innerHTML = t.thFormula;
+      document.getElementById("thAmbito").innerHTML = t.thAmbito;
+      document.getElementById("thCodice").innerHTML = t.thCodice;
+      document.getElementById("thIdeale").innerHTML = t.thIdeale;
+      document.getElementById("summaryTableBody").innerHTML = t.tableRows
+        .map(row => "<tr>" + row.map(cell => "<td>" + cell + "</td>").join("") + "</tr>")
+        .join("");
+
       document.getElementById("reqTitle").innerHTML = t.reqTitle;
       document.getElementById("reqBody").innerHTML = t.reqBody;
       document.getElementById("trademarksTitle").innerHTML = t.trademarksTitle;
       document.getElementById("trademarksBody").innerHTML = t.trademarksBody;
+
+      document.getElementById("extendedPrefix").innerHTML = t.extendedPrefix;
+      document.getElementById("linkBackHome").innerHTML = t.linkBackHome;
+      document.getElementById("linkPrivacyMail").innerHTML = t.linkPrivacyMail;
+      document.getElementById("btnReopenCookie").textContent = t.btnReopenCookie;
+
+      document.getElementById("cookieBannerText").innerHTML =
+        t.cookieBannerText + ' <a href="index.html#privacy-cookies" id="cookieBannerLink">' + t.cookieBannerLink + "</a>.";
+    }
+
+    function accettaCookieTecnici() {
+      const banner = document.getElementById("cookieBanner");
+      if (banner) banner.classList.add("is-hidden");
+      window.location.href = "index.html#privacy-cookies";
+    }
+
+    function riapriBannerCookie() {
+      const banner = document.getElementById("cookieBanner");
+      if (banner) banner.classList.remove("is-hidden");
     }
 
     setLang(lang);
