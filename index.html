@@ -1,19 +1,12 @@
-<!--
-================================================================================
-PROGETTO: RoCe ScriptLab It - Home Vetrina 4 Cubi 3D & Modulo Richieste
-FILE: index.html
-================================================================================
--->
 <!DOCTYPE html>
 <html lang="it">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title id="pageTitle">RoCe ScriptLab It &mdash; Routine per Automazione CAD &amp; OFFICE &amp; Sviluppo su Misura</title>
-  <meta id="metaDesc" name="description" content="RoCe ScriptLab It: routine AutoLISP e automazioni CAD pronte all'uso o sviluppate su misura, gestione licenze per postazione e supporto tecnico rapido.">
-  <meta name="keywords" content="AutoLISP, script AutoCAD, automazione CAD, routine LISP, sviluppo LISP su misura, assistenza ticket CAD, RoCe ScriptLab It">
-  <meta name="robots" content="index, follow">
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RoCe ScriptLab It â€” Automazioni, Routine e Sviluppo su Misura</title>
+  <link rel="stylesheet" href="maintenance-roce.css" />
+  <link rel="stylesheet" href="form-roce.css" />
+  <link rel="stylesheet" href="banner-roce.css" />
   <style>
     :root {
       --bg: #0f172a;
@@ -26,114 +19,85 @@ FILE: index.html
       --border: #334155;
       --ok-bg: #064e3b;
       --ok-text: #a7f3d0;
-      --err-bg: #7f1d1d;
-      --err-text: #fecaca;
-      --warn-bg: #451a03;
-      --warn-text: #fde68a;
       --warn-border: #d97706;
-      --work-border: rgba(148, 163, 184, 0.55);
-      --work-text: #fef3c7;
       --header-h: 52px;
       --form-w: 312px;
-      --net-cell: 142px;
-      --mobile-zoom: 2.55;
-      --msg-modal-w: min(640px, calc(100vw - 24px));
-      --msg-modal-ta-h: 240px;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
-    html, body {
+    body {
       margin: 0;
-      padding: 0;
-      width: 100%;
-      max-width: 100%;
-      overflow-x: clip;
+      padding-top: var(--header-h);
       font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.45;
+      line-height: 1.5;
     }
 
-    button {
-      text-align: center;
-    }
-
-    .top-strip {
+    .topbar {
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
       height: var(--header-h);
-      z-index: 100;
+      background: rgba(15, 23, 42, 0.95);
       border-bottom: 1px solid var(--border);
-      background: rgba(11, 18, 32, 0.97);
-      backdrop-filter: blur(8px);
       display: flex;
       align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      z-index: 120;
     }
 
-    .top-strip-inner {
-      width: 100%;
-      max-width: 1380px;
-      margin: 0 auto;
-      padding: 0 20px;
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.82rem;
-    }
-
-    .top-strip-spacer {
-      min-width: 0;
-    }
-
-    .support-right {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 12px;
-      flex-shrink: 0;
-    }
-
-    .support-mail {
-      color: var(--accent);
+    .brand-link {
+      color: var(--text);
       text-decoration: none;
-      font-weight: 600;
-      white-space: nowrap;
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 0.02em;
     }
 
-    .support-mail:hover { text-decoration: underline; }
+    .brand-accent {
+      color: var(--accent);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .topbar-nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-left: 12px;
+    }
+
+    .topbar-nav a:hover {
+      color: var(--accent);
+    }
 
     .lang-switch {
       display: inline-flex;
-      justify-self: center;
-      border: 1px solid var(--accent);
-      border-radius: 8px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
       overflow: hidden;
-      background: var(--surface);
-      box-shadow: 0 2px 10px rgba(2, 6, 23, 0.45);
+      background: var(--surface-2);
     }
 
     .lang-btn {
-      min-width: 44px;
-      min-height: 32px;
-      padding: 6px 14px;
-      border: none;
+      border: 0;
       background: transparent;
       color: var(--muted);
-      font-size: 0.86rem;
-      font-weight: 800;
-      letter-spacing: 0.03em;
-      text-align: center;
+      padding: 4px 9px;
+      font-size: 0.74rem;
+      font-weight: 700;
       cursor: pointer;
-      transition: background 0.16s ease, color 0.16s ease;
-    }
-
-    .lang-btn:hover {
-      color: var(--text);
-      background: rgba(56, 189, 248, 0.14);
     }
 
     .lang-btn.active {
@@ -144,2662 +108,497 @@ FILE: index.html
     .page-shell {
       max-width: 1380px;
       margin: 0 auto;
-      padding: calc(var(--header-h) + 18px) 20px 110px;
+      padding: 20px;
+      padding-right: calc(var(--form-w) + 40px);
     }
 
-    .content-col {
-      margin-right: calc(var(--form-w) + 20px);
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-      min-width: 0;
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 20px;
     }
 
-    .maintenance-box {
-      background: var(--warn-bg);
-      border: 2px solid var(--warn-border);
-      border-radius: 12px;
-      padding: 14px 18px;
-      text-align: center;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.28);
-    }
-
-    .maintenance-title {
-      margin: 0 0 3px;
-      font-size: clamp(1.2rem, 2.2vw, 1.75rem);
-      font-weight: 900;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: #fef3c7;
-      line-height: 1.15;
-    }
-
-    .maintenance-sub {
-      margin: 0;
-      font-size: 0.86rem;
-      color: var(--warn-text);
-    }
-
-    .hero-rights-banner {
-      margin-bottom: 10px;
-    }
-
-    .hero-rights-main {
-      margin: 0 0 4px;
-      font-size: clamp(1.2rem, 2.2vw, 1.75rem);
-      font-weight: 900;
-      letter-spacing: 0.02em;
-      color: var(--accent);
-      line-height: 1.15;
-    }
-
-    .hero-rights-sub {
-      margin: 0;
-      font-size: 0.92rem;
-      color: var(--muted);
-      line-height: 1.35;
-    }
-
-    .gdpr-lead {
-      color: var(--accent);
-      font-weight: 700;
-    }
-
-.gdpr-notes-box {
-      margin: 12px 0;
-      padding: 0;
-      background: transparent;
-      border: none;
-    }
-
-.gdpr-notes-title {
-      margin: 0 0 12px;
-      font-size: 1.06rem;
-      font-weight: 700;
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 1.5rem;
       line-height: 1.25;
-      color: var(--accent);
     }
 
-    .gdpr-notes-list {
+    .hero p {
       margin: 0;
-      padding-left: 18px;
       color: var(--muted);
       font-size: 0.92rem;
-      line-height: 1.45;
     }
 
-    .gdpr-notes-list li {
-      margin-bottom: 8px;
-    }
-
-    .gdpr-notes-list li:last-child {
-      margin-bottom: 0;
-    }
-
-.legal-main-kicker {
+    .section-heading {
       margin: 0 0 12px;
-      font-size: 1.06rem;
-      font-weight: 800;
-      line-height: 1.25;
-      color: var(--accent);
-    }
-
-    .legal-extended-row {
-      margin-top: 12px;
-      font-size: 1.06rem;
+      font-size: 1.1rem;
       font-weight: 700;
-      line-height: 1.25;
     }
 
-.legal-extended-prefix {
-      color: var(--muted);
-    }
-
-   .legal-extended-row a {
-      color: var(--accent);
-      text-decoration: none;
-    }
-
-    .legal-extended-row a:hover {
-      text-decoration: underline;
-    }
-
-    /* =========================================================================
-       VETRINA 4 CUBI 3D SNELLI (GRIGLIA 2x2 <-> COLONNA STRETTA + SVILUPPO)
-       ========================================================================= */
-    .rc-home-showcase {
-      padding: 8px 2px 4px;
-    }
-
-    .rc-showcase-bar {
-      display: flex;
-      align-items: flex-start;
-      justify-content: center;
-      text-align: center;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .rc-showcase-heading-wrap {
-      flex: 1 1 auto;
-      max-width: 780px;
-      min-width: 0;
-    }
-
-   .rc-showcase-title {
-      margin: 0;
-      font-size: clamp(1.08rem, 1.65vw, 1.35rem);
-      line-height: 1.25;
-      color: var(--accent);
-    }
-
-    .rc-showcase-sub {
-      margin: 3px 0 0;
-      color: var(--muted);
-      font-size: 0.85rem;
-    }
-
-    .rc-workspace {
+    .cubes-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 16px;
-      align-items: start;
-      justify-items: center;
-      transition: grid-template-columns 0.35s cubic-bezier(0.22, 1, 0.36, 1), margin-top 0.35s ease;
+      margin-bottom: 20px;
     }
 
-    .rc-cubes-col {
-      grid-column: 1 / -1;
-      width: 100%;
-      max-width: 540px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px 14px;
-      justify-items: center;
-      padding: 6px 0;
-      transition: padding-top 0.3s ease;
+    .cube-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
     }
 
-    .rc-grid-mid-prompt {
-      grid-column: 1 / -1;
-      width: 100%;
-      text-align: center;
+    .cube-title {
+      margin: 0 0 10px;
+      font-size: 1rem;
       color: var(--accent);
-      font-size: 1.05rem;
-      font-weight: 800;
-      line-height: 1.3;
-      letter-spacing: 0.02em;
-      padding: 4px 8px;
-      white-space: pre-line;
-      text-shadow: 0 0 12px rgba(56, 189, 248, 0.52);
     }
 
-    .rc-workspace.is-unfolding .rc-grid-mid-prompt {
-      display: none;
+    .cube-net {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
     }
 
-    .rc-workspace.is-unfolding {
-      grid-template-columns: 128px minmax(0, 1fr);
-      gap: 14px;
-      margin-top: 28px;
-      justify-items: stretch;
-      align-items: start;
-    }
-
-    .rc-workspace.is-unfolding .rc-cubes-col {
-      position: sticky;
-      top: calc(var(--header-h) + 20px);
-      align-self: start;
-      grid-column: 1;
-      max-width: none;
-      grid-template-columns: 1fr;
-      gap: 12px;
-      justify-items: center;
-      padding: 8px 0 0;
-      z-index: 35;
-    }
-
-    .rc-cube-trigger {
-      appearance: none;
-      background: transparent;
-      border: none;
-      padding: 5px 6px;
-      color: var(--text);
-      cursor: pointer;
+    .cube-face {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px;
+      min-height: 76px;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      gap: 5px;
-      text-align: center;
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .rc-cube-trigger:hover,
-    .rc-cube-trigger:active,
-    .rc-cube-trigger:focus-visible {
-      transform: translateY(-3px);
-      outline: none;
-    }
-
-    .rc-cube-trigger.is-active {
-      transform: translateX(2px);
-    }
-
-    .rc-cube-scene {
-      width: 112px;
-      height: 112px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: visible;
-      transition: width 0.3s ease, height 0.3s ease, transform 0.3s ease;
-    }
-
-    .rc-workspace.is-unfolding .rc-cube-scene {
-      width: 92px;
-      height: 92px;
-    }
-
-    .rc-cube-svg {
-      width: 100%;
-      height: 100%;
-      overflow: visible;
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease;
-    }
-
-    .rc-cube-trigger:hover .rc-cube-svg,
-    .rc-cube-trigger:active .rc-cube-svg,
-    .rc-cube-trigger:focus-visible .rc-cube-svg {
-      transform: scale(1.1);
-      filter: drop-shadow(0 0 14px rgba(56, 189, 248, 0.92));
-    }
-
-    .rc-cube-trigger.is-active .rc-cube-svg {
-      transform: scale(1.08);
-      filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.82));
-    }
-
-    .rc-cube-label {
-      font-size: 0.88rem;
-      font-weight: 800;
+      justify-content: space-between;
+      text-decoration: none;
       color: var(--text);
-      line-height: 1.2;
-      text-align: center;
-      transition: color 0.2s ease, text-shadow 0.2s ease;
+      font-size: 0.78rem;
+      line-height: 1.25;
     }
 
-    .rc-cube-trigger:hover .rc-cube-label,
-    .rc-cube-trigger:active .rc-cube-label,
-    .rc-cube-trigger:focus-visible .rc-cube-label {
-      color: var(--accent);
-      text-shadow: 0 0 10px rgba(56, 189, 248, 0.65);
+    .cube-face:hover {
+      border-color: var(--accent);
     }
 
-    .rc-workspace.is-unfolding .rc-cube-label {
-      font-size: 0.72rem;
-      max-width: 118px;
-    }
-
-    .rc-cube-trigger.is-active .rc-cube-label {
-      color: var(--accent);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    .rc-cube-sub {
+    .cube-face-badge {
       font-size: 0.68rem;
       color: var(--accent);
       font-weight: 700;
-      text-align: center;
-      white-space: pre-line;
-      line-height: 1.22;
-    }
-
-    .rc-workspace.is-unfolding .rc-cube-sub {
-      font-size: 0.62rem;
-    }
-
-    .rc-cube-trigger.is-active .rc-cube-sub {
-      color: #7dd3fc;
-    }
-
-    /* =========================================================================
-       PALCO SVILUPPO DINAMICO SULLA LARGHEZZA DISPONIBILE
-       ========================================================================= */
-    .rc-unfold-stage {
-      display: none;
-      width: 100%;
-      min-width: 0;
-      margin: 0 auto;
-      background: transparent;
-      border: none;
-      box-shadow: none;
-      padding: 8px 4px 24px;
-      min-height: 520px;
-      opacity: 0;
-      transform: translateY(8px) scale(0.985);
-      transition: opacity 0.34s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .rc-workspace.is-unfolding .rc-unfold-stage {
-      display: block;
-      grid-column: 2;
-    }
-
-    .rc-workspace.is-unfolding .rc-unfold-stage.is-visible {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-
-    .rc-stage-header {
-      position: sticky;
-      top: calc(var(--header-h) + 8px);
-      z-index: 40;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      padding: 8px 12px;
-      margin-bottom: 14px;
-      border-radius: 10px;
-      background: rgba(15, 23, 42, 0.94);
-      backdrop-filter: blur(8px);
-      border: 1px solid var(--border);
-      box-shadow: 0 8px 20px rgba(2, 6, 23, 0.45);
-    }
-
-    .rc-stage-title {
-      margin: 0;
-      font-size: 1.15rem;
-      color: var(--accent);
-    }
-
-    .rc-stage-guide {
-      flex: 1 1 220px;
-      margin: 0;
-      color: var(--accent);
-      font-size: 0.9rem;
-      font-weight: 800;
-      line-height: 1.25;
-      text-align: center;
-      text-shadow: 0 0 12px rgba(56, 189, 248, 0.52);
-    }
-
-    .rc-stage-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .rc-close-btn {
-      min-height: 36px;
-      padding: 8px 14px;
-      border-radius: 8px;
-      border: 1px solid var(--accent);
-      background: var(--surface);
-      color: var(--accent);
-      font-size: 0.84rem;
-      font-weight: 800;
-      text-align: center;
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(2, 6, 23, 0.55);
-    }
-
-    .rc-close-btn:hover {
-      background: var(--accent);
-      color: #062033;
-    }
-
-    .rc-net-scroll {
-      width: 100%;
-      overflow-x: visible;
-      overflow-y: visible;
-      padding: calc(var(--net-cell) * 0.42) 12px calc(var(--net-cell) * 0.42);
-      display: flex;
-      justify-content: center;
-    }
-
-    .rc-net-exact {
-      display: grid;
-      grid-template-columns: repeat(3, var(--net-cell));
-      grid-template-rows: repeat(4, var(--net-cell));
-      gap: 1px;
-      justify-content: center;
-      margin: 0 auto;
-    }
-
-    .rc-slot-1 { grid-column: 2; grid-row: 1; }
-    .rc-slot-2 { grid-column: 1; grid-row: 2; }
-    .rc-slot-3 { grid-column: 2; grid-row: 2; }
-    .rc-slot-4 { grid-column: 2; grid-row: 3; }
-    .rc-slot-5 { grid-column: 3; grid-row: 3; }
-    .rc-slot-6 { grid-column: 2; grid-row: 4; }
-
-    .rc-face-card {
-      position: relative;
-      border-radius: 0;
-      border: 1px solid rgba(148, 163, 184, 0.45);
-      background: var(--surface-2);
-      overflow: hidden;
-      z-index: 1;
-      opacity: 0;
-      transform: scale(0.88);
-      animation: unfoldFace 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-      transition:
-        transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
-        border-color 0.2s ease,
-        border-radius 0.2s ease,
-        box-shadow 0.24s ease;
-    }
-
-    .rc-face-card:nth-child(1) { animation-delay: 0.02s; }
-    .rc-face-card:nth-child(2) { animation-delay: 0.06s; }
-    .rc-face-card:nth-child(3) { animation-delay: 0.1s; }
-    .rc-face-card:nth-child(4) { animation-delay: 0.14s; }
-    .rc-face-card:nth-child(5) { animation-delay: 0.18s; }
-    .rc-face-card:nth-child(6) { animation-delay: 0.22s; }
-
-    @keyframes unfoldFace {
-      to {
-        opacity: 1;
-        transform: scale(1);
-      }
-    }
-
-    .rc-face-card.is-settled {
-      opacity: 1;
-      animation: none;
-      transform: scale(1);
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-      .rc-face-card.is-settled:hover {
-        transform: scale(1.75);
-        border-radius: 8px;
-        border-color: var(--accent);
-        box-shadow: 0 24px 42px rgba(2, 6, 23, 0.92), 0 0 0 2px rgba(56, 189, 248, 0.75);
-        z-index: 30;
-      }
-    }
-
-    .rc-card-reduce-btn {
-      display: none;
-      position: absolute;
-      z-index: 10;
-      padding: 4px 10px;
-      border-radius: 6px;
-      border: 1px solid var(--accent);
-      background: var(--surface-2);
-      color: var(--accent);
-      font-size: 0.84rem;
-      font-weight: 700;
-      text-align: center;
-      cursor: pointer;
-      white-space: nowrap;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.65);
-    }
-
-    .rc-card-reduce-btn:hover {
-      background: var(--accent);
-      color: #062033;
-    }
-
-    body.is-mobile-layout .rc-face-card.is-settled.is-touch-zoomed,
-    body.is-narrow-layout .rc-face-card.is-settled.is-touch-zoomed {
-      position: fixed !important;
-      left: 50% !important;
-      top: 50% !important;
-      width: var(--net-cell) !important;
-      height: var(--net-cell) !important;
-      transform: translate(-50%, -50%) scale(var(--mobile-zoom)) !important;
-      border-radius: 8px;
-      border-color: var(--accent);
-      box-shadow: 0 28px 54px rgba(2, 6, 23, 0.96), 0 0 0 2px rgba(56, 189, 248, 0.85);
-      z-index: 150 !important;
-      overflow: visible;
-    }
-
-    body.is-mobile-layout .rc-face-card.is-settled.is-touch-zoomed .rc-card-reduce-btn,
-    body.is-narrow-layout .rc-face-card.is-settled.is-touch-zoomed .rc-card-reduce-btn {
-      display: inline-block;
-    }
-
-    body.is-mobile-layout.is-portrait .rc-face-card.is-settled.is-touch-zoomed .rc-card-reduce-btn,
-    body.is-narrow-layout.is-portrait .rc-face-card.is-settled.is-touch-zoomed .rc-card-reduce-btn {
-      top: -16px;
-      right: 0;
-      left: auto;
-      transform: scale(calc(1 / var(--mobile-zoom)));
-      transform-origin: bottom right;
-    }
-
-    body.is-mobile-layout.is-landscape .rc-face-card.is-settled.is-touch-zoomed .rc-card-reduce-btn,
-    body.is-narrow-layout.is-landscape .rc-face-card.is-settled.is-touch-zoomed .rc-card-reduce-btn {
-      top: 50%;
-      left: calc(100% + 6px);
-      right: auto;
-      transform: translateY(-50%) scale(calc(1 / var(--mobile-zoom)));
-      transform-origin: left center;
-    }
-
-    .rc-face-link {
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      width: 100%;
-      height: 100%;
-      text-decoration: none;
-      color: var(--text);
-      position: relative;
-      overflow: hidden;
-      border-radius: inherit;
-    }
-
-    .rc-face-link img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 0.7;
-    }
-
-    .rc-face-caption {
-      position: relative;
-      z-index: 2;
-      padding: 8px;
-      background: linear-gradient(to top, rgba(2, 6, 23, 0.96) 0%, rgba(2, 6, 23, 0.65) 75%, transparent 100%);
-      font-size: clamp(0.86rem, calc(var(--net-cell) * 0.072), 1.08rem);
-      font-weight: 800;
-      line-height: 1.22;
-    }
-
-    .rc-face-work {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 8px;
-      background: repeating-linear-gradient(
-        -45deg,
-        rgba(15, 23, 42, 0.95),
-        rgba(15, 23, 42, 0.95) 9px,
-        rgba(30, 41, 59, 0.85) 9px,
-        rgba(30, 41, 59, 0.85) 18px
-      );
-      color: var(--work-text);
-      font-size: clamp(0.86rem, calc(var(--net-cell) * 0.07), 1.06rem);
-      font-weight: 800;
-      line-height: 1.22;
-    }
-
-    .rc-face-more-btn {
-      width: 100%;
-      height: 100%;
-      border: none;
-      background: linear-gradient(145deg, rgba(2, 132, 199, 0.42), rgba(11, 18, 32, 0.96));
-      color: var(--text);
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 8px;
-      text-align: center;
-      font-size: clamp(0.84rem, calc(var(--net-cell) * 0.068), 1.04rem);
-      font-weight: 800;
-      gap: 5px;
-      line-height: 1.2;
-    }
-
-    .rc-more-plus {
-      width: 32px;
-      height: 32px;
-      border-radius: 999px;
-      background: var(--accent);
-      color: #062033;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.9rem;
-      font-weight: 900;
-    }
-
-    .rc-overflow-panel {
-      display: none;
-      margin-top: 14px;
-      padding: 12px;
-      border-radius: 10px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-    }
-
-    .rc-overflow-panel.open { display: block; }
-
-    .rc-overflow-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-      gap: 7px;
-      margin-top: 8px;
-    }
-
-    .rc-overflow-item {
-      display: block;
-      padding: 7px 10px;
-      border-radius: 6px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      text-decoration: none;
-      font-size: 0.8rem;
-      font-weight: 600;
-    }
-
-    .rc-overflow-item:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    /* =========================================================================
-       CONTENUTI DESCRITTIVI, PRIVACY & FORM
-       ========================================================================= */
-    .info-card,
-    .legal-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px 20px;
-      height: auto !important;
-      max-height: none !important;
-      overflow: visible !important;
-scroll-margin-top: calc(var(--header-h) + 18px);
-    }
-
-    .info-card h2 {
-      margin: 12px 0 4px;
-      font-size: 0.98rem;
-      font-weight: 700;
-      color: var(--accent);
-      height: auto !important;
-      max-height: none !important;
-      overflow: visible !important;
-    }
-
-    .info-card h2:first-child {
-      margin-top: 0;
-    }
-
-    .legal-card h2 {
-      margin: 0 0 8px;
-      font-size: 1.06rem;
-      font-weight: 700;
-      color: var(--accent);
-      height: auto !important;
-      max-height: none !important;
-      overflow: visible !important;
-    }
-
-    .legal-accent-title {
-      margin: 12px 0 4px;
-      font-size: 0.98rem;
-      font-weight: 700;
-      color: var(--accent);
-      height: auto !important;
-      max-height: none !important;
-      overflow: visible !important;
-    }
-
-    .info-card p,
-    .legal-card p {
-      margin: 0 0 8px;
-      color: var(--muted);
-      font-size: 0.92rem;
-      height: auto !important;
-      max-height: none !important;
-      overflow: visible !important;
-    }
-
-    .info-card p:last-child,
-    .legal-card p:last-child { margin-bottom: 0; }
-
-    .legal-links {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 16px;
-      margin-top: 10px;
-      font-size: 0.86rem;
-
-    }
-
-.cookie-btn-row {
-      margin-top: 12px;
-      text-align: center;
-    }
-
-
-
-    .legal-links a {
-      color: var(--accent);
-      text-decoration: none;
-      font-weight: 600;
-    }
-
-    .legal-links a:hover { text-decoration: underline; }
-
-    .cookie-reopen-btn {
-      padding: 4px 10px;
-      border-radius: 6px;
-      border: 1px solid var(--accent);
-      background: var(--surface-2);
-      color: var(--accent);
-      font-size: 0.8rem;
-      font-weight: 700;
-      text-align: center;
-      cursor: pointer;
-    }
-
-    .cookie-reopen-btn:hover {
-      background: var(--accent);
-      color: #062033;
-    }
-
-    .form-col {
-      position: fixed;
-      top: calc(var(--header-h) + 18px);
-      right: max(20px, calc((100vw - 1380px) / 2 + 20px));
-      width: var(--form-w);
-      max-height: calc(100vh - var(--header-h) - 32px);
-      overflow-y: auto;
-      z-index: 90;
-    }
-
-    .form-col .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
-    }
-
-    .tabs-header-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      margin-bottom: 6px;
-    }
-
-    .tabs-guide-label {
-      font-size: 0.69rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--accent);
-      font-weight: 700;
-    }
-
-    .tabs {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 5px;
-      margin-bottom: 10px;
-    }
-
-  .tab-btn {
-      min-height: 40px;
-      padding: 6px 8px;
-      background: var(--surface-2);
-      color: var(--accent);
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      font-weight: 600;
-      font-size: 0.78rem;
-      line-height: 1.2;
-      text-align: center;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .tab-btn:hover { border-color: var(--accent); }
-
-    .tab-btn.active {
-      background: var(--accent);
-      color: #062033;
-      border-color: var(--accent);
-    }
-
-    .tab-desc {
-      margin: 0 0 10px;
-      color: var(--muted);
-      font-size: 0.78rem;
-      line-height: 1.35;
-    }
-
-    .section-title {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      font-size: 0.69rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--accent);
-      font-weight: 700;
-      margin: 11px 0 6px;
-      padding-bottom: 3px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .section-title:first-of-type { margin-top: 0; }
-
-    .grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
-    }
-
-    .full { grid-column: 1 / -1; }
-    .tab-fields { display: none; }
-    .tab-fields.active { display: grid; grid-template-columns: 1fr; gap: 8px; }
-
-    label {
-      display: block;
-      font-size: 0.75rem;
-      font-weight: 600;
-      margin-bottom: 3px;
-      color: #e2e8f0;
-    }
-
-    .msg-top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 6px;
-      margin-bottom: 6px;
-    }
-
-    .msg-reduce-btn {
-      display: none;
-      padding: 4px 10px;
-      border-radius: 6px;
-      border: 1px solid var(--accent);
-      background: var(--surface-2);
-      color: var(--accent);
-      font-size: 0.76rem;
-      font-weight: 700;
-      text-align: center;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .msg-reduce-btn:hover {
-      background: var(--accent);
-      color: #062033;
-    }
-
-    .msg-editor-shell {
-      position: relative;
-      width: 100%;
-    }
-
-    .msg-faded-label {
-      position: absolute;
-      top: 9px;
-      left: 11px;
-      margin: 0 !important;
-      pointer-events: none;
-      color: rgba(226, 232, 240, 0.48) !important;
-      font-size: 0.84rem !important;
-      font-weight: 600 !important;
-      transition: opacity 0.16s ease;
-      z-index: 2;
-    }
-
-    .msg-editor-shell.has-text .msg-faded-label {
-      opacity: 0;
-    }
-
-    .msg-editor-shell textarea#messaggio {
-      padding-top: 28px;
-    }
-
-    .msg-modal-submit {
-      display: none;
-    }
-
-    .msg-modal-submit .submit-btn.msg-modal-send-compact {
-      margin-top: 0;
-      min-height: 0;
-      width: auto;
-      padding: 4px 10px;
-      border-radius: 6px;
-      border: 1px solid var(--accent);
-      background: var(--surface-2);
-      color: var(--accent);
-      font-size: 0.76rem;
-      font-weight: 700;
-      text-align: center;
-      white-space: nowrap;
-    }
-
-    .msg-modal-submit .submit-btn.msg-modal-send-compact:hover {
-      background: var(--accent);
-      color: #062033;
-    }
-
-.msg-alert-inline {
-      display: none;
       margin-top: 6px;
-      padding: 6px 9px;
-      border-radius: 7px;
-      background: #78350f;
-      border: 1px solid var(--warn-border);
-      color: var(--accent);
-      font-size: 0.75rem;
-      font-weight: 700;
     }
 
-    .msg-alert-inline.is-visible {
-      display: block;
-    }
-
-    .msg-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 23, 0.78);
-      z-index: 160;
-    }
-
-    body.is-msg-modal-open .msg-backdrop {
-      display: block;
-    }
-
-    .msg-box-wrap.is-centered-modal {
-      position: fixed !important;
-      left: 50% !important;
-      top: 50% !important;
-      transform: translate(-50%, -50%) !important;
-      width: var(--msg-modal-w) !important;
-      max-height: calc(100vh - 16px);
-      overflow-y: auto;
-      z-index: 170 !important;
-      background: #1e293b !important;
-      border: 2px solid var(--accent) !important;
-      border-radius: 12px;
-      padding: 14px;
-      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.95);
-    }
-
-    .msg-box-wrap.is-centered-modal .msg-reduce-btn {
-      display: inline-block;
-    }
-
-    .msg-box-wrap.is-centered-modal textarea#messaggio {
-      min-height: var(--msg-modal-ta-h);
-      padding-top: 30px;
-      font-size: 1rem;
-      line-height: 1.5;
-      background: #0b1220 !important;
-      color: #f8fafc !important;
-      border-color: var(--accent);
-    }
-
-    .msg-box-wrap.is-centered-modal .msg-modal-submit {
-      display: inline-flex;
-      align-items: center;
-    }
-
-    body.is-mobile-layout.is-landscape .msg-box-wrap.is-centered-modal .msg-modal-body {
-      display: flex;
-      gap: 10px;
-      align-items: stretch;
-    }
-
-    body.is-mobile-layout.is-landscape .msg-box-wrap.is-centered-modal .msg-editor-shell {
-      flex: 1 1 auto;
-      min-width: 0;
-    }
-
-    body.is-mobile-layout.is-landscape .msg-box-wrap.is-centered-modal .msg-top-bar {
-      flex-direction: column;
-      align-items: stretch;
-      justify-content: flex-start;
-      margin-bottom: 0;
-      min-width: 132px;
-      flex-shrink: 0;
-    }
-
-    body.is-mobile-layout.is-landscape .msg-box-wrap.is-centered-modal .msg-modal-submit {
-      display: block;
-      margin-top: auto;
-    }
-
-    body.is-mobile-layout.is-landscape .msg-box-wrap.is-centered-modal .msg-modal-submit .submit-btn.msg-modal-send-compact {
-      width: 100%;
-    }
-
-    input, select, textarea {
-      width: 100%;
-      padding: 6px 9px;
-      border-radius: 7px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      font-size: 0.82rem;
-      font-family: inherit;
-    }
-
- input.is-field-error,
-    select.is-field-error,
-    textarea.is-field-error {
-      border-color: var(--warn-border);
-      box-shadow: 0 0 0 1px rgba(217, 119, 6, 0.55);
-    }
-
-    input[type="checkbox"] {
-      width: auto;
-      margin: 2px 0 0 0;
-      flex-shrink: 0;
-      cursor: pointer;
-    }
-
-    .ml-quick-box {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-top: 2px;
-    }
-
-    .checkbox-wrap {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      padding: 8px;
-      border-radius: 7px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-    }
-
-    .checkbox-label {
-      margin: 0;
-      font-size: 0.72rem;
-      font-weight: 400;
-      color: #cbd5e1;
-      line-height: 1.35;
-      cursor: pointer;
-    }
-
-    .ml-action-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-    }
-
-    .ml-sub-btn {
-      min-height: 34px;
-      padding: 6px 14px;
-      background: var(--surface-2);
-      color: var(--accent);
+    .cube-more-btn {
+      background: #0c4a6e;
       border: 1px solid var(--accent);
-      border-radius: 6px;
+      color: var(--text);
+      border-radius: 8px;
+      padding: 8px;
+      font-size: 0.78rem;
       font-weight: 700;
-      font-size: 0.8rem;
-      text-align: center;
       cursor: pointer;
-      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
     }
 
-    .ml-sub-btn:hover {
+    .cube-more-btn:hover {
       background: var(--accent);
       color: #062033;
     }
 
-    .ml-note-text {
-      flex: 1 1 auto;
-      min-width: 0;
-      font-size: 0.71rem;
-      color: var(--muted);
-      line-height: 1.32;
-    }
-
-    .ml-quick-status {
-      font-size: 0.73rem;
-      color: var(--muted);
-      line-height: 1.3;
-    }
-
-    textarea {
-      min-height: 92px;
-      resize: vertical;
-      line-height: 1.45;
-    }
-
-    .submit-btn {
-      margin-top: 11px;
-      min-height: 38px;
-      width: 100%;
-      padding: 9px 14px;
-      background: var(--accent-dark);
-      color: #fff;
-      border: none;
-      border-radius: 7px;
-      font-weight: 700;
-      font-size: 0.88rem;
-      text-align: center;
-      cursor: pointer;
-    }
-
-    .submit-btn:hover { background: var(--accent); color: #062033; }
-
-    .feedback {
-      margin-top: 10px;
-      padding: 8px 10px;
-      border-radius: 7px;
+    .category-panel {
       display: none;
-      font-size: 0.8rem;
-    }
-
-    .feedback.ok { display: block; background: var(--ok-bg); color: var(--ok-text); }
-.feedback.err {
-      display: block;
-      background: #78350f;
-      border: 1px solid var(--warn-border);
-      color: var(--accent);
-      font-weight: 700;
-    }
-
-.cookie-banner {
-      position: fixed;
-      bottom: 14px;
-      left: 20px;
-      right: 20px;
-      max-width: 780px;
-      z-index: 220;
-      background: var(--surface-2);
+      background: var(--surface);
       border: 1px solid var(--accent);
-      border-radius: 10px;
-      padding: 12px 14px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
-      display: flex !important;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+
+    .category-panel.open {
+      display: block;
+    }
+
+    .category-panel-header {
+      display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .category-panel-title {
+      margin: 0;
+      font-size: 1rem;
+      color: var(--accent);
+    }
+
+    .close-panel-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .panel-items-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    .panel-item-link {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.82rem;
+      display: block;
+    }
+
+    .panel-item-link:hover {
+      border-color: var(--accent);
+    }
+
+    .site-footer {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
       font-size: 0.8rem;
       color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
 
-    .cookie-banner.is-hidden {
-      display: none !important;
-    }
-
-    .cookie-banner a {
+    .site-footer a {
       color: var(--accent);
+      text-decoration: none;
       font-weight: 600;
-      text-decoration: underline;
     }
 
-    .cookie-btn {
-      min-height: 34px;
-      padding: 6px 14px;
-      border: none;
-      border-radius: 6px;
-      background: var(--accent);
-      color: #062033;
-      font-weight: 700;
-      font-size: 0.82rem;
-      text-align: center;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    /* =========================================================================
-       DISPOSIZIONE COLONNE SU SCHERMI STRETTI / MOBILE (STILE DESKTOP PRESERVATO)
-       ========================================================================= */
+    /* Standby per il ciclo dedicato di adattamento telefono/schermi stretti */
     @media (max-width: 1024px) {
-      .top-strip {
-        position: static;
-        height: auto;
-        padding: 10px 0;
-      }
-
-      .top-strip-inner {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
-      }
-
-      .top-strip-spacer {
-        display: none;
-      }
-
       .page-shell {
-        padding: 16px 10px 92px;
+        padding-right: 20px;
       }
-
-      .content-col {
-        margin-right: 0;
-      }
-
-      .rc-workspace.is-unfolding {
+      .cubes-grid {
         grid-template-columns: 1fr;
-        margin-top: 16px;
-        justify-items: center;
-      }
-
-      .rc-workspace.is-unfolding .rc-cubes-col {
-        position: static;
-        top: auto;
-        grid-column: 1 / -1;
-        width: 100%;
-        max-width: 540px;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 14px 14px;
-        padding-top: 0;
-        justify-items: center;
-      }
-
-      .rc-workspace.is-unfolding .rc-unfold-stage {
-        grid-column: 1 / -1;
-        width: 100%;
-      }
-
-      .rc-stage-header {
-        top: 6px;
-      }
-
-      .form-col {
-        position: static !important;
-        top: auto;
-        right: auto;
-        width: 100%;
-        max-height: none;
-        overflow-y: visible;
-        margin-top: 22px;
-      }
-
-      .cookie-banner {
-        left: 10px;
-        right: 10px;
-        bottom: 10px;
-        max-width: none;
       }
     }
   </style>
 </head>
-
 <body>
-  <div id="msgBackdrop" class="msg-backdrop" onclick="closeMessageModalOnly()"></div>
-
-  <div class="top-strip">
-    <div class="top-strip-inner">
-      <div class="top-strip-spacer" aria-hidden="true"></div>
-      <div class="lang-switch" role="group" aria-label="Language selector">
-        <button type="button" id="btnIT" class="lang-btn active" onclick="setLanguage('it')">IT</button>
-        <button type="button" id="btnEN" class="lang-btn" onclick="setLanguage('en')">EN</button>
-      </div>
-      <div class="support-right">
-        <a class="support-mail" href="mailto:RoCe.ScriptLab.It@gmail.com">Supporto: RoCe.ScriptLab.It@gmail.com</a>
+  <header class="topbar">
+    <a href="index.html" class="brand-link">RoCe <span class="brand-accent">ScriptLab</span> It</a>
+    <div class="topbar-right">
+      <nav class="topbar-nav" aria-label="Main navigation">
+        <a href="index.html" id="navHome">Catalogo</a>
+        <a href="scheda.html" id="navSheet">Scheda</a>
+        <a href="privacy-cookies.html" id="navPrivacy">Privacy &amp; Cookie</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button type="button" class="lang-btn active" data-lang="it">IT</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
       </div>
     </div>
-  </div>
+  </header>
 
-  <div class="page-shell">
-    <main class="content-col" aria-label="Catalogo cubi e informazioni">
-      <div id="maintenanceWrap">
-        <div class="maintenance-box" role="alert">
-          <p id="maintenanceTitle" class="maintenance-title">Sito in manutenzione</p>
-          <p id="maintenanceSub" class="maintenance-sub">Aggiornamenti e collaudo in corso. L'invio pubblico del modulo &egrave; temporaneamente sospeso.</p>
-        </div>
+  <main class="page-shell">
+    <div id="roceMaintenanceMount" data-maintenance="false"></div>
+
+    <section class="hero">
+      <h1 id="heroTitle">Routine, automazioni e sviluppo su misura</h1>
+      <p id="heroSub">Catalogo modulare per AutoCAD/AutoLISP, Office, modelli Excel/Word e strumenti tecnici dedicati.</p>
+    </section>
+
+    <h2 id="showcaseHeading" class="section-heading">Categorie in catalogo</h2>
+    <div id="cubesGrid" class="cubes-grid"></div>
+
+    <section id="categoryPanel" class="category-panel" aria-live="polite">
+      <div class="category-panel-header">
+        <h3 id="categoryPanelTitle" class="category-panel-title"></h3>
+        <button type="button" id="closeCategoryPanel" class="close-panel-btn">Chiudi</button>
       </div>
+      <div id="categoryPanelList" class="panel-items-list"></div>
+    </section>
 
-      <!-- SEZIONE 4 CUBI 3D NELLA HOME -->
-      <section class="rc-home-showcase" aria-label="Catalogo per categoria">
-        <div class="rc-showcase-bar">
-          <div class="rc-showcase-heading-wrap">
-            <div class="hero-rights-banner">
-              <p id="heroRightsMain" class="hero-rights-main">RoCe ScriptLab It</p>
-              <p id="heroRightsSub" class="hero-rights-sub">Cessione &amp; Concessione Diritti d'Autore per Ottimizzazioni Software</p>
-            </div>
-            <h1 id="mainTitle" class="rc-showcase-title">Routine per Automazione CAD, Office e Sviluppo su Misura</h1>
-            <p id="mainSubtitle" class="rc-showcase-sub"></p>
-          </div>
-        </div>
+    <footer class="site-footer">
+      <span id="footerBrand">RoCe ScriptLab It â€” Sviluppo routine e automazioni</span>
+      <div>
+        <a href="privacy-cookies.html" id="footerPrivacyLink">Informativa Privacy &amp; Cookie</a>
+      </div>
+    </footer>
+  </main>
 
-        <div id="rcWorkspace" class="rc-workspace">
-          <div id="rcCubesDock" class="rc-cubes-col"></div>
-          <div id="rcUnfoldStage" class="rc-unfold-stage" aria-live="polite"></div>
-        </div>
-      </section>
+  <div id="roceFormMount"></div>
+  <div id="roceCookieBannerMount"></div>
 
-      <article class="info-card">
-        <h2 id="info1Title">Automazione CAD e Routine AutoLISP</h2>
-        <p id="info1Body">Routine pronte o dedicate per ispezionare blocchi, gestire cartigli, velocizzare flussi tecnici e ridurre le operazioni ripetitive in ambiente CAD.</p>
-
-        <h2 id="info2Title">Licenze per Postazione e Sviluppo su Misura</h2>
-        <p id="info2Body">Concessione d'uso per postazione o sviluppo personalizzato con opzioni di licenza non esclusiva o cessione dei diritti.</p>
-
-        <h2 id="info3Title">Assistenza Tecnica Tracciata</h2>
-        <p id="info3Body">Ogni richiesta di assistenza legata a una chiave licenza abbina automaticamente la routine di riferimento per velocizzare il supporto.</p>
-      </article>
-
-      <section id="privacy-cookies" class="legal-card" aria-label="Informativa Privacy e Cookie">
-        <div id="privacyKicker" class="legal-main-kicker">Informativa ristretta</div>
-        <h2 id="privacyTitle">Privacy (GDPR) &amp; Cookie Policy</h2>
-
-        <p id="privacyBody1"><span class="gdpr-lead">Titolare del trattamento:</span> <span class="gdpr-lead">RoCe ScriptLab It</span> (RoCe.ScriptLab.It@gmail.com). <span class="gdpr-lead">I dati inseriti nel modulo sono trattati per:</span> rispondere a richieste di contatto, assistenza, preventivi o licenze.</p>
-        <p id="privacyBody2"><span class="gdpr-lead">Conservazione dati:</span> le richieste senza ordine confermato vengono rimosse trascorsi <span class="gdpr-lead">90 giorni solari</span>.</p>
-        <p id="privacyBody3"><span class="gdpr-lead">L'iscrizione alla mailing list &egrave; facoltativa e revocabile in qualsiasi momento:</span> alla data successiva dello scadere dei <span class="gdpr-lead">90 giorni solari</span> dalla disiscrizione i dati verranno eliminati dalla banca dati di <span class="gdpr-lead">RoCe ScriptLab It</span>.</p>
-
-        <p id="cookieBody"><span class="gdpr-lead">Cookie Policy:</span> questo sito utilizza esclusivamente cookie tecnici essenziali per il funzionamento e la lingua, senza cookie di profilazione; per informativa estesa su trattamento dati e cookie visita (premi su) Privacy &amp; Cookie Policy.</p>
-
-        <div class="gdpr-notes-box">
-          <h2 id="gdprNotesTitle" class="gdpr-notes-title">Note importanti</h2>
-          <ul id="gdprNotesList" class="gdpr-notes-list">
-            <li><span class="gdpr-lead">Principio base:</span> Codice sempre protetto e titolarit&agrave; in capo all'autore (no modifiche autonome da parte del cliente).</li>
-            <li><span class="gdpr-lead">Concessione Non Esclusiva:</span> Uso consentito al cliente, ma replicabile anche per altri. Costi contenuti, ideale per privati e PMI.</li>
-            <li><span class="gdpr-lead">Concessione in Esclusiva:</span> Acquisto del diritto d'uso riservato a un solo cliente (per tempo/settore/area). Nessun concorrente pu&ograve; averlo; eventuali personalizzazioni le sviluppa solo l'autore.</li>
-            <li><span class="gdpr-lead">Cessione:</span> da concordare con il Titolare dei Diritti d'Autore - <span class="gdpr-lead">RoCe ScriptLab It</span>.</li>
-          </ul>
-        </div>
-
-        <h3 id="reqTitle" class="legal-accent-title">Requisiti e Compatibilit&agrave;</h3>
-        <p id="reqBody">Script sviluppati per operare in ambiente Windows / Macintosh e integrarsi con flussi di lavoro basati su software CAD e strumenti di produttivit&agrave; d'ufficio.</p>
-
-        <h3 id="trademarksTitle" class="legal-accent-title">Nota sui marchi</h3>
-        <p id="trademarksBody">Tutti i marchi, denominazioni commerciali e loghi citati appartengono ai rispettivi proprietari. I software/script presentati sono sviluppati in modo indipendente e non sono sponsorizzati, approvati o affiliati alle societ&agrave; produttrici delle piattaforme menzionate.</p>
-
-        <div class="legal-extended-row">
-          <span id="extendedPrefix" class="legal-extended-prefix">Premi affianco per:</span>
-          <a href="privacy-cookies.html" id="linkExtendedPolicy">Informativa estesa Privacy &amp; Cookie</a>
-        </div>
-
-      
-<div class="legal-links">
-          <a href="mailto:RoCe.ScriptLab.It@gmail.com" id="linkPrivacyMail">Contatta il Titolare: RoCe.ScriptLab.It@gmail.com</a>
-        </div>
-        <div class="cookie-btn-row">
-          <button type="button" id="btnReopenCookie" class="cookie-reopen-btn" onclick="riapriBannerCookie()">Avviso Cookie</button>
-        </div>
-      </section>
-    </main>
-
-    <aside id="formCol" class="form-col" aria-label="Modulo richieste">
-      <section class="card">
-        <div class="tabs-header-row">
-          <span id="tabsGuideLabel" class="tabs-guide-label">Tipo richiesta</span>
-        </div>
-
-        <nav class="tabs" aria-label="Request sections">
-          <button type="button" class="tab-btn" data-tab="PRIMO_CONTATTO" onclick="selectTab(this)" id="tab_PRIMO_CONTATTO">Primo<br>contatto</button>
-          <button type="button" class="tab-btn" data-tab="SVILUPPO_PERSONALIZZATO" onclick="selectTab(this)" id="tab_SVILUPPO_PERSONALIZZATO">Sviluppo personalizzato</button>
-          <button type="button" class="tab-btn" data-tab="ASSISTENZA" onclick="selectTab(this)" id="tab_ASSISTENZA">Assistenza</button>
-          <button type="button" class="tab-btn" data-tab="LICENZA" onclick="selectTab(this)" id="tab_LICENZA">Licenza</button>
-        </nav>
-
-        <p id="tabDescription" class="tab-desc"></p>
-
-        <form id="roceForm" onsubmit="submitForm(event)">
-          <div id="secMsgTitle" class="section-title">
-            <span id="secMsgLabel">Messaggio</span>
-          </div>
-          <div id="msgAnchor">
-            <div id="msgBoxWrap" class="grid msg-box-wrap">
-              <div class="full msg-modal-body">
-                <div id="msgEditorShell" class="msg-editor-shell">
-                  <label id="lblMessaggio" class="msg-faded-label" for="messaggio">Descrizione *</label>
-                  <textarea id="messaggio" required placeholder="Scrivi qui il tuo messaggio..."></textarea>
-                </div>
-                <div class="msg-top-bar">
-                  <button type="button" id="btnReduceMsgModal" class="msg-reduce-btn" onclick="reduceMessageModalWithEmailCheck()">Riduci</button>
-                  <div class="msg-modal-submit">
-                    <button type="button" id="submitBtnModal" class="submit-btn msg-modal-send-compact" onclick="handleSendMailAction()">Invia Mail</button>
-                  </div>
-                </div>
-                <div id="msgEmailAlert" class="msg-alert-inline" role="alert"></div>
-              </div>
-            </div>
-          </div>
-
-          <div id="secTabTitle" class="section-title">Oggetto Mail</div>
-
-          <div id="fields_PRIMO_CONTATTO" class="tab-fields">
-            <div class="full">
-              <label id="lblOggetto" for="oggetto_contatto">Oggetto mail *</label>
-              <input type="text" id="oggetto_contatto" placeholder="Es. Informazioni su routine e compatibilit&agrave; CAD">
-            </div>
-          </div>
-
-          <div id="fields_ASSISTENZA" class="tab-fields">
-            <div class="full">
-              <label id="lblChiaveLic" for="chiave_licenza">Numero / Chiave Licenza *</label>
-              <input type="text" id="chiave_licenza" placeholder="Es. 2026_11_20_01">
-            </div>
-          </div>
-
-          <div id="fields_SVILUPPO_PERSONALIZZATO" class="tab-fields">
-            <div>
-              <label id="lblAmbito" for="ambito">Ambito / Software Target *</label>
-              <input type="text" id="ambito" placeholder="Es. AutoLISP / Automazione cartigli">
-            </div>
-            <div>
-              <label id="lblDiritti" for="tipo_diritti">Tipologia Diritti d'Autore</label>
-              <select id="tipo_diritti">
-                <option value="Non Esclusivo" id="optNonEscl">Non Esclusivo (Licenza d'uso)</option>
-                <option value="Esclusivo" id="optEscl">Esclusivo (Cessione ad personam)</option>
-              </select>
-            </div>
-          </div>
-
-          <div id="fields_LICENZA" class="tab-fields">
-            <div>
-              <label id="lblScriptRichiesto" for="script_richiesto">Nome Script / Routine *</label>
-              <input type="text" id="script_richiesto" placeholder="Es. Gestione Blocchi">
-            </div>
-            <div>
-              <label id="lblNumPostazioni" for="num_postazioni">Numero Postazioni / PC *</label>
-              <input type="number" id="num_postazioni" value="1" min="1">
-            </div>
-          </div>
-
-          <div id="secSenderTitle" class="section-title">Dati dello Scrivente</div>
-          <div class="grid">
-            <div>
-              <label id="lblSoggetto" for="tipo_soggetto">Tipologia *</label>
-              <select id="tipo_soggetto">
-                <option value="Azienda" id="optAzienda" selected>Azienda / Studio Professionale</option>
-                <option value="Privato" id="optPrivato">Privato</option>
-              </select>
-            </div>
-
-            <div>
-              <label id="lblNome" for="nome">Nome / Ragione Sociale *</label>
-              <input type="text" id="nome" required placeholder="Es. Studio Rossi Srl / Mario Rossi">
-            </div>
-
-            <div>
-              <label id="lblEmail" for="email">Email di Riscontro *</label>
-              <input type="email" id="email" required placeholder="nome@studio.it" oninput="clearEmailValidationNotice()">
-            </div>
-
-            <div class="full ml-quick-box">
-              <div class="checkbox-wrap">
-                <input type="checkbox" id="consenso_mailing_list" name="consenso_mailing_list">
-                <label for="consenso_mailing_list" id="lblMailingList" class="checkbox-label">
-                  Desidero iscrivermi alla mailing list di <span class="gdpr-lead">RoCe ScriptLab It</span> (facoltativo; alla data successiva dello scadere dei <span class="gdpr-lead">90 giorni solari</span> dalla disiscrizione i dati verranno eliminati dalla banca dati di <span class="gdpr-lead">RoCe ScriptLab It</span>).
-                </label>
-              </div>
-              <div class="ml-action-row">
-                <button type="button" id="btnSubscribeQuick" class="ml-sub-btn" onclick="subscribeMailingListDirect()">Iscrivi</button>
-                <span id="mlSubscribeNote" class="ml-note-text">Iscrive subito senza inviare la mail; se la casella &egrave; spuntata, l'iscrizione avviene in automatico con Invia Mail.</span>
-              </div>
-              <span id="mlQuickStatus" class="ml-quick-status" role="status"></span>
-            </div>
-
-            <div>
-              <label id="lblOs" for="os">Sistema Operativo *</label>
-              <input type="text" id="os" required placeholder="Es. Windows 11">
-            </div>
-          </div>
-
-          <button type="submit" id="submitBtn" class="submit-btn">Invia Mail</button>
-          <div id="feedback" class="feedback" role="status"></div>
-        </form>
-      </section>
-    </aside>
-  </div>
-
-  <div id="cookieBanner" class="cookie-banner" role="region" aria-label="Cookie notice">
-    <span id="cookieBannerText">
-      Questo sito utilizza esclusivamente cookie tecnici essenziali per il funzionamento e la lingua, senza cookie di profilazione; per informativa estesa su trattamento dati e cookie visita (premi su)
-      <a href="privacy-cookies.html" id="cookieBannerLink">Privacy &amp; Cookie Policy</a>.
-    </span>
-    <button type="button" id="cookieAcceptBtn" class="cookie-btn" onclick="accettaCookieTecnici()">OK</button>
-  </div>
-
-<script src="catalogo.js"></script>
+  <script src="catalogo.js"></script>
+  <script src="maintenance-roce.js"></script>
+  <script src="form-roce.js"></script>
+  <script src="banner-roce.js"></script>
   <script>
-    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycby6jJGPAIzVHJ-aogjHg5cUrS2_FXZ7nnTts2Iqr6dh4iLj2iuuOr4Jcl-9Z21Tk_w0ig/exec";
-    const SHOW_MAINTENANCE_BANNER = true;
+    (function () {
+      "use strict";
 
-    const FALLBACK_CATEGORIE = [
-      { id: "AUTOCAD", it: "AutoCAD", en: "AutoCAD", sigla: "CAD" },
-      { id: "OFFICE", it: "Office", en: "Office", sigla: "OFF" },
-      { id: "MODELLI_EW", it: "Modelli Excel e Word", en: "Excel & Word Templates", sigla: "MOD" },
-      { id: "ALTRI", it: "Altri programmi", en: "Other Software", sigla: "APP" }
-    ];
+      // Inserisci qui l'URL /exec della tua Web App di Google Apps Script quando pronto per i test
+      const WEB_APP_URL = "";
 
-    const FALLBACK_CATALOGO = [
-      {
-        id: "gestione-blocchi",
-        categoria: "AUTOCAD",
-        stato: "pronto",
-        immagine: "img/schede/autocad-blocchi.jpg",
-        titolo: { it: "Gestione Blocchi", en: "Block Manager" }
-      },
-      {
-        id: "automazione-cartigli",
-        categoria: "AUTOCAD",
-        stato: "pronto",
-        immagine: "img/schede/autocad-cartigli.jpg",
-        titolo: { it: "Automazione Cartigli", en: "Title Block Automation" }
-      },
-      {
-        id: "report-distinte-office",
-        categoria: "OFFICE",
-        stato: "pronto",
-        immagine: "img/schede/office-report.jpg",
-        titolo: { it: "Distinte Office", en: "Office Schedule" }
-      },
-      {
-        id: "modello-preventivo-licenze",
-        categoria: "MODELLI_EW",
-        stato: "pronto",
-        immagine: "img/schede/modello-offerta.jpg",
-        titolo: { it: "Modello Offerta", en: "Quote Template" }
-      },
-      {
-        id: "rhino-estrazione-curve",
-        categoria: "ALTRI",
-        stato: "pronto",
-        immagine: "img/schede/rhino-curve.jpg",
-        titolo: { it: "Curve Rhino", en: "Rhino Curves" }
-      }
-    ];
-
-    const CATEGORIE_DATA = (typeof CATEGORIE_ROCE !== "undefined" && Array.isArray(CATEGORIE_ROCE) && CATEGORIE_ROCE.length)
-      ? CATEGORIE_ROCE
-      : FALLBACK_CATEGORIE;
-
-    const CATALOGO_DATA = (typeof CATALOGO_ROCE !== "undefined" && Array.isArray(CATALOGO_ROCE) && CATALOGO_ROCE.length)
-      ? CATALOGO_ROCE
-      : FALLBACK_CATALOGO;
-
-    function detectBrowserLanguage() {
-      try {
-        const saved = localStorage.getItem("roce_lang");
-        if (saved === "en" || saved === "it") return saved;
-      } catch (e) {}
-      const candidates = Array.isArray(navigator.languages) && navigator.languages.length
-        ? navigator.languages
-        : [navigator.language || "it"];
-      return String(candidates[0] || "it").toLowerCase().startsWith("en") ? "en" : "it";
-    }
-
-    let currentLang = detectBrowserLanguage();
-    let currentTipo = null;
-    let openCubeId = null;
-    let isMsgExpanded = false;
-
-    const i18n = {
-      it: {
-        pageTitle: "RoCe ScriptLab It &mdash; Routine AutoLISP, Automazione CAD & Sviluppo su Misura",
-        metaDesc: "RoCe ScriptLab It: routine AutoLISP e automazioni CAD pronte all'uso o sviluppate su misura, gestione licenze per postazione e supporto tecnico rapido.",
-        heroRightsMain: "RoCe ScriptLab It",
-        heroRightsSub: "Cessione & Concessione Diritti d'Autore per Ottimizzazioni Software",
-        maintenanceTitle: "Sito in manutenzione",
-        maintenanceSub: "Aggiornamenti e collaudo in corso. L'invio pubblico del modulo &egrave; temporaneamente sospeso.",
-        mainTitle: "<span class=\"gdpr-lead\">Routine per Automazione CAD, Office e Sviluppo su Misura</span>",
-        mainSubtitle: "",
-        stageFaceGuide: "Passa su una faccia (o toccala su telefono) per ingrandirla, e premila di nuovo per aprire la scheda.",
-        midGridPrompt: "Premi per svolgere\nil cubo di interesse",
-        closeCube: "Avvolgi sviluppo",
-        reduceLabel: "Riduci",
-        activeHint: "Scorri in basso\nper i prodotti",
-        inLavorazione: "In lavorazione",
-        apriElenco: "Apri elenco",
-        vediAltre: "Vedi {k} altre",
-        elencoCompleto: "Elenco completo categoria",
-        info1Title: "Automazione CAD e Routine AutoLISP",
-        info1Body: "Routine pronte o dedicate per ispezionare blocchi, gestire cartigli, velocizzare flussi tecnici e ridurre le operazioni ripetitive in ambiente CAD.",
-        info2Title: "Licenze per Postazione e Sviluppo su Misura",
-        info2Body: "Concessione d'uso per postazione o sviluppo personalizzato con opzioni di licenza non esclusiva o cessione dei diritti.",
-        info3Title: "Assistenza Tecnica Tracciata",
-        info3Body: "Ogni richiesta di assistenza legata a una chiave licenza abbina automaticamente la routine di riferimento per velocizzare il supporto.",
-        privacyKicker: "Informativa ristretta",
-        privacyTitle: "Privacy (GDPR) & Cookie Policy",
-        privacyBody1: "<span class=\"gdpr-lead\">Titolare del trattamento:</span> <span class=\"gdpr-lead\">RoCe ScriptLab It</span> (RoCe.ScriptLab.It@gmail.com). <span class=\"gdpr-lead\">I dati inseriti nel modulo sono trattati per:</span> rispondere a richieste di contatto, assistenza, preventivi o licenze.",
-        privacyBody2: "<span class=\"gdpr-lead\">Conservazione dati:</span> le richieste senza ordine confermato vengono rimosse trascorsi <span class=\"gdpr-lead\">90 giorni solari</span>.",
-        privacyBody3: "<span class=\"gdpr-lead\">L'iscrizione alla mailing list &egrave; facoltativa e revocabile in qualsiasi momento:</span> alla data successiva dello scadere dei <span class=\"gdpr-lead\">90 giorni solari</span> dalla disiscrizione i dati verranno eliminati dalla banca dati di <span class=\"gdpr-lead\">RoCe ScriptLab It</span>.",
-        gdprNotesTitle: "Note importanti",
-        extendedPrefix: "Premi affianco per:",
-        gdprNotesHtml: "<li><span class=\"gdpr-lead\">Principio base:</span> Codice sempre protetto e titolarit&agrave; in capo all'autore (no modifiche autonome da parte del cliente).</li><li><span class=\"gdpr-lead\">Concessione Non Esclusiva:</span> Uso consentito al cliente, ma replicabile anche per altri. Costi contenuti, ideale per privati e PMI.</li><li><span class=\"gdpr-lead\">Concessione in Esclusiva:</span> Acquisto del diritto d'uso riservato a un solo cliente (per tempo/settore/area). Nessun concorrente pu&ograve; averlo; eventuali personalizzazioni le sviluppa solo l'autore.</li><li><span class=\"gdpr-lead\">Cessione:</span> da concordare con il Titolare dei Diritti d'Autore - <span class=\"gdpr-lead\">RoCe ScriptLab It</span>.</li>",
-        cookieBody: "<span class=\"gdpr-lead\">Cookie Policy:</span> questo sito utilizza esclusivamente cookie tecnici essenziali per il funzionamento e la lingua, senza cookie di profilazione; per informativa estesa su trattamento dati e cookie visita (premi su) Privacy & Cookie Policy.",
-        reqTitle: "Requisiti e Compatibilit&agrave;",
-        reqBody: "Script sviluppati per operare in ambiente Windows / Macintosh e integrarsi con flussi di lavoro basati su software CAD e strumenti di produttivit&agrave; d'ufficio.",
-        trademarksTitle: "Nota sui marchi",
-        trademarksBody: "Tutti i marchi, denominazioni commerciali e loghi citati appartengono ai rispettivi proprietari. I software/script presentati sono sviluppati in modo indipendente e non sono sponsorizzati, approvati o affiliati alle societ&agrave; produttrici delle piattaforme menzionate.",
-        linkExtendedPolicy: "Informativa estesa Privacy & Cookie",
-        linkPrivacyMail: "Contatta il Titolare: RoCe.ScriptLab.It@gmail.com",
-        btnReopenCookie: "Avviso Cookie",
-        cookieBannerText: "Questo sito utilizza esclusivamente cookie tecnici essenziali per il funzionamento e la lingua, senza cookie di profilazione; per informativa estesa su trattamento dati e cookie visita (premi su)",
-        cookieBannerLink: "Privacy & Cookie Policy",
-        tabsGuideLabel: "Tipo richiesta",
-        secTabTitle: "Oggetto Mail",
-        msgMissingEmail: "Inserisci un indirizzo email di riscontro valido prima di procedere.",
-        secSenderTitle: "Dati dello Scrivente",
-        secMsgTitle: "Messaggio",
-        lblOggetto: "Oggetto mail *",
-        phOggetto: "Es. Informazioni su routine e compatibilit&agrave; CAD",
-        lblChiaveLic: "Numero / Chiave Licenza *",
-        phChiaveLic: "Es. 2026_11_20_01",
-        lblAmbito: "Ambito / Software Target *",
-        phAmbito: "Es. AutoLISP / Automazione cartigli",
-        lblDiritti: "Tipologia Diritti d'Autore",
-        optNonEscl: "Non Esclusivo (Licenza d'uso)",
-        optEscl: "Esclusivo (Cessione ad personam)",
-        lblScriptRichiesto: "Nome Script / Routine *",
-        phScriptRichiesto: "Es. Gestione Blocchi",
-        lblNumPostazioni: "Numero Postazioni / PC *",
-        lblSoggetto: "Tipologia *",
-        optAzienda: "Azienda / Studio Professionale",
-        optPrivato: "Privato",
-        lblNome: "Nome / Ragione Sociale *",
-        phNome: "Es. Studio Rossi Srl / Mario Rossi",
-        lblEmail: "Email di Riscontro *",
-        phEmail: "nome@studio.it",
-        lblOs: "Sistema Operativo *",
-        phOs: "Es. Windows 11",
-        lblMessaggio: "Descrizione *",
-        lblMailingList: "Desidero iscrivermi alla mailing list di <span class=\"gdpr-lead\">RoCe ScriptLab It</span> (facoltativo; alla data successiva dello scadere dei <span class=\"gdpr-lead\">90 giorni solari</span> dalla disiscrizione i dati verranno eliminati dalla banca dati di <span class=\"gdpr-lead\">RoCe ScriptLab It</span>).",
-        btnSubscribeQuick: "Iscrivi",
-        mlSubscribeNote: "Iscrive subito senza inviare la mail; se la casella &egrave; spuntata, l'iscrizione avviene in automatico con Invia Mail.",
-        btnSubmit: "Invia Mail",
-        btnSending: "Invio in corso...",
-        msgMissingUrl: "Configura prima WEB_APP_URL con l'indirizzo /exec della Web App di Google Apps Script.",
-        msgSentOk: "Richiesta inviata correttamente. Riceverai riscontro all'indirizzo indicato.",
-        msgSentErr: "Errore durante l'invio: ",
-        defaultTabDesc: "Scegli uno dei 4 pulsanti qui sopra per impostare il tipo di richiesta e i campi dedicati.",
-        defaultMsgPh: "Scrivi qui il tuo messaggio...",
-        tabs: {
-          PRIMO_CONTATTO: {
-            label: "Primo<br>contatto",
-            desc: "Scegli uno dei 4 pulsanti per impostare l'oggetto mail e i campi dedicati.",
-            msgPh: "Scrivi qui la tua richiesta o domanda..."
-          },
-          SVILUPPO_PERSONALIZZATO: {
-            label: "Sviluppo personalizzato",
-            desc: "Richiedi una routine o un'automazione su misura indicando ambito e tipologia di diritti.",
-            msgPh: "Descrivi input, output atteso, flusso di lavoro e tempistiche desiderate..."
-          },
-          ASSISTENZA: {
-            label: "Assistenza",
-            desc: "Inserisci il numero/chiave licenza: il sistema collegher&agrave; automaticamente il nome dello script alla tua richiesta.",
-            msgPh: "Descrivi il comportamento riscontrato, eventuali messaggi di errore o aggiornamenti richiesti..."
-          },
-          LICENZA: {
-            label: "Licenza",
-            desc: "Richiedi una licenza d'uso indicando la routine e il numero di postazioni da attivare.",
-            msgPh: "Aggiungi eventuali note per l'attivazione o per l'intestazione fiscale..."
-          }
+      const PAGE_I18N = {
+        it: {
+          navHome: "Catalogo",
+          navSheet: "Scheda",
+          navPrivacy: "Privacy & Cookie",
+          heroTitle: "Routine, automazioni e sviluppo su misura",
+          heroSub: "Catalogo modulare per AutoCAD/AutoLISP, Office, modelli Excel/Word e strumenti tecnici dedicati.",
+          showcaseHeading: "Categorie in catalogo",
+          morePrefix: "+{count} altre",
+          closePanel: "Chiudi",
+          footerBrand: "RoCe ScriptLab It â€” Sviluppo routine e automazioni",
+          footerPrivacyLink: "Informativa Privacy & Cookie"
+        },
+        en: {
+          navHome: "Catalog",
+          navSheet: "Sheet",
+          navPrivacy: "Privacy & Cookie",
+          heroTitle: "Routines, automations, and custom development",
+          heroSub: "Modular catalog for AutoCAD/AutoLISP, Office, Excel/Word templates, and technical tools.",
+          showcaseHeading: "Catalog categories",
+          morePrefix: "+{count} more",
+          closePanel: "Close",
+          footerBrand: "RoCe ScriptLab It â€” Routines and workflow automation",
+          footerPrivacyLink: "Privacy & Cookie Policy"
         }
-      },
-      en: {
-        pageTitle: "RoCe ScriptLab It &mdash; AutoLISP Routines, CAD Automation & Custom Development",
-        metaDesc: "RoCe ScriptLab It: ready-to-use or custom AutoLISP routines and CAD automation, per-seat license activation, and technical support.",
-        heroRightsMain: "RoCe ScriptLab It",
-        heroRightsSub: "Copyright Licensing & Assignment for Software Optimizations",
-        maintenanceTitle: "Site under maintenance",
-        maintenanceSub: "Updates and testing in progress. Public form submission is temporarily suspended.",
-        mainTitle: "<span class=\"gdpr-lead\">CAD Automation, Office Routines & Custom Development</span>",
-        mainSubtitle: "",
-        stageFaceGuide: "Hover or tap a face on mobile to scale it, and tap it again to open its page.",
-        midGridPrompt: "Tap to unfold\nthe cube of interest",
-        closeCube: "Close cube",
-        reduceLabel: "Reduce",
-        activeHint: "Scroll down\nfor products",
-        inLavorazione: "In lavorazione",
-        apriElenco: "Open list",
-        vediAltre: "See {k} more",
-        elencoCompleto: "Full category list",
-        info1Title: "CAD Automation & AutoLISP Routines",
-        info1Body: "Ready-to-use or tailored routines to inspect blocks, automate title blocks, speed up technical workflows, and reduce repetitive tasks.",
-        info2Title: "Per-Seat Licenses & Custom Development",
-        info2Body: "Usage licensing per workstation or custom development with non-exclusive license or copyright assignment options.",
-        info3Title: "Tracked Technical Support",
-        info3Body: "Support requests linked to a license key automatically match the reference routine for faster assistance.",
-        privacyKicker: "Short Notice",
-        privacyTitle: "Privacy (GDPR) & Cookie Policy",
-        privacyBody1: "<span class=\"gdpr-lead\">Data Controller:</span> <span class=\"gdpr-lead\">RoCe ScriptLab It</span> (RoCe.ScriptLab.It@gmail.com). <span class=\"gdpr-lead\">Data submitted through the form is processed to:</span> respond to contact, support, quotation, or license requests.",
-        privacyBody2: "<span class=\"gdpr-lead\">Data retention:</span> inquiries without a confirmed order are removed after <span class=\"gdpr-lead\">90 solar days</span>.",
-        privacyBody3: "<span class=\"gdpr-lead\">Mailing list subscription is optional and revocable at any time:</span> on the day following the expiry of <span class=\"gdpr-lead\">90 solar days</span> from unsubscription, your data will be deleted from the <span class=\"gdpr-lead\">RoCe ScriptLab It</span> database.",
-        gdprNotesTitle: "Important Notes",
-        extendedPrefix: "Click beside to:",
-        gdprNotesHtml: "<li><span class=\"gdpr-lead\">Core principle:</span> Code always protected and owned by the author (no autonomous modifications by the client).</li><li><span class=\"gdpr-lead\">Non-Exclusive License:</span> Use allowed to the client, also replicable for others. Low cost, ideal for individuals and SMEs.</li><li><span class=\"gdpr-lead\">Exclusive License:</span> Purchase of usage rights reserved to a single client (by time/sector/area). No competitor can have it; any customizations are developed solely by the author.</li><li><span class=\"gdpr-lead\">Assignment:</span> to be agreed with the Copyright Owner - <span class=\"gdpr-lead\">RoCe ScriptLab It</span>.</li>",
-        cookieBody: "<span class=\"gdpr-lead\">Cookie Policy:</span> this website uses only essential technical cookies for operation and language, without profiling cookies; for extended information on data processing and cookies visit (click on) Privacy & Cookie Policy.",
-        reqTitle: "Requirements & Compatibility",
-        reqBody: "Scripts developed to operate in Windows / Macintosh environments and integrate with workflows based on CAD software and office productivity tools.",
-        trademarksTitle: "Trademark Notice",
-        trademarksBody: "All trademarks, trade names, and logos mentioned belong to their respective owners. The software/scripts presented are independently developed and are not sponsored, endorsed by, or affiliated with the manufacturers of the mentioned platforms.",
-        linkExtendedPolicy: "Extended Privacy & Cookie Policy",
-        linkPrivacyMail: "Contact Data Controller: RoCe.ScriptLab.It@gmail.com",
-        btnReopenCookie: "Cookie Notice",
-        cookieBannerText: "This website uses only essential technical cookies for operation and language, without profiling cookies; for extended information on data processing and cookies visit (click on)",
-        cookieBannerLink: "Privacy & Cookie Policy",
-        tabsGuideLabel: "Request type",
-        secTabTitle: "Mail Subject",
-        msgMissingEmail: "Please enter a valid reply email address before continuing.",
-        secSenderTitle: "Sender Information",
-        secMsgTitle: "Message",
-        lblOggetto: "Mail subject *",
-        phOggetto: "e.g. Routine capabilities and CAD compatibility",
-        lblChiaveLic: "License Number / Key *",
-        phChiaveLic: "e.g. 2026_11_20_01",
-        lblAmbito: "Scope / Target Software *",
-        phAmbito: "e.g. AutoLISP / Title block automation",
-        lblDiritti: "Copyright / Licensing Type",
-        optNonEscl: "Non-Exclusive (Usage License)",
-        optEscl: "Exclusive (Custom Copyright Assignment)",
-        lblScriptRichiesto: "Script / Routine Name *",
-        phScriptRichiesto: "e.g. Block Manager",
-        lblNumPostazioni: "Number of Seats / PCs *",
-        lblSoggetto: "Account Type *",
-        optAzienda: "Company / Engineering Studio",
-        optPrivato: "Private Individual",
-        lblNome: "Name / Company Name *",
-        phNome: "e.g. Acme Studio Ltd / John Doe",
-        lblEmail: "Reply Email *",
-        phEmail: "name@studio.com",
-        lblOs: "Operating System *",
-        phOs: "e.g. Windows 11",
-        lblMessaggio: "Description *",
-        lblMailingList: "I would like to subscribe to the <span class=\"gdpr-lead\">RoCe ScriptLab It</span> mailing list (optional; on the day following the expiry of <span class=\"gdpr-lead\">90 solar days</span> from unsubscription, your data will be deleted from the <span class=\"gdpr-lead\">RoCe ScriptLab It</span> database).",
-        btnSubscribeQuick: "Subscribe",
-        mlSubscribeNote: "Subscribes right away without sending the inquiry mail; if checked, subscribing happens automatically with Send Mail.",
-        btnSubmit: "Send Mail",
-        btnSending: "Sending...",
-        msgMissingUrl: "Please set WEB_APP_URL to your Google Apps Script /exec Web App URL first.",
-        msgSentOk: "Request sent successfully. We will reply to your email address.",
-        msgSentErr: "Error while sending: ",
-        defaultTabDesc: "Pick one of the 4 buttons above to set the request type and dedicated fields.",
-        defaultMsgPh: "Write your message here...",
-        tabs: {
-          PRIMO_CONTATTO: {
-            label: "First<br>contact",
-            desc: "Pick one of the 4 buttons to set the mail subject and dedicated fields.",
-            msgPh: "Write your inquiry or message here..."
-          },
-          SVILUPPO_PERSONALIZZATO: {
-            label: "Custom development",
-            desc: "Request a tailored routine or workflow automation specifying scope and copyright option.",
-            msgPh: "Describe inputs, expected outputs, workflow, and desired timeline..."
-          },
-          ASSISTENZA: {
-            label: "Support",
-            desc: "Enter your license number/key: the system will automatically link the script name to your request.",
-            msgPh: "Describe the observed behavior, error messages, or update needed..."
-          },
-          LICENZA: {
-            label: "License",
-            desc: "Request a usage license specifying the routine and number of seats to activate.",
-            msgPh: "Add activation notes or billing details..."
-          }
+      };
+
+      let currentLang = "it";
+      let activePanelCategoryId = null;
+
+      function syncMaintenanceAttribute() {
+        const mount = document.getElementById("roceMaintenanceMount");
+        if (!mount) return;
+        const isOn = Boolean(
+          window.RoCeMaintenance &&
+          typeof window.RoCeMaintenance.getState === "function" &&
+          window.RoCeMaintenance.getState().enabled
+        );
+        mount.setAttribute("data-maintenance", isOn ? "true" : "false");
+      }
+
+      function getCategories() {
+        if (Array.isArray(window.CATEGORIE_ROCE) && window.CATEGORIE_ROCE.length) {
+          return window.CATEGORIE_ROCE;
         }
+        return [
+          { id: "AUTOCAD", it: "AutoCAD", en: "AutoCAD" },
+          { id: "OFFICE", it: "Office", en: "Office" },
+          { id: "MODELLI_EW", it: "Modelli Excel e Word", en: "Excel & Word Templates" },
+          { id: "ALTRI", it: "Altri programmi", en: "Other Software" }
+        ];
       }
-    };
 
-const slotClasses = ["rc-slot-1", "rc-slot-2", "rc-slot-3", "rc-slot-4", "rc-slot-5", "rc-slot-6"];
-
-    function isTouchDevice() {
-      return (window.matchMedia && window.matchMedia("(pointer: coarse)").matches) || ("ontouchstart" in window);
-    }
-
-    function isPortraitScreen() {
-      const vw = Math.max(document.documentElement.clientWidth || 0, window.innerWidth || 0);
-      const vh = Math.max(document.documentElement.clientHeight || 0, window.innerHeight || 0);
-      if (window.matchMedia && window.matchMedia("(orientation: portrait)").matches && vw <= vh * 1.15) {
-        return true;
+      function getCatalogItems() {
+        return Array.isArray(window.CATALOGO_ROCE) ? window.CATALOGO_ROCE : [];
       }
-      return vh >= vw;
-    }
 
-    function syncFadedMessageLabel() {
-      const ta = document.getElementById("messaggio");
-      const shell = document.getElementById("msgEditorShell");
-      if (!ta || !shell) return;
-      shell.classList.toggle("has-text", ta.value.trim().length > 0);
-    }
-
-    function clearEmailValidationNotice() {
-      const emailEl = document.getElementById("email");
-      const alertEl = document.getElementById("msgEmailAlert");
-      if (emailEl) emailEl.classList.remove("is-field-error");
-      if (alertEl) {
-        alertEl.textContent = "";
-        alertEl.classList.remove("is-visible");
+      function getTextField(field, lang) {
+        if (!field) return "";
+        if (typeof field === "string") return field;
+        return field[lang] || field.it || field.en || "";
       }
-    }
 
-    function checkEmailFieldReady(focusOnFail) {
-      const dict = i18n[currentLang] || i18n.it;
-      const emailEl = document.getElementById("email");
-      const alertEl = document.getElementById("msgEmailAlert");
-      const val = emailEl ? (emailEl.value || "").trim() : "";
-      const valid = Boolean(val && emailEl.checkValidity());
+      function renderCategoryPanel() {
+        const panel = document.getElementById("categoryPanel");
+        const titleEl = document.getElementById("categoryPanelTitle");
+        const listEl = document.getElementById("categoryPanelList");
+        if (!panel || !titleEl || !listEl) return;
 
-      if (!valid) {
-        if (emailEl) emailEl.classList.add("is-field-error");
-        if (alertEl) {
-          alertEl.textContent = dict.msgMissingEmail;
-          alertEl.classList.add("is-visible");
+        if (!activePanelCategoryId) {
+          panel.classList.remove("open");
+          listEl.innerHTML = "";
+          return;
         }
-        showFeedback("err", dict.msgMissingEmail);
-        if (focusOnFail && emailEl) {
-          emailEl.focus();
-        }
-        return false;
+
+        const cat = getCategories().find(c => c.id === activePanelCategoryId);
+        const items = getCatalogItems().filter(item => item.categoria === activePanelCategoryId);
+
+        titleEl.textContent = cat ? getTextField(cat, currentLang) : activePanelCategoryId;
+        listEl.innerHTML = items.map(item => {
+          const title = getTextField(item.titolo, currentLang);
+          const badge = getTextField(item.badge, currentLang);
+          const href = "scheda.html?id=" + encodeURIComponent(item.id) + "&lang=" + encodeURIComponent(currentLang);
+          return `
+            <a class="panel-item-link" href="${href}">
+              <div><strong>${title}</strong></div>
+              ${badge ? `<div class="cube-face-badge">${badge}</div>` : ""}
+            </a>
+          `;
+        }).join("");
+
+        panel.classList.add("open");
       }
 
-      clearEmailValidationNotice();
-      return true;
-    }
+      function renderCubes() {
+        const grid = document.getElementById("cubesGrid");
+        if (!grid) return;
 
-    function handleSendMailAction() {
-      const okEmail = checkEmailFieldReady(false);
-      if (!isMsgExpanded) {
-        setMessageExpanded(true, okEmail);
-        if (!okEmail) {
-          const emailEl = document.getElementById("email");
-          if (emailEl) emailEl.focus();
-        }
-        return;
-      }
-      if (!okEmail) {
-        const emailEl = document.getElementById("email");
-        if (emailEl) emailEl.focus();
-        return;
-      }
-      const formEl = document.getElementById("roceForm");
-      if (formEl) {
-        if (typeof formEl.requestSubmit === "function") {
-          formEl.requestSubmit();
-        } else {
-          submitForm(new Event("submit", { cancelable: true }));
-        }
-      }
-    }
+        const t = PAGE_I18N[currentLang] || PAGE_I18N.it;
+        const categories = getCategories();
+        const allItems = getCatalogItems();
 
-    function reduceMessageModalWithEmailCheck() {
-      const okEmail = checkEmailFieldReady(false);
-      closeMessageModalOnly();
-      if (!okEmail) {
-        const emailEl = document.getElementById("email");
-        if (emailEl) {
-          emailEl.scrollIntoView({ behavior: "smooth", block: "center" });
-          emailEl.focus();
-        }
-      }
-    }
+        grid.innerHTML = categories.map(cat => {
+          const catItems = allItems.filter(item => item.categoria === cat.id);
+          const exceedsSix = catItems.length > 6;
+          const visibleItems = exceedsSix ? catItems.slice(0, 5) : catItems.slice(0, 6);
 
-    function fitInfoCards() {
-      document.querySelectorAll(".info-card, .legal-card, .info-card p, .legal-card p, .info-card h2, .legal-card h2, .legal-accent-title").forEach(el => {
-        el.style.height = "auto";
-        el.style.maxHeight = "none";
-        el.style.overflow = "visible";
-      });
-    }
+          const facesHtml = visibleItems.map(item => {
+            const title = getTextField(item.titolo, currentLang);
+            const badge = getTextField(item.badge, currentLang);
+            const href = "scheda.html?id=" + encodeURIComponent(item.id) + "&lang=" + encodeURIComponent(currentLang);
+            return `
+              <a class="cube-face" href="${href}">
+                <span>${title}</span>
+                ${badge ? `<span class="cube-face-badge">${badge}</span>` : ""}
+              </a>
+            `;
+          }).join("");
 
-    function updateResponsiveLayout() {
-      const vw = Math.max(
-        document.documentElement.clientWidth || 0,
-        window.innerWidth || 0
-      );
-      const vh = Math.max(
-        document.documentElement.clientHeight || 0,
-        window.innerHeight || 0
-      );
-      const isMobile = vw <= 1024 || isTouchDevice();
-      const isNarrow = vw <= 1024;
-      const portrait = isPortraitScreen();
+          const moreBtnHtml = exceedsSix
+            ? `<button type="button" class="cube-more-btn" data-open-cat="${cat.id}">${t.morePrefix.replace("{count}", String(catItems.length - 5))}</button>`
+            : "";
 
-      document.body.classList.toggle("is-mobile-layout", isMobile);
-      document.body.classList.toggle("is-narrow-layout", isNarrow);
-      document.body.classList.toggle("is-portrait", (isMobile || isNarrow) && portrait);
-      document.body.classList.toggle("is-landscape", (isMobile || isNarrow) && !portrait);
+          return `
+            <article class="cube-card">
+              <h3 class="cube-title">${getTextField(cat, currentLang)}</h3>
+              <div class="cube-net">
+                ${facesHtml}
+                ${moreBtnHtml}
+              </div>
+            </article>
+          `;
+        }).join("");
 
-      const stageEl = document.getElementById("rcUnfoldStage");
-      const contentEl = document.querySelector(".content-col");
-
-      if (isMobile || isNarrow) {
-        const containerW = (stageEl && stageEl.clientWidth > 180)
-          ? stageEl.clientWidth
-          : Math.max(280, vw - 20);
-        const computedCell = Math.max(96, Math.min(210, Math.floor((containerW - 16) / 3.25)));
-        document.documentElement.style.setProperty("--net-cell", computedCell + "px");
-
-        const targetSize = portrait
-          ? Math.max(220, vw - 20)
-          : Math.max(200, vh - 36);
-        const targetZoom = Math.max(1.25, targetSize / Math.max(80, computedCell));
-        document.documentElement.style.setProperty("--mobile-zoom", targetZoom.toFixed(3));
-
-        if (portrait) {
-          document.documentElement.style.setProperty("--msg-modal-w", Math.max(260, vw - 16) + "px");
-          document.documentElement.style.setProperty("--msg-modal-ta-h", Math.max(240, Math.min(420, Math.floor(vh * 0.44))) + "px");
-        } else {
-          const landscapeModalH = Math.max(210, vh - 24);
-          const landscapeModalW = Math.min(vw - 24, Math.max(460, Math.floor(vh * 1.35)));
-          document.documentElement.style.setProperty("--msg-modal-w", landscapeModalW + "px");
-          document.documentElement.style.setProperty("--msg-modal-ta-h", Math.max(150, landscapeModalH - 56) + "px");
-        }
-      } else {
-        document.documentElement.style.setProperty("--mobile-zoom", "1.75");
-        document.documentElement.style.setProperty("--msg-modal-w", "min(640px, calc(100vw - 24px))");
-        document.documentElement.style.setProperty("--msg-modal-ta-h", "240px");
-
-        const availableW = (stageEl && stageEl.clientWidth > 260)
-          ? stageEl.clientWidth
-          : (contentEl ? Math.max(420, contentEl.clientWidth - 150) : 520);
-        const desktopCell = Math.max(134, Math.min(210, Math.floor((availableW - 24) / 3.75)));
-        document.documentElement.style.setProperty("--net-cell", desktopCell + "px");
-      }
-
-      fitInfoCards();
-    }
-
-    window.addEventListener("resize", updateResponsiveLayout, { passive: true });
-    window.addEventListener("orientationchange", () => {
-      setTimeout(updateResponsiveLayout, 140);
-    }, { passive: true });
-
-    function syncMessageModalState() {
-      const wrap = document.getElementById("msgBoxWrap");
-      const anchor = document.getElementById("msgAnchor");
-      const reduceBtn = document.getElementById("btnReduceMsgModal");
-      const dict = i18n[currentLang] || i18n.it;
-
-      document.body.classList.toggle("is-msg-modal-open", isMsgExpanded);
-      if (wrap && anchor) {
-        if (isMsgExpanded) {
-          if (wrap.parentElement !== document.body) {
-            document.body.appendChild(wrap);
-          }
-          wrap.classList.add("is-centered-modal");
-        } else {
-          wrap.classList.remove("is-centered-modal");
-          if (wrap.parentElement !== anchor) {
-            anchor.appendChild(wrap);
-          }
-        }
-      }
-      if (reduceBtn) reduceBtn.textContent = dict.reduceLabel;
-      updateResponsiveLayout();
-    }
-
-    function setMessageExpanded(expand, focusField) {
-      isMsgExpanded = Boolean(expand);
-      syncMessageModalState();
-      if (isMsgExpanded && focusField !== false) {
-        const ta = document.getElementById("messaggio");
-        if (ta) ta.focus({ preventScroll: true });
-      }
-    }
-
-    function closeMessageModalOnly() {
-      if (isMsgExpanded) {
-        setMessageExpanded(false, false);
-        const ta = document.getElementById("messaggio");
-        if (ta) ta.blur();
-      }
-    }
-
-   const msgInputEl = document.getElementById("messaggio");
-    if (msgInputEl) {
-      msgInputEl.addEventListener("input", () => {
-        syncFadedMessageLabel();
-        if (!isMsgExpanded) {
-          setMessageExpanded(true, false);
-        }
-        if (msgInputEl.value.trim().length === 0) {
-          clearEmailValidationNotice();
-          hideFeedback();
-        }
-      });
-
-      msgInputEl.addEventListener("focus", () => {
-        syncFadedMessageLabel();
-        if (!isMsgExpanded) {
-          setMessageExpanded(true, false);
-        }
-      });
-    }
-
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && isMsgExpanded) {
-        closeMessageModalOnly();
-      }
-    });
-
-    document.addEventListener("pointerdown", (e) => {
-      const card = e.target.closest(".rc-face-card");
-      if (!card) {
-        clearTouchZoom(null);
-      }
-    });
-
-    function clearTouchZoom(exceptCard) {
-      document.querySelectorAll(".rc-face-card.is-touch-zoomed").forEach(c => {
-        if (c !== exceptCard) c.classList.remove("is-touch-zoomed");
-      });
-      if (document.activeElement && document.activeElement.closest && document.activeElement.closest(".rc-face-card") !== exceptCard) {
-        document.activeElement.blur();
-      }
-    }
-
-    function getCatSigla(cat) {
-      if (cat.id === "AUTOCAD") return "CAD";
-      if (cat.id === "OFFICE") return "OFF";
-      if (cat.id === "MODELLI_EW") return "MOD";
-      return "APP";
-    }
-
-    function syncWorkspaceMode() {
-      const isOpen = Boolean(openCubeId);
-      document.getElementById("rcWorkspace").classList.toggle("is-unfolding", isOpen);
-      updateResponsiveLayout();
-    }
-
-    function buildCubeSvg(sigla, isOpen) {
-      if (!isOpen) {
-        return `
-          <svg class="rc-cube-svg" viewBox="0 0 120 120" aria-hidden="true">
-            <defs>
-              <linearGradient id="cTop" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#64748b"/>
-                <stop offset="100%" stop-color="#475569"/>
-              </linearGradient>
-              <linearGradient id="cLeft" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#334155"/>
-                <stop offset="100%" stop-color="#1e293b"/>
-              </linearGradient>
-              <linearGradient id="cRight" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#1e293b"/>
-                <stop offset="100%" stop-color="#0f172a"/>
-              </linearGradient>
-            </defs>
-            <polygon points="60,104 24,84 60,64 96,84" fill="rgba(2,6,23,0.75)"/>
-            <polygon points="24,42 60,62 60,102 24,82" fill="url(#cLeft)" stroke="#94a3b8" stroke-width="1.4" stroke-linejoin="round"/>
-            <polygon points="60,62 96,42 96,82 60,102" fill="url(#cRight)" stroke="#94a3b8" stroke-width="1.4" stroke-linejoin="round"/>
-            <polygon points="60,22 96,42 60,62 24,42" fill="url(#cTop)" stroke="#cbd5e1" stroke-width="1.5" stroke-linejoin="round"/>
-            <text x="60" y="45" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="800" letter-spacing="0.5">${escapeHtml(sigla)}</text>
-          </svg>
-        `;
-      }
-
-      return `
-        <svg class="rc-cube-svg" viewBox="0 0 124 114" aria-hidden="true">
-          <defs>
-            <linearGradient id="uAzLight" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.72"/>
-              <stop offset="100%" stop-color="#0284c7" stop-opacity="0.56"/>
-            </linearGradient>
-            <linearGradient id="uAzMid" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#0284c7" stop-opacity="0.76"/>
-              <stop offset="100%" stop-color="#0369a1" stop-opacity="0.82"/>
-            </linearGradient>
-            <linearGradient id="uAzDeep" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#0369a1" stop-opacity="0.72"/>
-              <stop offset="100%" stop-color="#0c4a6e" stop-opacity="0.84"/>
-            </linearGradient>
-          </defs>
-
-          <polygon points="34,78 56,67 82,78 60,89" fill="url(#uAzLight)" stroke="#94a3b8" stroke-width="1.4" stroke-linejoin="round"/>
-          <polygon points="34,78 60,89 38,100 12,89" fill="url(#uAzMid)" stroke="#94a3b8" stroke-width="1.5" stroke-linejoin="round"/>
-          <polygon points="60,89 82,78 106,87 84,98" fill="url(#uAzDeep)" stroke="#94a3b8" stroke-width="1.5" stroke-linejoin="round"/>
-          <polygon points="34,78 56,67 47,39 25,50" fill="url(#uAzDeep)" stroke="#94a3b8" stroke-width="1.3" stroke-linejoin="round"/>
-          <polygon points="25,50 47,39 65,18 43,29" fill="url(#uAzLight)" stroke="#cbd5e1" stroke-width="1.5" stroke-linejoin="round"/>
-          <polygon points="56,67 47,39 74,29 83,57" fill="url(#uAzLight)" stroke="#cbd5e1" stroke-width="1.6" stroke-linejoin="round"/>
-
-          <circle cx="25" cy="50" r="2.1" fill="#cbd5e1"/>
-          <circle cx="47" cy="39" r="2.1" fill="#cbd5e1"/>
-          <circle cx="56" cy="67" r="2.1" fill="#cbd5e1"/>
-          <circle cx="34" cy="78" r="2.1" fill="#cbd5e1"/>
-          <circle cx="60" cy="89" r="2.1" fill="#cbd5e1"/>
-          <circle cx="82" cy="78" r="2.1" fill="#cbd5e1"/>
-        </svg>
-      `;
-    }
-
-    function renderHomeCubes() {
-      const dict = i18n[currentLang] || i18n.it;
-      const dock = document.getElementById("rcCubesDock");
-      dock.innerHTML = "";
-
-      CATEGORIE_DATA.forEach((cat, idx) => {
-        const catTitle = cat[currentLang] || cat.it;
-        const isOpen = (openCubeId === cat.id);
-        const sigla = getCatSigla(cat);
-
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "rc-cube-trigger" + (isOpen ? " is-active" : "");
-        btn.setAttribute("aria-expanded", isOpen ? "true" : "false");
-        btn.onclick = () => selectCube(cat.id);
-
-        btn.innerHTML = `
-          <div class="rc-cube-scene">
-            ${buildCubeSvg(sigla, isOpen)}
-          </div>
-          <span class="rc-cube-label">${escapeHtml(catTitle)}</span>
-          ${isOpen ? `<span class="rc-cube-sub">${escapeHtml(dict.activeHint)}</span>` : ""}
-        `;
-
-        dock.appendChild(btn);
-
-        if (idx === 1) {
-          const midPrompt = document.createElement("div");
-          midPrompt.className = "rc-grid-mid-prompt";
-          midPrompt.textContent = dict.midGridPrompt;
-          dock.appendChild(midPrompt);
-        }
-      });
-    }
-
-    function attachReduceButton(card, dict) {
-      const redBtn = document.createElement("button");
-      redBtn.type = "button";
-      redBtn.className = "rc-card-reduce-btn";
-      redBtn.textContent = dict.reduceLabel;
-      redBtn.addEventListener("click", (ev) => {
-        ev.preventDefault();
-        ev.stopPropagation();
-        card.classList.remove("is-touch-zoomed");
-        if (document.activeElement && card.contains(document.activeElement)) {
-          document.activeElement.blur();
-        }
-      });
-      card.appendChild(redBtn);
-    }
-
-    function renderHomeUnfoldStage() {
-      const dict = i18n[currentLang] || i18n.it;
-      const stage = document.getElementById("rcUnfoldStage");
-
-      if (!openCubeId) {
-        stage.classList.remove("is-visible");
-        stage.innerHTML = "";
-        return;
-      }
-
-      const cat = CATEGORIE_DATA.find(c => c.id === openCubeId);
-      if (!cat) return;
-
-      const catTitle = cat[currentLang] || cat.it;
-      const allItems = CATALOGO_DATA.filter(x => x.categoria === cat.id);
-      const hasOverflow = allItems.length > 6;
-      const remainingCount = Math.max(0, allItems.length - 5);
-      const seeMoreLabel = dict.vediAltre.replace("{k}", String(remainingCount));
-
-      stage.classList.remove("is-visible");
-      stage.innerHTML = "";
-
-      const header = document.createElement("div");
-      header.className = "rc-stage-header";
-      header.innerHTML = `
-        <h2 class="rc-stage-title">${escapeHtml(catTitle)}</h2>
-        <p class="rc-stage-guide">${escapeHtml(dict.stageFaceGuide)}</p>
-      `;
-
-      const actions = document.createElement("div");
-      actions.className = "rc-stage-actions";
-
-      const closeBtn = document.createElement("button");
-      closeBtn.type = "button";
-      closeBtn.className = "rc-close-btn";
-      closeBtn.textContent = dict.closeCube;
-      closeBtn.onclick = () => closeAllCubes();
-      actions.appendChild(closeBtn);
-
-      header.appendChild(actions);
-      stage.appendChild(header);
-
-      const scrollWrap = document.createElement("div");
-      scrollWrap.className = "rc-net-scroll";
-
-      const netGrid = document.createElement("div");
-      netGrid.className = "rc-net-exact";
-
-      for (let i = 0; i < 6; i++) {
-        const card = document.createElement("div");
-        card.className = "rc-face-card " + slotClasses[i];
-        attachReduceButton(card, dict);
-
-        card.addEventListener("animationend", () => {
-          card.classList.add("is-settled");
-        }, { once: true });
-
-        card.addEventListener("click", () => {
-          const isLinkCard = Boolean(card.querySelector(".rc-face-link"));
-          if (!isLinkCard && (isTouchDevice() || window.innerWidth <= 1024)) {
-            const wasZoomed = card.classList.contains("is-touch-zoomed");
-            clearTouchZoom(null);
-            if (!wasZoomed) {
-              card.classList.add("is-settled");
-              card.classList.add("is-touch-zoomed");
-            }
-          }
+        grid.querySelectorAll("[data-open-cat]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            activePanelCategoryId = btn.getAttribute("data-open-cat");
+            renderCategoryPanel();
+          });
         });
 
-        if (i === 5 && hasOverflow) {
-          const moreBtn = document.createElement("button");
-          moreBtn.type = "button";
-          moreBtn.className = "rc-face-more-btn";
-          moreBtn.innerHTML = `<span class="rc-more-plus">+${remainingCount}</span><span>${escapeHtml(seeMoreLabel)}</span>`;
-          moreBtn.onclick = () => {
-            clearTouchZoom(null);
-            toggleOverflowList();
-            const panel = document.getElementById("rcOverflowPanel");
-            if (panel && panel.classList.contains("open")) {
-              panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
-            }
-          };
-          card.appendChild(moreBtn);
-        } else {
-          const entry = allItems[i];
-          const isReady = entry && entry.stato !== "in_lavorazione" && entry.titolo && (entry.titolo.it || entry.titolo.en);
+        renderCategoryPanel();
+      }
 
-          if (isReady) {
-            const titleText = entry.titolo[currentLang] || entry.titolo.it;
-            const targetHref = "scheda.html?id=" + encodeURIComponent(entry.id);
-            const a = document.createElement("a");
-            a.className = "rc-face-link";
-            a.href = targetHref;
+      function applyPageI18n() {
+        const t = PAGE_I18N[currentLang] || PAGE_I18N.it;
+        document.documentElement.lang = currentLang;
 
-            a.addEventListener("click", (ev) => {
-              if (!isTouchDevice() && window.innerWidth > 1024) return;
-              if (!card.classList.contains("is-touch-zoomed")) {
-                ev.preventDefault();
-                ev.stopPropagation();
-                clearTouchZoom(card);
-                card.classList.add("is-settled");
-                card.classList.add("is-touch-zoomed");
-              }
+        const map = {
+          navHome: t.navHome,
+          navSheet: t.navSheet,
+          navPrivacy: t.navPrivacy,
+          heroTitle: t.heroTitle,
+          heroSub: t.heroSub,
+          showcaseHeading: t.showcaseHeading,
+          closeCategoryPanel: t.closePanel,
+          footerBrand: t.footerBrand,
+          footerPrivacyLink: t.footerPrivacyLink
+        };
+
+        Object.keys(map).forEach(id => {
+          const node = document.getElementById(id);
+          if (node) node.textContent = map[id];
+        });
+
+        document.querySelectorAll(".lang-btn").forEach(btn => {
+          btn.classList.toggle("active", btn.getAttribute("data-lang") === currentLang);
+        });
+
+        renderCubes();
+      }
+
+      function setLanguage(lang) {
+        currentLang = (lang === "en") ? "en" : "it";
+        applyPageI18n();
+
+        if (window.RoCeMaintenance && typeof window.RoCeMaintenance.setLang === "function") {
+          window.RoCeMaintenance.setLang(currentLang);
+        }
+        if (window.RoCeForm && typeof window.RoCeForm.setLang === "function") {
+          window.RoCeForm.setLang(currentLang);
+        }
+        if (window.RoCeBanner && typeof window.RoCeBanner.setLang === "function") {
+          window.RoCeBanner.setLang(currentLang);
+        }
+      }
+
+      function initPage() {
+        const params = new URLSearchParams(window.location.search);
+        const qLang = params.get("lang");
+        if (qLang === "en" || qLang === "it") {
+          currentLang = qLang;
+        }
+
+        document.querySelectorAll(".lang-btn").forEach(btn => {
+          btn.addEventListener("click", () => setLanguage(btn.getAttribute("data-lang")));
+        });
+
+        const closeBtn = document.getElementById("closeCategoryPanel");
+        if (closeBtn) {
+          closeBtn.addEventListener("click", () => {
+            activePanelCategoryId = null;
+            renderCategoryPanel();
+          });
+        }
+
+        if (window.RoCeMaintenance) {
+          if (typeof window.RoCeMaintenance.subscribe === "function") {
+            window.RoCeMaintenance.subscribe(() => syncMaintenanceAttribute());
+          }
+          if (typeof window.RoCeMaintenance.setConfig === "function") {
+            window.RoCeMaintenance.setConfig({
+              enabled: true,
+              lockActions: false,
+              mountId: "roceMaintenanceMount",
+              lang: currentLang
             });
-
-            if (entry.immagine) {
-              const img = document.createElement("img");
-              img.src = entry.immagine;
-              img.alt = titleText;
-              img.loading = "lazy";
-              a.appendChild(img);
-            }
-
-            const cap = document.createElement("span");
-            cap.className = "rc-face-caption";
-            cap.textContent = titleText;
-            a.appendChild(cap);
-            card.appendChild(a);
-          } else {
-            const work = document.createElement("div");
-            work.className = "rc-face-work";
-            work.textContent = dict.inLavorazione;
-            card.appendChild(work);
           }
+          syncMaintenanceAttribute();
         }
 
-        netGrid.appendChild(card);
-      }
-
-      scrollWrap.appendChild(netGrid);
-      stage.appendChild(scrollWrap);
-
-      const ovPanel = document.createElement("div");
-      ovPanel.className = "rc-overflow-panel";
-      ovPanel.id = "rcOverflowPanel";
-
-      const ovHeading = document.createElement("strong");
-      ovHeading.textContent = catTitle + " \u2014 " + dict.elencoCompleto + " (" + allItems.length + ")";
-      ovPanel.appendChild(ovHeading);
-
-      const ovGrid = document.createElement("div");
-      ovGrid.className = "rc-overflow-grid";
-
-      allItems.forEach(item => {
-        const titleText = (item.titolo && (item.titolo[currentLang] || item.titolo.it)) || item.id;
-        const link = document.createElement("a");
-        link.className = "rc-overflow-item";
-        link.href = "scheda.html?id=" + encodeURIComponent(item.id);
-        link.textContent = titleText + (item.stato === "in_lavorazione" ? " (" + dict.inLavorazione + ")" : "");
-        ovGrid.appendChild(link);
-      });
-
-      ovPanel.appendChild(ovGrid);
-      stage.appendChild(ovPanel);
-
-      requestAnimationFrame(() => {
-        updateResponsiveLayout();
-        stage.classList.add("is-visible");
-      });
-    }
-
-    function selectCube(catId) {
-      openCubeId = (openCubeId === catId) ? null : catId;
-      syncWorkspaceMode();
-      renderHomeCubes();
-      renderHomeUnfoldStage();
-    }
-
-    function closeAllCubes() {
-      openCubeId = null;
-      syncWorkspaceMode();
-      renderHomeCubes();
-      renderHomeUnfoldStage();
-    }
-
-    function toggleOverflowList() {
-      const panel = document.getElementById("rcOverflowPanel");
-      if (panel) panel.classList.toggle("open");
-    }
-
-    function updateRequiredAttributes() {
-      document.getElementById("oggetto_contatto").required = (currentTipo === "PRIMO_CONTATTO");
-      document.getElementById("chiave_licenza").required = (currentTipo === "ASSISTENZA");
-      document.getElementById("ambito").required = (currentTipo === "SVILUPPO_PERSONALIZZATO");
-      document.getElementById("script_richiesto").required = (currentTipo === "LICENZA");
-      document.getElementById("num_postazioni").required = (currentTipo === "LICENZA");
-    }
-
-    function applyTranslations() {
-      const dict = i18n[currentLang] || i18n.it;
-      document.documentElement.lang = currentLang;
-      document.getElementById("pageTitle").innerHTML = dict.pageTitle;
-      document.getElementById("metaDesc").setAttribute("content", dict.metaDesc);
-      document.getElementById("heroRightsMain").innerHTML = dict.heroRightsMain;
-      document.getElementById("heroRightsSub").innerHTML = dict.heroRightsSub;
-      document.getElementById("maintenanceWrap").style.display = SHOW_MAINTENANCE_BANNER ? "block" : "none";
-      document.getElementById("maintenanceTitle").innerHTML = dict.maintenanceTitle;
-      document.getElementById("maintenanceSub").innerHTML = dict.maintenanceSub;
-      document.getElementById("mainTitle").innerHTML = dict.mainTitle;
-      document.getElementById("mainSubtitle").innerHTML = dict.mainSubtitle;
-
-      document.getElementById("info1Title").innerHTML = dict.info1Title;
-      document.getElementById("info1Body").innerHTML = dict.info1Body;
-      document.getElementById("info2Title").innerHTML = dict.info2Title;
-      document.getElementById("info2Body").innerHTML = dict.info2Body;
-      document.getElementById("info3Title").innerHTML = dict.info3Title;
-      document.getElementById("info3Body").innerHTML = dict.info3Body;
-
-      document.getElementById("privacyKicker").innerHTML = dict.privacyKicker;
-      document.getElementById("privacyTitle").innerHTML = dict.privacyTitle;
-      document.getElementById("privacyBody1").innerHTML = dict.privacyBody1;
-      document.getElementById("privacyBody2").innerHTML = dict.privacyBody2;
-      document.getElementById("privacyBody3").innerHTML = dict.privacyBody3;
-      document.getElementById("cookieBody").innerHTML = dict.cookieBody;
-      document.getElementById("gdprNotesTitle").innerHTML = dict.gdprNotesTitle;
-      document.getElementById("extendedPrefix").innerHTML = dict.extendedPrefix;
-      document.getElementById("gdprNotesList").innerHTML = dict.gdprNotesHtml;
-      document.getElementById("reqTitle").innerHTML = dict.reqTitle;
-      document.getElementById("reqBody").innerHTML = dict.reqBody;
-      document.getElementById("trademarksTitle").innerHTML = dict.trademarksTitle;
-      document.getElementById("trademarksBody").innerHTML = dict.trademarksBody;
-      document.getElementById("linkExtendedPolicy").innerHTML = dict.linkExtendedPolicy;
-      document.getElementById("linkPrivacyMail").innerHTML = dict.linkPrivacyMail;
-      document.getElementById("btnReopenCookie").textContent = dict.btnReopenCookie;
-
-      document.getElementById("cookieBannerText").innerHTML =
-        dict.cookieBannerText + ' <a href="privacy-cookies.html" id="cookieBannerLink">' + dict.cookieBannerLink + "</a>.";
-
-      document.getElementById("tabsGuideLabel").innerHTML = dict.tabsGuideLabel;
-      document.getElementById("secTabTitle").innerHTML = dict.secTabTitle;
-      document.getElementById("secSenderTitle").innerHTML = dict.secSenderTitle;
-      document.getElementById("secMsgLabel").innerHTML = dict.secMsgTitle;
-
-      document.getElementById("lblOggetto").innerHTML = dict.lblOggetto;
-      document.getElementById("oggetto_contatto").placeholder = dict.phOggetto;
-      document.getElementById("lblChiaveLic").innerHTML = dict.lblChiaveLic;
-      document.getElementById("chiave_licenza").placeholder = dict.phChiaveLic;
-      document.getElementById("lblAmbito").innerHTML = dict.lblAmbito;
-      document.getElementById("ambito").placeholder = dict.phAmbito;
-      document.getElementById("lblDiritti").innerHTML = dict.lblDiritti;
-      document.getElementById("optNonEscl").innerHTML = dict.optNonEscl;
-      document.getElementById("optEscl").innerHTML = dict.optEscl;
-      document.getElementById("lblScriptRichiesto").innerHTML = dict.lblScriptRichiesto;
-      document.getElementById("script_richiesto").placeholder = dict.phScriptRichiesto;
-      document.getElementById("lblNumPostazioni").innerHTML = dict.lblNumPostazioni;
-
-      document.getElementById("lblSoggetto").innerHTML = dict.lblSoggetto;
-      document.getElementById("optAzienda").innerHTML = dict.optAzienda;
-      document.getElementById("optPrivato").innerHTML = dict.optPrivato;
-      document.getElementById("lblNome").innerHTML = dict.lblNome;
-      document.getElementById("nome").placeholder = dict.phNome;
-      document.getElementById("lblEmail").innerHTML = dict.lblEmail;
-      document.getElementById("email").placeholder = dict.phEmail;
-      document.getElementById("lblOs").innerHTML = dict.lblOs;
-      document.getElementById("os").placeholder = dict.phOs;
-      document.getElementById("lblMessaggio").innerHTML = dict.lblMessaggio;
-      document.getElementById("lblMailingList").innerHTML = dict.lblMailingList;
-      document.getElementById("btnSubscribeQuick").innerHTML = dict.btnSubscribeQuick;
-      document.getElementById("mlSubscribeNote").innerHTML = dict.mlSubscribeNote;
-
-      const reduceBtn = document.getElementById("btnReduceMsgModal");
-      if (reduceBtn) reduceBtn.textContent = dict.reduceLabel;
-
-      const btn = document.getElementById("submitBtn");
-      if (!btn.disabled) btn.innerHTML = dict.btnSubmit;
-
-      const modalBtn = document.getElementById("submitBtnModal");
-      if (modalBtn && !btn.disabled) modalBtn.innerHTML = dict.btnSubmit;
-
-      Object.keys(dict.tabs).forEach(key => {
-        const tabEl = document.getElementById("tab_" + key);
-        if (tabEl) tabEl.innerHTML = dict.tabs[key].label;
-      });
-
-      const tMeta = currentTipo ? dict.tabs[currentTipo] : null;
-      document.getElementById("tabDescription").innerHTML = tMeta ? tMeta.desc : dict.defaultTabDesc;
-      document.getElementById("messaggio").placeholder = tMeta ? tMeta.msgPh : dict.defaultMsgPh;
-
-      renderHomeCubes();
-      renderHomeUnfoldStage();
-      syncFadedMessageLabel();
-      fitInfoCards();
-    }
-
-    function setLanguage(lang) {
-      currentLang = (lang === "en") ? "en" : "it";
-      document.getElementById("btnIT").classList.toggle("active", currentLang === "it");
-      document.getElementById("btnEN").classList.toggle("active", currentLang === "en");
-      try {
-        localStorage.setItem("roce_lang", currentLang);
-      } catch (e) {}
-      hideFeedback();
-      document.getElementById("mlQuickStatus").textContent = "";
-      applyTranslations();
-    }
-
-    function selectTab(btn) {
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      currentTipo = btn.dataset.tab;
-
-      document.querySelectorAll(".tab-fields").forEach(el => el.classList.remove("active"));
-      const fieldsEl = document.getElementById("fields_" + currentTipo);
-      if (fieldsEl) fieldsEl.classList.add("active");
-
-      updateRequiredAttributes();
-      hideFeedback();
-      applyTranslations();
-    }
-
-    function hideFeedback() {
-      const fb = document.getElementById("feedback");
-      fb.className = "feedback";
-      fb.textContent = "";
-    }
-
-    function showFeedback(type, text) {
-      const fb = document.getElementById("feedback");
-      fb.className = "feedback " + type;
-      fb.textContent = text;
-    }
-
-function accettaCookieTecnici() {
-      const banner = document.getElementById("cookieBanner");
-      if (banner) banner.classList.add("is-hidden");
-
-      const targetSection = document.getElementById("privacy-cookies");
-      if (targetSection) {
-        targetSection.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
-    }
-
-    function riapriBannerCookie() {
-      const banner = document.getElementById("cookieBanner");
-      if (banner) banner.classList.remove("is-hidden");
-    }
-
-    async function subscribeMailingListDirect() {
-      const dict = i18n[currentLang] || i18n.it;
-      const emailEl = document.getElementById("email");
-      const nomeEl = document.getElementById("nome");
-      const checkEl = document.getElementById("consenso_mailing_list");
-      const statusEl = document.getElementById("mlQuickStatus");
-      const btnEl = document.getElementById("btnSubscribeQuick");
-
-      const email = (emailEl.value || "").trim();
-      if (!email || !emailEl.checkValidity()) {
-        statusEl.style.color = "#fb923c";
-        statusEl.textContent = currentLang === "en"
-          ? "Enter a valid email address above first."
-          : "Inserisci prima un indirizzo email valido qui sopra.";
-        emailEl.focus();
-        return;
-      }
-
-      if (!checkEl.checked) {
-        statusEl.style.color = "#fde68a";
-        statusEl.textContent = currentLang === "en"
-          ? "Tick the mailing list consent box first."
-          : "Spunta prima la casella di consenso alla mailing list.";
-        return;
-      }
-
-      if (!WEB_APP_URL || !WEB_APP_URL.startsWith("https://script.google.com/macros/s/")) {
-        statusEl.style.color = "#fca5a5";
-        statusEl.textContent = dict.msgMissingUrl;
-        return;
-      }
-
-      btnEl.disabled = true;
-      statusEl.style.color = "#93c5fd";
-      statusEl.textContent = currentLang === "en" ? "Subscribing..." : "Iscrizione in corso...";
-
-      const payload = {
-        azione: "ISCRIZIONE_MAILING_LIST",
-        lingua: currentLang.toUpperCase(),
-        nome: (nomeEl.value || "").trim(),
-        email: email
-      };
-
-      try {
-        await fetch(WEB_APP_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(payload)
-        });
-        statusEl.style.color = "#a7f3d0";
-        statusEl.textContent = currentLang === "en"
-          ? "Subscribed to RoCe ScriptLab It mailing list."
-          : "Iscrizione alla mailing list di RoCe ScriptLab It registrata.";
-      } catch (err) {
-        statusEl.style.color = "#fca5a5";
-        statusEl.textContent = dict.msgSentErr + err.message;
-      } finally {
-        btnEl.disabled = false;
-      }
-    }
-
-    async function submitForm(event) {
-      event.preventDefault();
-      setMessageExpanded(false, false);
-      hideFeedback();
-      const dict = i18n[currentLang] || i18n.it;
-
-      if (!checkEmailFieldReady(true)) {
-        return;
-      }
-
-      const messaggio = document.getElementById("messaggio").value.trim();
-
-      if (!WEB_APP_URL || !WEB_APP_URL.startsWith("https://script.google.com/macros/s/")) {
-        showFeedback("err", dict.msgMissingUrl);
-        return;
-      }
-
-      const btn = document.getElementById("submitBtn");
-      const modalBtn = document.getElementById("submitBtnModal");
-      btn.disabled = true;
-      btn.textContent = dict.btnSending;
-      if (modalBtn) {
-        modalBtn.disabled = true;
-        modalBtn.textContent = dict.btnSending;
-      }
-
-      const payload = {
-        azione: "RICHIESTA_WEB",
-        tipo_richiesta: currentTipo || "NON_SPECIFICATO",
-        lingua: currentLang,
-        oggetto_contatto: document.getElementById("oggetto_contatto").value.trim(),
-        chiave_licenza: document.getElementById("chiave_licenza").value.trim(),
-        ambito: document.getElementById("ambito").value.trim(),
-        tipo_diritti: document.getElementById("tipo_diritti").value,
-        script_richiesto: document.getElementById("script_richiesto").value.trim(),
-        num_postazioni: document.getElementById("num_postazioni").value,
-        tipo_soggetto: document.getElementById("tipo_soggetto").value,
-        nome: document.getElementById("nome").value.trim(),
-        email: document.getElementById("email").value.trim(),
-        os: document.getElementById("os").value.trim(),
-        messaggio: messaggio,
-        consenso_mailing_list: document.getElementById("consenso_mailing_list").checked
-      };
-
-      try {
-        await fetch(WEB_APP_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(payload)
-        });
-
-        showFeedback("ok", dict.msgSentOk);
-        document.getElementById("roceForm").reset();
-        document.getElementById("tipo_soggetto").value = "Azienda";
-        document.getElementById("consenso_mailing_list").checked = false;
-        document.getElementById("mlQuickStatus").textContent = "";
-        clearEmailValidationNotice();
-        syncFadedMessageLabel();
-      } catch (err) {
-        showFeedback("err", dict.msgSentErr + err.message);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = dict.btnSubmit;
-        if (modalBtn) {
-          modalBtn.disabled = false;
-          modalBtn.textContent = dict.btnSubmit;
+        if (window.RoCeForm && typeof window.RoCeForm.init === "function") {
+          window.RoCeForm.init({
+            mountId: "roceFormMount",
+            webAppUrl: WEB_APP_URL,
+            lang: currentLang
+          });
         }
+
+        if (window.RoCeBanner && typeof window.RoCeBanner.init === "function") {
+          window.RoCeBanner.init({
+            mountId: "roceCookieBannerMount",
+            lang: currentLang,
+            policyHref: "privacy-cookies.html"
+          });
+        }
+
+        applyPageI18n();
       }
-    }
 
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    updateResponsiveLayout();
-    updateRequiredAttributes();
-    syncWorkspaceMode();
-    setLanguage(currentLang);
+      initPage();
+    })();
   </script>
 </body>
 </html>
