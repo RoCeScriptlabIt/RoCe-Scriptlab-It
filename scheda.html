@@ -1,12 +1,18 @@
+<!--
+================================================================================
+PROGETTO: RoCe ScriptLab It - Scheda Prodotto
+FILE: scheda.html
+================================================================================
+-->
 <!DOCTYPE html>
 <html lang="it">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RoCe ScriptLab It â€” Scheda Routine / Strumento</title>
-  <link rel="stylesheet" href="maintenance-roce.css" />
-  <link rel="stylesheet" href="form-roce.css" />
-  <link rel="stylesheet" href="banner-roce.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="pageTitle">RoCe ScriptLab It &mdash; Scheda Routine</title>
+  <meta id="metaDesc" name="description" content="Scheda tecnica della routine RoCe ScriptLab It e modulo contatti.">
+  <meta name="robots" content="index, follow">
+
   <style>
     :root {
       --bg: #0f172a;
@@ -19,86 +25,93 @@
       --border: #334155;
       --ok-bg: #064e3b;
       --ok-text: #a7f3d0;
+      --err-bg: #7f1d1d;
+      --err-text: #fecaca;
+      --warn-bg: #451a03;
+      --warn-text: #fde68a;
       --warn-border: #d97706;
       --header-h: 52px;
       --form-w: 312px;
+      --left-w: 232px;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
-    body {
+    html { scroll-behavior: smooth; }
+
+    html, body {
       margin: 0;
-      padding-top: var(--header-h);
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
       font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.45;
     }
 
-    .topbar {
+    button { text-align: center; }
+
+    /* =========================================================================
+       BARRA SUPERIORE IDENTICA A HOME E INFORMATIVA ESTESA
+       ========================================================================= */
+    .top-strip {
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
       height: var(--header-h);
-      background: rgba(15, 23, 42, 0.95);
+      z-index: 100;
       border-bottom: 1px solid var(--border);
+      background: rgba(11, 18, 32, 0.97);
+      backdrop-filter: blur(8px);
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      padding: 0 18px;
-      z-index: 120;
     }
 
-    .brand-link {
-      color: var(--text);
-      text-decoration: none;
-      font-weight: 800;
-      font-size: 0.95rem;
-      letter-spacing: 0.02em;
-    }
-
-    .brand-accent {
-      color: var(--accent);
-    }
-
-    .topbar-right {
-      display: flex;
+    .top-strip-inner {
+      width: 100%;
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      gap: 12px;
-    }
-
-    .topbar-nav a {
-      color: var(--muted);
-      text-decoration: none;
+      gap: 10px;
       font-size: 0.82rem;
-      font-weight: 600;
-      margin-left: 12px;
     }
 
-    .topbar-nav a:hover,
-    .topbar-nav a.active-link {
-      color: var(--accent);
-    }
+    .top-strip-spacer { min-width: 0; }
 
     .lang-switch {
       display: inline-flex;
-      border: 1px solid var(--border);
-      border-radius: 7px;
+      justify-self: center;
+      border: 1px solid var(--accent);
+      border-radius: 8px;
       overflow: hidden;
-      background: var(--surface-2);
+      background: var(--surface);
+      box-shadow: 0 2px 10px rgba(2, 6, 23, 0.45);
     }
 
     .lang-btn {
-      border: 0;
+      min-width: 44px;
+      min-height: 32px;
+      padding: 6px 14px;
+      border: none;
       background: transparent;
       color: var(--muted);
-      padding: 4px 9px;
-      font-size: 0.74rem;
-      font-weight: 700;
+      font-size: 0.86rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-align: center;
       cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+
+    .lang-btn:hover {
+      color: var(--text);
+      background: rgba(56, 189, 248, 0.14);
     }
 
     .lang-btn.active {
@@ -106,43 +119,164 @@
       color: #062033;
     }
 
+    .support-right {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .support-mail {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .support-mail:hover { text-decoration: underline; }
+
+    /* =========================================================================
+       LAYOUT DESKTOP: COLONNA SINISTRA + SCHEDA CENTRALE + FORM DESTRO FISSO
+       ========================================================================= */
     .page-shell {
       max-width: 1380px;
       margin: 0 auto;
-      padding: 20px;
-      padding-right: calc(var(--form-w) + 40px);
+      padding: calc(var(--header-h) + 18px) 20px 110px;
     }
 
-    .breadcrumb-row {
+    .main-grid {
+      margin-right: calc(var(--form-w) + 20px);
+      display: grid;
+      grid-template-columns: var(--left-w) minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+      min-width: 0;
+    }
+
+    .cat-sidebar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
-      font-size: 0.82rem;
-      color: var(--muted);
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
     }
 
-    .back-link {
+    .home-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      min-height: 36px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--accent);
+      background: var(--surface-2);
       color: var(--accent);
       text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 700;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .home-nav-btn:hover {
+      background: var(--accent);
+      color: #062033;
+    }
+
+    .cat-list-heading {
+      margin: 0;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      font-weight: 700;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cat-script-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .cat-script-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 7px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.81rem;
+      font-weight: 600;
+      line-height: 1.25;
+      transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+    }
+
+    .cat-script-link:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .cat-script-link.is-current {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
       font-weight: 700;
     }
 
-    .back-link:hover {
-      text-decoration: underline;
+    .cat-script-badge {
+      font-size: 0.66rem;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border: 1px solid rgba(217, 119, 6, 0.45);
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
-    .sheet-card {
+    /* =========================================================================
+       SCHEDA PRODOTTO CENTRALE
+       ========================================================================= */
+    .sheet-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .product-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 22px;
-      margin-bottom: 20px;
+      border-radius: 12px;
+      padding: 22px 24px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
     }
 
-    .sheet-meta-top {
+    .brand {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .product-meta-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -150,531 +284,921 @@
       margin-bottom: 10px;
     }
 
-    .chip {
+    .meta-pill {
       display: inline-block;
-      padding: 3px 9px;
+      padding: 3px 10px;
       border-radius: 999px;
       font-size: 0.72rem;
       font-weight: 700;
       background: var(--surface-2);
       border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .meta-pill.wip {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    .product-title {
+      margin: 0 0 12px;
+      font-size: clamp(1.35rem, 2.2vw, 1.8rem);
+      line-height: 1.2;
       color: var(--accent);
     }
 
-    .chip.status-wip {
-      background: #451a03;
-      border-color: var(--warn-border);
-      color: #fde68a;
+    /* Riquadro immagine con padding interno tra contenuto e bordo arrotondato */
+    .product-preview {
+      width: 100%;
+      min-height: 140px;
+      max-height: 310px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      margin: 14px 0 18px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .sheet-title {
-      margin: 0 0 10px;
-      font-size: 1.5rem;
-      line-height: 1.25;
+    .product-preview img {
+      max-width: 100%;
+      max-height: 276px;
+      width: auto;
+      height: auto;
+      border-radius: 6px;
+      object-fit: contain;
+      display: block;
     }
 
-    .sheet-desc {
-      margin: 0 0 18px;
-      color: #e2e8f0;
+    .product-preview-placeholder {
+      padding: 18px 14px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    .product-desc {
+      margin: 0 0 12px;
+      color: var(--muted);
       font-size: 0.94rem;
     }
 
-    .sheet-sections {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-      margin-bottom: 18px;
-    }
-
-    .info-box {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px;
-    }
-
-    .info-box h2 {
-      margin: 0 0 8px;
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--accent);
-    }
-
-    .info-box ul {
+    .product-note {
       margin: 0;
-      padding-left: 18px;
-      font-size: 0.84rem;
       color: var(--muted);
+      font-size: 0.85rem;
     }
 
-    .info-box li {
-      margin-bottom: 4px;
+    /* =========================================================================
+       COLONNA DESTRA FISSA PER CONTATTI (IDENTICA ALLA HOME)
+       ========================================================================= */
+    .form-col {
+      position: fixed;
+      top: calc(var(--header-h) + 18px);
+      right: max(20px, calc((100vw - 1380px) / 2 + 20px));
+      width: var(--form-w);
+      max-height: calc(100vh - var(--header-h) - 32px);
+      overflow-y: auto;
+      z-index: 90;
     }
 
-    .sheet-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
+    .form-col .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
     }
 
-    .action-btn {
-      background: var(--surface-2);
-      color: var(--accent);
-      border: 1px solid var(--accent);
-      border-radius: 8px;
-      padding: 8px 14px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 5px;
+      margin-bottom: 10px;
     }
 
-    .action-btn:hover {
-      background: var(--accent);
-      color: #062033;
-    }
-
-    .catalog-picker {
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-
-    .catalog-picker select {
+    .tab-btn {
+      min-height: 36px;
+      padding: 7px 9px;
       background: var(--surface-2);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 7px;
-      padding: 6px 10px;
+      font-weight: 600;
+      font-size: 0.8rem;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .tab-btn:hover { border-color: var(--accent); }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #062033;
+      border-color: var(--accent);
+    }
+
+    .tab-desc {
+      margin: 0 0 10px;
+      color: var(--muted);
+      font-size: 0.78rem;
+      line-height: 1.35;
+    }
+
+    .section-title {
+      font-size: 0.69rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      font-weight: 700;
+      margin: 11px 0 6px;
+      padding-bottom: 3px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title:first-of-type { margin-top: 0; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .full { grid-column: 1 / -1; }
+    .tab-fields { display: none; }
+    .tab-fields.active { display: grid; grid-template-columns: 1fr; gap: 8px; }
+
+    label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-bottom: 3px;
+      color: #e2e8f0;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 6px 9px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-family: inherit;
+    }
+
+    input[type="checkbox"] {
+      width: auto;
+      margin: 2px 0 0 0;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .checkbox-wrap {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 8px;
+      border-radius: 7px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .checkbox-label {
+      margin: 0;
+      font-size: 0.72rem;
+      font-weight: 400;
+      color: var(--muted);
+      line-height: 1.35;
+      cursor: pointer;
+    }
+
+    textarea {
+      min-height: 74px;
+      resize: vertical;
+    }
+
+    .submit-btn {
+      margin-top: 11px;
+      min-height: 38px;
+      width: 100%;
+      padding: 9px 14px;
+      background: var(--accent-dark);
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .submit-btn:hover { background: var(--accent); color: #062033; }
+
+    .feedback {
+      margin-top: 10px;
+      padding: 8px 10px;
+      border-radius: 7px;
+      display: none;
       font-size: 0.8rem;
     }
 
-    .site-footer {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 18px;
-      font-size: 0.8rem;
-      color: var(--muted);
-      display: flex;
-      flex-wrap: wrap;
+    .feedback.ok { display: block; background: var(--ok-bg); color: var(--ok-text); }
+    .feedback.err { display: block; background: var(--err-bg); color: var(--err-text); }
+
+    /* =========================================================================
+       BANNER COOKIE IN BASSO (IDENTICO A HOME E INFORMATIVA ESTESA)
+       ========================================================================= */
+    .cookie-banner {
+      position: fixed;
+      bottom: 14px;
+      left: 20px;
+      right: 20px;
+      max-width: 780px;
+      z-index: 220;
+      background: var(--surface-2);
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      padding: 12px 14px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+      display: flex !important;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
+      font-size: 0.8rem;
+      color: var(--muted);
     }
 
-    .site-footer a {
+    .cookie-banner.is-hidden {
+      display: none !important;
+    }
+
+    .cookie-banner a {
       color: var(--accent);
-      text-decoration: none;
       font-weight: 600;
+      text-decoration: underline;
     }
 
-    /* Standby per il ciclo dedicato di adattamento telefono/schermi stretti */
+    .cookie-btn {
+      min-height: 34px;
+      padding: 6px 14px;
+      border: none;
+      border-radius: 6px;
+      background: var(--accent);
+      color: #062033;
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-align: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* =========================================================================
+       STANDBY MOBILE / SCHERMI STRETTI (NEL FLUSSO PER AGGIORNAMENTO FUTURO)
+       ========================================================================= */
+    .mobile-only-home { display: none; }
+
     @media (max-width: 1024px) {
-      .page-shell {
-        padding-right: 20px;
+      .top-strip {
+        position: static;
+        height: auto;
+        padding: 10px 0;
       }
-      .sheet-sections {
+
+      .top-strip-inner {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+      }
+
+      .top-strip-spacer { display: none; }
+      .page-shell { padding: 16px 12px 92px; }
+
+      .main-grid {
+        margin-right: 0;
         grid-template-columns: 1fr;
+      }
+
+      .cat-sidebar .home-nav-btn { display: none; }
+      .mobile-only-home { display: inline-flex; }
+
+      .form-col {
+        position: static;
+        width: 100%;
+        max-height: none;
+        margin-top: 18px;
+        overflow-y: visible;
+      }
+
+      .cookie-banner {
+        left: 10px;
+        right: 10px;
+        bottom: 10px;
+        max-width: none;
       }
     }
   </style>
 </head>
+
 <body>
-  <header class="topbar">
-    <a href="index.html" class="brand-link">RoCe <span class="brand-accent">ScriptLab</span> It</a>
-    <div class="topbar-right">
-      <nav class="topbar-nav" aria-label="Main navigation">
-        <a href="index.html" id="navHome">Catalogo</a>
-        <a href="scheda.html" id="navSheet" class="active-link">Scheda</a>
-        <a href="privacy-cookies.html" id="navPrivacy">Privacy &amp; Cookie</a>
-      </nav>
-      <div class="lang-switch" role="group" aria-label="Language switcher">
-        <button type="button" class="lang-btn active" data-lang="it">IT</button>
-        <button type="button" class="lang-btn" data-lang="en">EN</button>
+  <!-- Spazio / aggancio barra superiore comune -->
+  <div id="roceTopbarMount"></div>
+  <div class="top-strip">
+    <div class="top-strip-inner">
+      <div class="top-strip-spacer" aria-hidden="true"></div>
+      <div class="lang-switch" role="group" aria-label="Language selector">
+        <button type="button" id="btnIT" class="lang-btn active" onclick="setLanguage('it')">IT</button>
+        <button type="button" id="btnEN" class="lang-btn" onclick="setLanguage('en')">EN</button>
+      </div>
+      <div class="support-right">
+        <a class="support-mail" href="mailto:RoCe.ScriptLab.It@gmail.com">Supporto: RoCe.ScriptLab.It@gmail.com</a>
       </div>
     </div>
-  </header>
+  </div>
 
-  <main class="page-shell">
-    <div id="roceMaintenanceMount" data-maintenance="false"></div>
+  <div class="page-shell">
+    <!-- Spazio / aggancio avviso manutenzione comune -->
+    <div id="roceMaintenanceMount"></div>
 
-    <div class="breadcrumb-row">
-      <a href="index.html" id="backToCatalog" class="back-link">&larr; Torna al catalogo</a>
-      <span id="sheetIdBadge" class="chip">ID: --</span>
+    <div class="main-grid">
+      <aside class="cat-sidebar" aria-label="Navigazione categoria">
+        <a href="index.html" id="sidebarHomeBtn" class="home-nav-btn">Home</a>
+        <h2 id="catListTitle" class="cat-list-heading">Altri script della categoria</h2>
+        <ul id="catScriptList" class="cat-script-list"></ul>
+      </aside>
+
+      <main class="sheet-col" aria-label="Dettaglio scheda">
+        <article class="product-card">
+          <span class="brand">RoCe ScriptLab It</span>
+          <div class="product-meta-row">
+            <span id="badgeCategory" class="meta-pill">Categoria</span>
+            <span id="badgeStatus" class="meta-pill">Stato</span>
+          </div>
+          <h1 id="productTitle" class="product-title">Scheda Routine</h1>
+
+          <div id="productPreview" class="product-preview"></div>
+
+          <p id="productDesc" class="product-desc"></p>
+          <p id="productNote" class="product-note"></p>
+        </article>
+      </main>
     </div>
 
-    <article class="sheet-card">
-      <div class="sheet-meta-top">
-        <span id="sheetCategoryChip" class="chip">Categoria</span>
-        <span id="sheetBadgeChip" class="chip">Stato</span>
-      </div>
+    <aside id="formCol" class="form-col" aria-label="Modulo contatti">
+      <section class="card">
+        <nav class="tabs" aria-label="Request sections">
+          <button type="button" class="tab-btn active" data-tab="PRIMO_CONTATTO" onclick="selectTab(this)" id="tab_PRIMO_CONTATTO">Primo contatto</button>
+          <button type="button" class="tab-btn" data-tab="ASSISTENZA" onclick="selectTab(this)" id="tab_ASSISTENZA">Assistenza</button>
+          <button type="button" class="tab-btn" data-tab="SVILUPPO_PERSONALIZZATO" onclick="selectTab(this)" id="tab_SVILUPPO_PERSONALIZZATO">Sviluppo personalizzato</button>
+          <button type="button" class="tab-btn" data-tab="LICENZA" onclick="selectTab(this)" id="tab_LICENZA">Licenza</button>
+        </nav>
 
-      <h1 id="sheetTitle" class="sheet-title">Scheda Routine</h1>
-      <p id="sheetDescription" class="sheet-desc"></p>
+        <p id="tabDescription" class="tab-desc"></p>
 
-      <div class="sheet-sections">
-        <section class="info-box">
-          <h2 id="reqHeading">Requisiti &amp; Compatibilita'</h2>
-          <ul id="reqList"></ul>
-        </section>
+        <form id="roceForm" onsubmit="submitForm(event)">
+          <div id="secTabTitle" class="section-title">Dettagli Categoria</div>
 
-        <section class="info-box">
-          <h2 id="notesHeading">Note operative &amp; Licenza</h2>
-          <ul id="notesList"></ul>
-        </section>
-      </div>
+          <div id="fields_PRIMO_CONTATTO" class="tab-fields active">
+            <div class="full">
+              <label id="lblOggetto" for="oggetto_contatto">Oggetto / Argomento *</label>
+              <input type="text" id="oggetto_contatto">
+            </div>
+          </div>
 
-      <div class="sheet-actions">
-        <button type="button" id="btnRequestLicense" class="action-btn">Richiedi licenza per questa routine</button>
-        <button type="button" id="btnRequestCustom" class="action-btn">Richiedi variante / sviluppo su misura</button>
-      </div>
+          <div id="fields_ASSISTENZA" class="tab-fields">
+            <div class="full">
+              <label id="lblChiaveLic" for="chiave_licenza">Numero / Chiave Licenza *</label>
+              <input type="text" id="chiave_licenza" placeholder="Es. 2026_11_20_01">
+            </div>
+          </div>
 
-      <div class="catalog-picker">
-        <label for="routineSelect" id="pickerLabel">Seleziona scheda dal catalogo:</label>
-        <select id="routineSelect"></select>
-      </div>
-    </article>
+          <div id="fields_SVILUPPO_PERSONALIZZATO" class="tab-fields">
+            <div>
+              <label id="lblAmbito" for="ambito">Ambito / Software Target *</label>
+              <input type="text" id="ambito">
+            </div>
+            <div>
+              <label id="lblDiritti" for="tipo_diritti">Tipologia Diritti d'Autore</label>
+              <select id="tipo_diritti">
+                <option value="Non Esclusivo" id="optNonEscl">Non Esclusivo (Licenza d'uso)</option>
+                <option value="Esclusivo" id="optEscl">Esclusivo (Cessione ad personam)</option>
+              </select>
+            </div>
+          </div>
 
-    <footer class="site-footer">
-      <span id="footerBrand">RoCe ScriptLab It â€” Sviluppo routine e automazioni</span>
-      <div>
-        <a href="privacy-cookies.html" id="footerPrivacyLink">Informativa Privacy &amp; Cookie</a>
-      </div>
-    </footer>
-  </main>
+          <div id="fields_LICENZA" class="tab-fields">
+            <div>
+              <label id="lblScriptRichiesto" for="script_richiesto">Nome Script / Routine *</label>
+              <input type="text" id="script_richiesto">
+            </div>
+            <div>
+              <label id="lblNumPostazioni" for="num_postazioni">Numero Postazioni / PC *</label>
+              <input type="number" id="num_postazioni" value="1" min="1">
+            </div>
+          </div>
 
-  <div id="roceFormMount"></div>
+          <div id="secSenderTitle" class="section-title">Dati dello Scrivente</div>
+          <div class="grid">
+            <div>
+              <label id="lblSoggetto" for="tipo_soggetto">Tipologia *</label>
+              <select id="tipo_soggetto">
+                <option value="Azienda" id="optAzienda" selected>Azienda / Studio Professionale</option>
+                <option value="Privato" id="optPrivato">Privato</option>
+              </select>
+            </div>
+
+            <div>
+              <label id="lblNome" for="nome">Nome / Ragione Sociale *</label>
+              <input type="text" id="nome" required placeholder="Es. Studio Rossi Srl / Mario Rossi">
+            </div>
+
+            <div>
+              <label id="lblEmail" for="email">Email di Riscontro *</label>
+              <input type="email" id="email" required placeholder="nome@studio.it">
+            </div>
+
+            <div class="full">
+              <div class="checkbox-wrap">
+                <input type="checkbox" id="consenso_mailing_list" name="consenso_mailing_list">
+                <label for="consenso_mailing_list" id="lblMailingList" class="checkbox-label">
+                  Desidero iscrivermi alla mailing list di RoCe ScriptLab It (facoltativo; alla data successiva dello scadere dei 90 giorni solari dalla disiscrizione i dati verranno eliminati dalla banca dati di RoCe ScriptLab It).
+                </label>
+              </div>
+            </div>
+
+            <div>
+              <label id="lblOs" for="os">Ambiente CAD / Sistema Operativo *</label>
+              <input type="text" id="os" required placeholder="Es. AutoCAD 2025 / Windows 11">
+            </div>
+          </div>
+
+          <div id="secMsgTitle" class="section-title">Messaggio</div>
+          <div class="grid">
+            <div class="full">
+              <label id="lblMessaggio" for="messaggio">Descrizione *</label>
+              <textarea id="messaggio" required placeholder="Scrivi qui il tuo messaggio..."></textarea>
+            </div>
+          </div>
+
+          <button type="submit" id="submitBtn" class="submit-btn">Invia Richiesta</button>
+          <div id="feedback" class="feedback" role="status"></div>
+        </form>
+      </section>
+    </aside>
+  </div>
+
+  <!-- Spazio / aggancio banner cookie comune -->
   <div id="roceCookieBannerMount"></div>
+  <div id="cookieBanner" class="cookie-banner" role="region" aria-label="Cookie notice">
+    <span id="cookieBannerText">
+      Questo sito utilizza esclusivamente cookie tecnici essenziali per il funzionamento e la lingua, senza cookie di profilazione; per informativa ristretta su trattamento dati e cookie visita (premi su)
+      <a href="index.html#privacy-cookies" id="cookieBannerLink">Informativa ristretta</a>.
+    </span>
+    <button type="button" id="cookieAcceptBtn" class="cookie-btn" onclick="accettaCookieTecnici()">OK</button>
+  </div>
 
-  <script src="catalogo.js"></script>
-  <script src="maintenance-roce.js"></script>
-  <script src="form-roce.js"></script>
-  <script src="banner-roce.js"></script>
+<script src="catalogo.js"></script>
   <script>
-    (function () {
-      "use strict";
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycby6jJGPAIzVHJ-aogjHg5cUrS2_FXZ7nnTts2Iqr6dh4iLj2iuuOr4Jcl-9Z21Tk_w0ig/exec";
 
-      // Inserisci qui l'URL /exec della tua Web App di Google Apps Script quando pronto per i test
-      const WEB_APP_URL = "";
+    const FALLBACK_CATEGORIE = [
+      { id: "AUTOCAD", it: "AutoCAD", en: "AutoCAD" },
+      { id: "OFFICE", it: "Office", en: "Office" },
+      { id: "MODELLI_EW", it: "Modelli Excel e Word", en: "Excel & Word Templates" },
+      { id: "ALTRI", it: "Altri programmi", en: "Other Software" }
+    ];
 
-      const SHEET_I18N = {
-        it: {
-          navHome: "Catalogo",
-          navSheet: "Scheda",
-          navPrivacy: "Privacy & Cookie",
-          backToCatalog: "â† Torna al catalogo",
-          reqHeading: "Requisiti & CompatibilitÃ ",
-          notesHeading: "Note operative & Licenza",
-          btnRequestLicense: "Richiedi licenza per questa routine",
-          btnRequestCustom: "Richiedi variante / sviluppo su misura",
-          pickerLabel: "Seleziona scheda dal catalogo:",
-          footerBrand: "RoCe ScriptLab It â€” Sviluppo routine e automazioni",
-          footerPrivacyLink: "Informativa Privacy & Cookie",
-          fallbackTitle: "Scheda Routine di Esempio",
-          fallbackDesc: "Scheda di riferimento collegata al catalogo RoCe ScriptLab It e al modulo contatti condiviso.",
-          defaultReqs: [
-            "Ambiente target indicato nella scheda o nel catalogo",
-            "Sistema operativo supportato (es. Windows 10/11)",
-            "Verifica preventiva del flusso di lavoro prima della messa in produzione"
-          ],
-          defaultNotes: [
-            "Il nome della routine viene precompilato nel modulo laterale per velocizzare la richiesta.",
-            "Disponibili opzioni di licenza d'uso o sviluppo personalizzato su specifica.",
-            "Per i dettagli sul trattamento dati consulta l'Informativa Privacy & Cookie."
-          ],
-          wipNote: "Routine in lavorazione / collaudo: specifica eventuali esigenze particolari nella descrizione."
-        },
-        en: {
-          navHome: "Catalog",
-          navSheet: "Sheet",
-          navPrivacy: "Privacy & Cookie",
-          backToCatalog: "â† Back to catalog",
-          reqHeading: "Requirements & Compatibility",
-          notesHeading: "Usage & Licensing Notes",
-          btnRequestLicense: "Request license for this routine",
-          btnRequestCustom: "Request variant / custom development",
-          pickerLabel: "Select sheet from catalog:",
-          footerBrand: "RoCe ScriptLab It â€” Routines and workflow automation",
-          footerPrivacyLink: "Privacy & Cookie Policy",
-          fallbackTitle: "Sample Routine Sheet",
-          fallbackDesc: "Reference sheet connected to the RoCe ScriptLab It catalog and shared contact form.",
-          defaultReqs: [
-            "Target environment listed on the sheet or catalog",
-            "Supported operating system (e.g. Windows 10/11)",
-            "Workflow verification recommended before production rollout"
-          ],
-          defaultNotes: [
-            "The routine name is pre-filled in the side form to speed up your request.",
-            "Usage licensing and custom tailored development options are available.",
-            "See the Privacy & Cookie Policy for full data handling details."
-          ],
-          wipNote: "Routine in development / testing: note any specific requirements in your message."
+    const FALLBACK_CATALOGO = [
+      {
+        id: "gestione-blocchi",
+        categoria: "AUTOCAD",
+        stato: "pronto",
+        immagine: "img/schede/autocad-blocchi.jpg",
+        titolo: { it: "Gestione Blocchi", en: "Block Manager" },
+        descrizione: {
+          it: "Ispezione, rinomina e pulizia guidata dei blocchi nel disegno CAD con riepilogo strutturato.",
+          en: "Guided inspection, renaming, and cleanup of CAD drawing blocks with structured summary."
         }
+      },
+      {
+        id: "automazione-cartigli",
+        categoria: "AUTOCAD",
+        stato: "pronto",
+        immagine: "img/schede/autocad-cartigli.jpg",
+        titolo: { it: "Automazione Cartigli", en: "Title Block Automation" },
+        descrizione: {
+          it: "Compilazione e aggiornamento sincronizzato degli attributi nei cartigli di tavola.",
+          en: "Synchronized filling and updating of drawing title block attributes."
+        }
+      },
+      {
+        id: "report-distinte-office",
+        categoria: "OFFICE",
+        stato: "pronto",
+        immagine: "img/schede/office-report.jpg",
+        titolo: { it: "Distinte Office", en: "Office Schedule" },
+        descrizione: {
+          it: "Raccolta e formattazione rapida di distinte e tabelle di controllo in ambiente Office.",
+          en: "Fast collection and formatting of schedules and tracking tables in Office."
+        }
+      },
+      {
+        id: "modello-preventivo-licenze",
+        categoria: "MODELLI_EW",
+        stato: "pronto",
+        immagine: "img/schede/modello-offerta.jpg",
+        titolo: { it: "Modello Offerta", en: "Quote Template" },
+        descrizione: {
+          it: "Struttura standardizzata per schede tecniche e documenti di riepilogo.",
+          en: "Standardized structure for technical sheets and summary documents."
+        }
+      },
+      {
+        id: "rhino-estrazione-curve",
+        categoria: "ALTRI",
+        stato: "pronto",
+        immagine: "img/schede/rhino-curve.jpg",
+        titolo: { it: "Curve Rhino", en: "Rhino Curves" },
+        descrizione: {
+          it: "Estrazione e organizzazione di profili e curve per flussi di modellazione.",
+          en: "Extraction and organization of profiles and curves for modeling workflows."
+        }
+      }
+    ];
+
+    const CATEGORIE_DATA = (typeof CATEGORIE_ROCE !== "undefined" && Array.isArray(CATEGORIE_ROCE) && CATEGORIE_ROCE.length)
+      ? CATEGORIE_ROCE
+      : FALLBACK_CATEGORIE;
+
+    const CATALOGO_DATA = (typeof CATALOGO_ROCE !== "undefined" && Array.isArray(CATALOGO_ROCE) && CATALOGO_ROCE.length)
+      ? CATALOGO_ROCE
+      : FALLBACK_CATALOGO;
+
+    function detectLanguage() {
+      try {
+        const saved = localStorage.getItem("roce_lang");
+        if (saved === "en" || saved === "it") return saved;
+      } catch (e) {}
+      const langParam = new URLSearchParams(window.location.search).get("lang");
+      if (langParam === "en" || langParam === "it") return langParam;
+      return String(navigator.language || "it").toLowerCase().startsWith("en") ? "en" : "it";
+    }
+
+    let currentLang = detectLanguage();
+    let currentTipo = "PRIMO_CONTATTO";
+    let lastAutoTitle = "";
+
+    const i18n = {
+      it: {
+        homeBtn: "Home",
+        catListTitle: "Routine della categoria",
+        noScripts: "Nessuna routine presente in questa categoria.",
+        statusReady: "Scheda disponibile",
+        statusWip: "In lavorazione",
+        defaultDesc: "Scheda informativa della routine. Per chiarimenti, supporto o informazioni su misura puoi scrivere tramite la maschera di contatto.",
+        defaultNote: "Per qualsiasi domanda tecnica o operativa su questa routine utilizza la maschera di contatto.",
+        noPreview: "Anteprima non ancora caricata per questa scheda.",
+        secTabTitle: "Dettagli Categoria",
+        secSenderTitle: "Dati dello Scrivente",
+        secMsgTitle: "Messaggio",
+        lblOggetto: "Oggetto / Argomento *",
+        lblChiaveLic: "Numero / Chiave Licenza *",
+        lblAmbito: "Ambito / Software Target *",
+        lblDiritti: "Tipologia Diritti d'Autore",
+        optNonEscl: "Non Esclusivo (Licenza d'uso)",
+        optEscl: "Esclusivo (Cessione ad personam)",
+        lblScriptRichiesto: "Nome Script / Routine *",
+        lblNumPostazioni: "Numero Postazioni / PC *",
+        lblSoggetto: "Tipologia *",
+        optAzienda: "Azienda / Studio Professionale",
+        optPrivato: "Privato",
+        lblNome: "Nome / Ragione Sociale *",
+        lblEmail: "Email di Riscontro *",
+        lblOs: "Ambiente CAD / Sistema Operativo *",
+        lblMessaggio: "Descrizione *",
+        lblMailingList: "Desidero iscrivermi alla mailing list di RoCe ScriptLab It (facoltativo; alla data successiva dello scadere dei 90 giorni solari dalla disiscrizione i dati verranno eliminati dalla banca dati di RoCe ScriptLab It).",
+        btnSubmit: "Invia Richiesta",
+        btnSending: "Invio in corso...",
+        msgMissingUrl: "Configura prima WEB_APP_URL con l'indirizzo /exec della Web App di Google Apps Script.",
+        msgSentOk: "Richiesta inviata correttamente. Riceverai riscontro all'indirizzo indicato.",
+        msgSentErr: "Errore durante l'invio: ",
+        cookieBannerText: "Questo sito utilizza esclusivamente cookie tecnici essenziali per il funzionamento e la lingua, senza cookie di profilazione; per informativa ristretta su trattamento dati e cookie visita (premi su)",
+        cookieBannerLink: "Informativa ristretta",
+        tabs: {
+          PRIMO_CONTATTO: { label: "Primo contatto", desc: "Chiedi informazioni o chiarimenti su questa routine." },
+          ASSISTENZA: { label: "Assistenza", desc: "Indica il numero/chiave licenza per segnalare un comportamento o chiedere supporto." },
+          SVILUPPO_PERSONALIZZATO: { label: "Sviluppo personalizzato", desc: "Descrivi eventuali varianti o automazioni su misura legate a questo ambito." },
+          LICENZA: { label: "Licenza", desc: "Indica la routine e il numero di postazioni per ricevere informazioni." }
+        }
+      },
+      en: {
+        homeBtn: "Home",
+        catListTitle: "Category routines",
+        noScripts: "No routines in this category.",
+        statusReady: "Available sheet",
+        statusWip: "In lavorazione",
+        defaultDesc: "Informational sheet for this routine. For questions, support, or custom requests, use the contact form.",
+        defaultNote: "For any technical or operational question about this routine, use the contact form.",
+        noPreview: "Preview image not yet available for this sheet.",
+        secTabTitle: "Request Details",
+        secSenderTitle: "Sender Information",
+        secMsgTitle: "Message",
+        lblOggetto: "Subject / Topic *",
+        lblChiaveLic: "License Number / Key *",
+        lblAmbito: "Scope / Target Software *",
+        lblDiritti: "Copyright / Licensing Type",
+        optNonEscl: "Non-Exclusive (Usage License)",
+        optEscl: "Exclusive (Custom Copyright Assignment)",
+        lblScriptRichiesto: "Script / Routine Name *",
+        lblNumPostazioni: "Number of Seats / PCs *",
+        lblSoggetto: "Account Type *",
+        optAzienda: "Company / Engineering Studio",
+        optPrivato: "Private Individual",
+        lblNome: "Name / Company Name *",
+        lblEmail: "Reply Email *",
+        lblOs: "CAD Environment / Operating System *",
+        lblMessaggio: "Description *",
+        lblMailingList: "I would like to subscribe to the RoCe ScriptLab It mailing list (optional; on the day following the expiry of 90 solar days from unsubscription, your data will be deleted from the RoCe ScriptLab It database).",
+        btnSubmit: "Send Request",
+        btnSending: "Sending...",
+        msgMissingUrl: "Please set WEB_APP_URL to your Google Apps Script /exec Web App URL first.",
+        msgSentOk: "Request sent successfully. We will reply to your email address.",
+        msgSentErr: "Error while sending: ",
+        cookieBannerText: "This website uses only essential technical cookies for operation and language, without profiling cookies; for short information on data processing and cookies visit (click on)",
+        cookieBannerLink: "Short Notice",
+        tabs: {
+          PRIMO_CONTATTO: { label: "First contact", desc: "Ask for general information or details about this routine." },
+          ASSISTENZA: { label: "Support", desc: "Enter your license number/key for technical assistance." },
+          SVILUPPO_PERSONALIZZATO: { label: "Custom development", desc: "Describe tailored adaptations or workflow automations in this area." },
+          LICENZA: { label: "License", desc: "Specify the routine and number of seats for license information." }
+        }
+      }
+    };
+
+function getActiveItem() {
+      const idParam = new URLSearchParams(window.location.search).get("id");
+      if (idParam) {
+        const found = CATALOGO_DATA.find(item => item.id === idParam);
+        if (found) return found;
+      }
+      return CATALOGO_DATA[0] || FALLBACK_CATALOGO[0];
+    }
+
+    function getCategoryLabel(catId) {
+      const cat = CATEGORIE_DATA.find(c => c.id === catId);
+      return cat ? (cat[currentLang] || cat.it) : (catId || "");
+    }
+
+    function syncFormRoutineContext(titleText, catLabel) {
+      const scriptInput = document.getElementById("script_richiesto");
+      const oggettoInput = document.getElementById("oggetto_contatto");
+      const ambitoInput = document.getElementById("ambito");
+
+      if (scriptInput && (!scriptInput.value.trim() || scriptInput.value === lastAutoTitle)) {
+        scriptInput.value = titleText;
+      }
+      if (oggettoInput && (!oggettoInput.value.trim() || oggettoInput.value === lastAutoTitle)) {
+        oggettoInput.value = titleText;
+      }
+      if (ambitoInput && !ambitoInput.value.trim() && catLabel) {
+        ambitoInput.value = catLabel;
+      }
+      lastAutoTitle = titleText;
+    }
+
+    function renderSheetAndSidebar() {
+      const dict = i18n[currentLang] || i18n.it;
+      const item = getActiveItem();
+      const titleText = (item.titolo && (item.titolo[currentLang] || item.titolo.it)) || item.id;
+      const catLabel = getCategoryLabel(item.categoria);
+      const isWip = item.stato === "in_lavorazione";
+
+      document.getElementById("pageTitle").innerHTML = "RoCe ScriptLab It &mdash; " + escapeHtml(titleText);
+      document.getElementById("productTitle").textContent = titleText;
+      document.getElementById("badgeCategory").textContent = catLabel;
+
+      const statusBadge = document.getElementById("badgeStatus");
+      statusBadge.textContent = isWip ? dict.statusWip : dict.statusReady;
+      statusBadge.classList.toggle("wip", isWip);
+
+      const previewBox = document.getElementById("productPreview");
+      if (item.immagine) {
+        previewBox.innerHTML = `<img src="${escapeHtml(item.immagine)}" alt="${escapeHtml(titleText)}" onerror="showPreviewPlaceholder(this)">`;
+      } else {
+        previewBox.innerHTML = `<div class="product-preview-placeholder">${escapeHtml(dict.noPreview)}</div>`;
+      }
+
+      const descText = (item.descrizione && (item.descrizione[currentLang] || item.descrizione.it)) || dict.defaultDesc;
+      document.getElementById("productDesc").textContent = descText;
+      document.getElementById("productNote").textContent = dict.defaultNote;
+
+      // Colonna sinistra: tutte le routine dell'ambito con evidenziazione della scheda attiva
+      document.getElementById("catListTitle").textContent = dict.catListTitle + (catLabel ? " - " + catLabel : "");
+      const listEl = document.getElementById("catScriptList");
+      listEl.innerHTML = "";
+
+      const peers = CATALOGO_DATA.filter(entry => entry.categoria === item.categoria);
+      if (!peers.length) {
+        const li = document.createElement("li");
+        li.className = "product-note";
+        li.textContent = dict.noScripts;
+        listEl.appendChild(li);
+      } else {
+        peers.forEach(peer => {
+          const peerTitle = (peer.titolo && (peer.titolo[currentLang] || peer.titolo.it)) || peer.id;
+          const isCurrent = peer.id === item.id;
+          const li = document.createElement("li");
+          const a = document.createElement("a");
+          a.className = "cat-script-link" + (isCurrent ? " is-current" : "");
+          a.href = "scheda.html?id=" + encodeURIComponent(peer.id);
+          if (isCurrent) a.setAttribute("aria-current", "page");
+          a.textContent = peerTitle;
+
+          if (peer.stato === "in_lavorazione") {
+            const badge = document.createElement("span");
+            badge.className = "cat-script-badge";
+            badge.textContent = dict.statusWip;
+            a.appendChild(badge);
+          }
+
+          li.appendChild(a);
+          listEl.appendChild(li);
+        });
+      }
+
+      syncFormRoutineContext(titleText, catLabel);
+    }
+
+    function showPreviewPlaceholder(imgEl) {
+      const dict = i18n[currentLang] || i18n.it;
+      const box = imgEl && imgEl.parentElement;
+      if (box) {
+        box.innerHTML = `<div class="product-preview-placeholder">${escapeHtml(dict.noPreview)}</div>`;
+      }
+    }
+
+    function updateRequiredAttributes() {
+      document.getElementById("oggetto_contatto").required = (currentTipo === "PRIMO_CONTATTO");
+      document.getElementById("chiave_licenza").required = (currentTipo === "ASSISTENZA");
+      document.getElementById("ambito").required = (currentTipo === "SVILUPPO_PERSONALIZZATO");
+      document.getElementById("script_richiesto").required = (currentTipo === "LICENZA");
+      document.getElementById("num_postazioni").required = (currentTipo === "LICENZA");
+    }
+
+    function applyTranslations() {
+      const dict = i18n[currentLang] || i18n.it;
+      document.documentElement.lang = currentLang;
+      document.getElementById("sidebarHomeBtn").textContent = dict.homeBtn;
+
+      document.getElementById("secTabTitle").textContent = dict.secTabTitle;
+      document.getElementById("secSenderTitle").textContent = dict.secSenderTitle;
+      document.getElementById("secMsgTitle").textContent = dict.secMsgTitle;
+
+      document.getElementById("lblOggetto").textContent = dict.lblOggetto;
+      document.getElementById("lblChiaveLic").textContent = dict.lblChiaveLic;
+      document.getElementById("lblAmbito").textContent = dict.lblAmbito;
+      document.getElementById("lblDiritti").textContent = dict.lblDiritti;
+      document.getElementById("optNonEscl").textContent = dict.optNonEscl;
+      document.getElementById("optEscl").textContent = dict.optEscl;
+      document.getElementById("lblScriptRichiesto").textContent = dict.lblScriptRichiesto;
+      document.getElementById("lblNumPostazioni").textContent = dict.lblNumPostazioni;
+
+      document.getElementById("lblSoggetto").textContent = dict.lblSoggetto;
+      document.getElementById("optAzienda").textContent = dict.optAzienda;
+      document.getElementById("optPrivato").textContent = dict.optPrivato;
+      document.getElementById("lblNome").textContent = dict.lblNome;
+      document.getElementById("lblEmail").textContent = dict.lblEmail;
+      document.getElementById("lblOs").textContent = dict.lblOs;
+      document.getElementById("lblMessaggio").textContent = dict.lblMessaggio;
+      document.getElementById("lblMailingList").textContent = dict.lblMailingList;
+
+      document.getElementById("cookieBannerText").innerHTML =
+        dict.cookieBannerText + ' <a href="index.html#privacy-cookies" id="cookieBannerLink">' + dict.cookieBannerLink + "</a>.";
+
+      const btn = document.getElementById("submitBtn");
+      if (!btn.disabled) btn.textContent = dict.btnSubmit;
+
+      Object.keys(dict.tabs).forEach(key => {
+        const tabEl = document.getElementById("tab_" + key);
+        if (tabEl) tabEl.textContent = dict.tabs[key].label;
+      });
+
+      document.getElementById("tabDescription").textContent = dict.tabs[currentTipo].desc;
+      renderSheetAndSidebar();
+    }
+
+    function setLanguage(lang) {
+      currentLang = (lang === "en") ? "en" : "it";
+      document.getElementById("btnIT").classList.toggle("active", currentLang === "it");
+      document.getElementById("btnEN").classList.toggle("active", currentLang === "en");
+      try {
+        localStorage.setItem("roce_lang", currentLang);
+      } catch (e) {}
+      hideFeedback();
+      applyTranslations();
+    }
+
+    function selectTab(btn) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentTipo = btn.dataset.tab;
+
+      document.querySelectorAll(".tab-fields").forEach(el => el.classList.remove("active"));
+      const activeBox = document.getElementById("fields_" + currentTipo);
+      if (activeBox) activeBox.classList.add("active");
+
+      updateRequiredAttributes();
+      hideFeedback();
+      applyTranslations();
+    }
+
+    function accettaCookieTecnici() {
+      const banner = document.getElementById("cookieBanner");
+      if (banner) banner.classList.add("is-hidden");
+      window.location.href = "index.html#privacy-cookies";
+    }
+
+    function hideFeedback() {
+      const fb = document.getElementById("feedback");
+      fb.className = "feedback";
+      fb.textContent = "";
+    }
+
+    function showFeedback(type, text) {
+      const fb = document.getElementById("feedback");
+      fb.className = "feedback " + type;
+      fb.textContent = text;
+    }
+
+    async function submitForm(event) {
+      event.preventDefault();
+      hideFeedback();
+      const dict = i18n[currentLang] || i18n.it;
+
+      if (!WEB_APP_URL || !WEB_APP_URL.startsWith("https://script.google.com/macros/s/")) {
+        showFeedback("err", dict.msgMissingUrl);
+        return;
+      }
+
+      const btn = document.getElementById("submitBtn");
+      btn.disabled = true;
+      btn.textContent = dict.btnSending;
+
+      const activeItem = getActiveItem();
+      const payload = {
+        azione: "RICHIESTA_WEB",
+        tipo_richiesta: currentTipo,
+        lingua: currentLang,
+        scheda_id: activeItem ? activeItem.id : "",
+        oggetto_contatto: document.getElementById("oggetto_contatto").value.trim(),
+        chiave_licenza: document.getElementById("chiave_licenza").value.trim(),
+        ambito: document.getElementById("ambito").value.trim(),
+        tipo_diritti: document.getElementById("tipo_diritti").value,
+        script_richiesto: document.getElementById("script_richiesto").value.trim(),
+        num_postazioni: document.getElementById("num_postazioni").value,
+        tipo_soggetto: document.getElementById("tipo_soggetto").value,
+        nome: document.getElementById("nome").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        os: document.getElementById("os").value.trim(),
+        messaggio: document.getElementById("messaggio").value.trim(),
+        consenso_mailing_list: document.getElementById("consenso_mailing_list").checked
       };
 
-      let currentLang = "it";
-      let currentItem = null;
-
-      function getTextField(field, lang) {
-        if (!field) return "";
-        if (typeof field === "string") return field;
-        return field[lang] || field.it || field.en || "";
-      }
-
-      function getListField(field, lang) {
-        if (!field) return null;
-        if (Array.isArray(field)) return field;
-        if (Array.isArray(field[lang])) return field[lang];
-        if (Array.isArray(field.it)) return field.it;
-        if (Array.isArray(field.en)) return field.en;
-        return null;
-      }
-
-      function getCategoryLabel(categoryId, lang) {
-        const cats = Array.isArray(window.CATEGORIE_ROCE) ? window.CATEGORIE_ROCE : [];
-        const found = cats.find(c => c.id === categoryId);
-        if (found) return getTextField(found, lang);
-        return categoryId || "Generale";
-      }
-
-      function getCatalogItems() {
-        return Array.isArray(window.CATALOGO_ROCE) ? window.CATALOGO_ROCE : [];
-      }
-
-      function resolveItem(itemId) {
-        const items = getCatalogItems();
-        if (!items.length) return null;
-        if (itemId) {
-          const match = items.find(it => String(it.id) === String(itemId));
-          if (match) return match;
-        }
-        return items[0];
-      }
-
-      function syncMaintenanceAttribute() {
-        const mount = document.getElementById("roceMaintenanceMount");
-        if (!mount) return;
-        const isOn = Boolean(
-          window.RoCeMaintenance &&
-          typeof window.RoCeMaintenance.getState === "function" &&
-          window.RoCeMaintenance.getState().enabled
-        );
-        mount.setAttribute("data-maintenance", isOn ? "true" : "false");
-      }
-
-      function populatePicker() {
-        const select = document.getElementById("routineSelect");
-        if (!select) return;
-        const items = getCatalogItems();
-
-        if (!items.length) {
-          select.innerHTML = `<option value="">--</option>`;
-          return;
-        }
-
-        select.innerHTML = items.map(it => {
-          const label = getTextField(it.titolo, currentLang) || it.id;
-          const selected = (currentItem && currentItem.id === it.id) ? " selected" : "";
-          return `<option value="${it.id}"${selected}>${label}</option>`;
-        }).join("");
-      }
-
-      function activateFormTab(tabKey) {
-        const btn = document.querySelector(`#formCol .tab-btn[data-tab="${tabKey}"]`);
-        if (btn) btn.click();
-      }
-
-      function renderSheet() {
-        const dict = SHEET_I18N[currentLang] || SHEET_I18N.it;
-        document.documentElement.lang = currentLang;
-
-        const staticTexts = {
-          navHome: dict.navHome,
-          navSheet: dict.navSheet,
-          navPrivacy: dict.navPrivacy,
-          backToCatalog: dict.backToCatalog,
-          reqHeading: dict.reqHeading,
-          notesHeading: dict.notesHeading,
-          btnRequestLicense: dict.btnRequestLicense,
-          btnRequestCustom: dict.btnRequestCustom,
-          pickerLabel: dict.pickerLabel,
-          footerBrand: dict.footerBrand,
-          footerPrivacyLink: dict.footerPrivacyLink
-        };
-
-        Object.keys(staticTexts).forEach(id => {
-          const node = document.getElementById(id);
-          if (node) node.textContent = staticTexts[id];
+      try {
+        await fetch(WEB_APP_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
         });
-
-        document.querySelectorAll(".lang-btn").forEach(btn => {
-          btn.classList.toggle("active", btn.getAttribute("data-lang") === currentLang);
-        });
-
-        const title = currentItem ? getTextField(currentItem.titolo, currentLang) : dict.fallbackTitle;
-        const desc = currentItem ? getTextField(currentItem.descrizione, currentLang) : dict.fallbackDesc;
-        const badge = currentItem ? getTextField(currentItem.badge, currentLang) : "Scheda";
-        const categoryId = currentItem ? currentItem.categoria : "AUTOCAD";
-        const categoryLabel = getCategoryLabel(categoryId, currentLang);
-        const sheetId = currentItem ? String(currentItem.id || "") : "DEMO";
-        const isWip = Boolean(currentItem && currentItem.in_lavorazione);
-
-        document.title = "RoCe ScriptLab It â€” " + title;
-        const idBadge = document.getElementById("sheetIdBadge");
-        if (idBadge) idBadge.textContent = "ID: " + sheetId;
-
-        const catChip = document.getElementById("sheetCategoryChip");
-        if (catChip) catChip.textContent = categoryLabel;
-
-        const badgeChip = document.getElementById("sheetBadgeChip");
-        if (badgeChip) {
-          badgeChip.textContent = badge || (isWip ? "In lavorazione" : "Disponibile");
-          badgeChip.classList.toggle("status-wip", isWip);
-        }
-
-        const titleEl = document.getElementById("sheetTitle");
-        if (titleEl) titleEl.textContent = title;
-
-        const descEl = document.getElementById("sheetDescription");
-        if (descEl) descEl.textContent = desc || dict.fallbackDesc;
-
-        const reqs = (currentItem && getListField(currentItem.requisiti, currentLang)) || dict.defaultReqs;
-        const reqListEl = document.getElementById("reqList");
-        if (reqListEl) {
-          reqListEl.innerHTML = reqs.map(r => `<li>${r}</li>`).join("");
-        }
-
-        const customNotes = (currentItem && getListField(currentItem.note, currentLang)) || dict.defaultNotes.slice();
-        if (isWip && customNotes.indexOf(dict.wipNote) === -1) {
-          customNotes.push(dict.wipNote);
-        }
-        const notesListEl = document.getElementById("notesList");
-        if (notesListEl) {
-          notesListEl.innerHTML = customNotes.map(n => `<li>${n}</li>`).join("");
-        }
-
-        populatePicker();
-
-        if (window.RoCeForm && typeof window.RoCeForm.setContext === "function") {
-          window.RoCeForm.setContext({
-            routineTitle: title,
-            categoryLabel: categoryLabel,
-            sheetId: sheetId
-          });
-        }
+        showFeedback("ok", dict.msgSentOk);
+        document.getElementById("roceForm").reset();
+        document.getElementById("tipo_soggetto").value = "Azienda";
+        lastAutoTitle = "";
+        renderSheetAndSidebar();
+      } catch (err) {
+        showFeedback("err", dict.msgSentErr + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = dict.btnSubmit;
       }
+    }
 
-      function setLanguage(lang) {
-        currentLang = (lang === "en") ? "en" : "it";
-        renderSheet();
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
 
-        if (window.RoCeMaintenance && typeof window.RoCeMaintenance.setLang === "function") {
-          window.RoCeMaintenance.setLang(currentLang);
-        }
-        if (window.RoCeForm && typeof window.RoCeForm.setLang === "function") {
-          window.RoCeForm.setLang(currentLang);
-        }
-        if (window.RoCeBanner && typeof window.RoCeBanner.setLang === "function") {
-          window.RoCeBanner.setLang(currentLang);
-        }
-      }
-
-      function initPage() {
-        const params = new URLSearchParams(window.location.search);
-        const qLang = params.get("lang");
-        if (qLang === "en" || qLang === "it") {
-          currentLang = qLang;
-        }
-
-        const qId = params.get("id");
-        currentItem = resolveItem(qId);
-
-        document.querySelectorAll(".lang-btn").forEach(btn => {
-          btn.addEventListener("click", () => setLanguage(btn.getAttribute("data-lang")));
-        });
-
-        const selectEl = document.getElementById("routineSelect");
-        if (selectEl) {
-          selectEl.addEventListener("change", () => {
-            currentItem = resolveItem(selectEl.value);
-            renderSheet();
-          });
-        }
-
-        const btnLic = document.getElementById("btnRequestLicense");
-        if (btnLic) {
-          btnLic.addEventListener("click", () => {
-            activateFormTab("LICENZA");
-            if (window.RoCeForm && typeof window.RoCeForm.setContext === "function" && currentItem) {
-              window.RoCeForm.setContext({
-                routineTitle: getTextField(currentItem.titolo, currentLang),
-                categoryLabel: getCategoryLabel(currentItem.categoria, currentLang),
-                sheetId: String(currentItem.id || "")
-              });
-            }
-          });
-        }
-
-        const btnCust = document.getElementById("btnRequestCustom");
-        if (btnCust) {
-          btnCust.addEventListener("click", () => {
-            activateFormTab("SVILUPPO_PERSONALIZZATO");
-          });
-        }
-
-        if (window.RoCeMaintenance) {
-          if (typeof window.RoCeMaintenance.subscribe === "function") {
-            window.RoCeMaintenance.subscribe(() => syncMaintenanceAttribute());
-          }
-          if (typeof window.RoCeMaintenance.setConfig === "function") {
-            window.RoCeMaintenance.setConfig({
-              enabled: true,
-              lockActions: false,
-              mountId: "roceMaintenanceMount",
-              lang: currentLang
-            });
-          }
-          syncMaintenanceAttribute();
-        }
-
-        const initialTitle = currentItem ? getTextField(currentItem.titolo, currentLang) : "";
-        const initialCategory = currentItem ? getCategoryLabel(currentItem.categoria, currentLang) : "";
-        const initialId = currentItem ? String(currentItem.id || "") : "";
-
-        if (window.RoCeForm && typeof window.RoCeForm.init === "function") {
-          window.RoCeForm.init({
-            mountId: "roceFormMount",
-            webAppUrl: WEB_APP_URL,
-            lang: currentLang,
-            context: {
-              routineTitle: initialTitle,
-              categoryLabel: initialCategory,
-              sheetId: initialId
-            }
-          });
-        }
-
-        if (window.RoCeBanner && typeof window.RoCeBanner.init === "function") {
-          window.RoCeBanner.init({
-            mountId: "roceCookieBannerMount",
-            lang: currentLang,
-            policyHref: "privacy-cookies.html"
-          });
-        }
-
-        renderSheet();
-      }
-
-      initPage();
-    })();
+    updateRequiredAttributes();
+    setLanguage(currentLang);
   </script>
 </body>
 </html>
