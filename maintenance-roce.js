@@ -6,8 +6,8 @@
   "use strict";
 
   const DEFAULTS = {
-    enabled: true,          // Mostra il banner/stato manutenzione sulle pagine collegate
-    lockActions: false,     // false = pulsanti Invia Mail / Iscrivi attivi per test; true = bloccati
+    enabled: true,
+    lockActions: false,
     mountId: "roceMaintenanceMount"
   };
 
