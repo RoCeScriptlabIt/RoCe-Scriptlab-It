@@ -879,7 +879,11 @@ scroll-margin-top: calc(var(--header-h) + 18px);
 
 .cookie-btn-row {
       margin-top: 12px;
-      text-align: center;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
 
@@ -1318,22 +1322,39 @@ scroll-margin-top: calc(var(--header-h) + 18px);
 
 .cookie-banner {
       position: fixed;
-      bottom: 14px;
-      left: 20px;
-      right: 20px;
+      top: 50%;
+      left: 50%;
+      right: auto;
+      bottom: auto;
+      transform: translate(-50%, -50%);
+      width: min(780px, calc(100% - 28px));
       max-width: 780px;
       z-index: 220;
       background: var(--surface-2);
-      border: 1px solid var(--accent);
-      border-radius: 10px;
-      padding: 12px 14px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+      border: 2px solid var(--accent);
+      border-radius: 12px;
+      padding: 16px 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
       display: flex !important;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      font-size: 0.8rem;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: center;
+      gap: 14px;
+      font-size: 0.86rem;
       color: var(--muted);
+    }
+
+    .cookie-banner-body {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .cookie-banner-actions {
+      display: flex;
+      justify-content: flex-end;
+      width: 100%;
     }
 
     .cookie-banner.is-hidden {
@@ -1426,10 +1447,14 @@ scroll-margin-top: calc(var(--header-h) + 18px);
       }
 
       .cookie-banner {
-        left: 10px;
-        right: 10px;
-        bottom: 10px;
+        top: 50%;
+        left: 50%;
+        right: auto;
+        bottom: auto;
+        transform: translate(-50%, -50%);
+        width: calc(100% - 20px);
         max-width: none;
+        padding: 14px;
       }
     }
   </style>
@@ -1531,6 +1556,7 @@ scroll-margin-top: calc(var(--header-h) + 18px);
         </div>
         <div class="cookie-btn-row">
           <button type="button" id="btnReopenCookie" class="cookie-reopen-btn" onclick="riapriBannerCookie()">Avviso Cookie</button>
+          <button type="button" id="btnScrollToCubes" class="cookie-reopen-btn" onclick="tornaAlCentroCubi()">Torna Su</button>
         </div>
       </section>
     </main>
@@ -1663,11 +1689,18 @@ scroll-margin-top: calc(var(--header-h) + 18px);
   <!-- Spazio / aggancio banner cookie comune -->
   <div id="roceCookieBannerMount"></div>
   <div id="cookieBanner" class="cookie-banner" role="region" aria-label="Cookie notice">
-    <span id="cookieBannerText">
-      Questo sito utilizza esclusivamente cookie tecnici essenziali per il funzionamento e la lingua, senza cookie di profilazione; per informativa estesa su trattamento dati e cookie visita (premi su)
-      <a href="privacy-cookies.html" id="cookieBannerLink">Privacy &amp; Cookie Policy</a>.
-    </span>
-    <button type="button" id="cookieAcceptBtn" class="cookie-btn" onclick="accettaCookieTecnici()">OK</button>
+    <div class="cookie-banner-body">
+      <span id="cookieBannerText">
+        Questo sito utilizza esclusivamente cookie tecnici essenziali per il funzionamento e la lingua, senza cookie di profilazione; per informativa estesa su trattamento dati e cookie visita (premi su)
+        <a href="privacy-cookies.html" id="cookieBannerLink">Privacy &amp; Cookie Policy</a>.
+      </span>
+      <div id="cookieBannerShortNotice" class="cookie-short-notice">
+        <strong>Informativa ristretta:</strong> I dati inseriti nel modulo sono trattati da RoCe ScriptLab It (RoCe.ScriptLab.It@gmail.com) per rispondere alle richieste inviate; le richieste senza ordine confermato sono conservate fino a 90 giorni solari, mentre l'eventuale iscrizione alla mailing list &egrave; facoltativa e i dati vengono eliminati alla data successiva allo scadere dei 90 giorni solari dalla disiscrizione.
+      </div>
+    </div>
+    <div class="cookie-banner-actions">
+      <button type="button" id="cookieAcceptBtn" class="cookie-btn" onclick="accettaCookieTecnici()">OK</button>
+    </div>
   </div>
 
 <script src="catalogo.js"></script>
@@ -1785,7 +1818,9 @@ scroll-margin-top: calc(var(--header-h) + 18px);
         linkExtendedPolicy: "Informativa estesa Privacy & Cookie",
         linkPrivacyMail: "Contatta il Titolare: RoCe.ScriptLab.It@gmail.com",
         btnReopenCookie: "Avviso Cookie",
+        btnScrollToCubes: "Torna Su",
         cookieBannerText: "Questo sito utilizza esclusivamente cookie tecnici essenziali per il funzionamento e la lingua, senza cookie di profilazione; per informativa estesa su trattamento dati e cookie visita (premi su)",
+        cookieBannerShort: "<strong>Informativa ristretta:</strong> I dati inseriti nel modulo sono trattati da RoCe ScriptLab It (RoCe.ScriptLab.It@gmail.com) per rispondere alle richieste inviate; le richieste senza ordine confermato sono conservate fino a 90 giorni solari, mentre l'eventuale iscrizione alla mailing list &egrave; facoltativa e i dati vengono eliminati alla data successiva allo scadere dei 90 giorni solari dalla disiscrizione.",
         cookieBannerLink: "Privacy & Cookie Policy",
         tabsGuideLabel: "Tipo richiesta",
         secTabTitle: "Oggetto Mail",
@@ -1887,8 +1922,10 @@ scroll-margin-top: calc(var(--header-h) + 18px);
         linkExtendedPolicy: "Extended Privacy & Cookie Policy",
         linkPrivacyMail: "Contact Data Controller: RoCe.ScriptLab.It@gmail.com",
         btnReopenCookie: "Cookie Notice",
+        btnScrollToCubes: "Back to top",
         cookieBannerText: "This website uses only essential technical cookies for operation and language, without profiling cookies; for extended information on data processing and cookies visit (click on)",
         cookieBannerLink: "Privacy & Cookie Policy",
+        cookieBannerShort: "<strong>Short Notice:</strong> Data entered in the form is processed by RoCe ScriptLab It (RoCe.ScriptLab.It@gmail.com) to respond to submitted requests; inquiries without a confirmed order are kept for up to 90 solar days, while optional mailing list data is deleted on the day following the expiry of 90 solar days from unsubscription.",
         tabsGuideLabel: "Request type",
         secTabTitle: "Mail Subject",
         msgMissingEmail: "Please enter a valid reply email address before continuing.",
@@ -2548,9 +2585,11 @@ const slotClasses = ["rc-slot-1", "rc-slot-2", "rc-slot-3", "rc-slot-4", "rc-slo
       document.getElementById("linkExtendedPolicy").innerHTML = dict.linkExtendedPolicy;
       document.getElementById("linkPrivacyMail").innerHTML = dict.linkPrivacyMail;
       document.getElementById("btnReopenCookie").textContent = dict.btnReopenCookie;
+      document.getElementById("btnScrollToCubes").textContent = dict.btnScrollToCubes;
 
       document.getElementById("cookieBannerText").innerHTML =
         dict.cookieBannerText + ' <a href="privacy-cookies.html" id="cookieBannerLink">' + dict.cookieBannerLink + "</a>.";
+      document.getElementById("cookieBannerShortNotice").innerHTML = dict.cookieBannerShort;
 
       document.getElementById("tabsGuideLabel").innerHTML = dict.tabsGuideLabel;
       document.getElementById("secTabTitle").innerHTML = dict.secTabTitle;
@@ -2659,6 +2698,13 @@ function accettaCookieTecnici() {
     function riapriBannerCookie() {
       const banner = document.getElementById("cookieBanner");
       if (banner) banner.classList.remove("is-hidden");
+    }
+
+    function tornaAlCentroCubi() {
+      const target = document.getElementById("rcCubesDock") || document.querySelector(".rc-home-showcase");
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
     }
 
     async function subscribeMailingListDirect() {
