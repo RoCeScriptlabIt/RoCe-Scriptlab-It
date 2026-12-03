@@ -1,5 +1,5 @@
 /* =========================================================================
-   MODULO CONTATTI CONDIVISO - RoCe ScriptLab It (Parte 1/2)
+   MODULO CONTATTI CONDIVISO - RoCe ScriptLab It
    File: form-roce.js
    ========================================================================= */
 (function (global) {
@@ -15,7 +15,7 @@
       msgMissingEmail: "Inserisci un indirizzo email di riscontro valido prima di procedere.",
       msgMaintenanceLocked: "Invio temporaneamente sospeso per manutenzione.",
       lblOggetto: "Oggetto mail *",
-      phOggetto: "Es. Informazioni su routine e compatibilità CAD",
+      phOggetto: "Es. Informazioni su routine e compatibilitÃ  CAD",
       lblChiaveLic: "Numero / Chiave Licenza *",
       phChiaveLic: "Es. 2026_11_20_01",
       lblAmbito: "Ambito / Software Target *",
@@ -38,7 +38,7 @@
       lblMessaggio: "Descrizione *",
       lblMailingList: "Desidero iscrivermi alla mailing list di <span class=\"gdpr-lead\">RoCe ScriptLab It</span> (facoltativo; alla data successiva dello scadere dei <span class=\"gdpr-lead\">90 giorni solari</span> dalla disiscrizione i dati verranno eliminati dalla banca dati di <span class=\"gdpr-lead\">RoCe ScriptLab It</span>).",
       btnSubscribeQuick: "Iscrivi",
-      mlSubscribeNote: "Iscrive subito senza inviare la mail; se la casella è spuntata, l'iscrizione avviene in automatico con Invia Mail.",
+      mlSubscribeNote: "Iscrive subito senza inviare la mail; se la casella Ã¨ spuntata, l'iscrizione avviene in automatico con Invia Mail.",
       mlMissingEmail: "Inserisci prima un indirizzo email valido qui sopra.",
       mlMissingConsent: "Spunta prima la casella di consenso alla mailing list.",
       mlSubscribing: "Iscrizione in corso...",
@@ -63,7 +63,7 @@
         },
         ASSISTENZA: {
           label: "Assistenza",
-          desc: "Inserisci il numero/chiave licenza: il sistema collegherà automaticamente il nome dello script alla tua richiesta.",
+          desc: "Inserisci il numero/chiave licenza: il sistema collegherÃ  automaticamente il nome dello script alla tua richiesta.",
           msgPh: "Descrivi il comportamento riscontrato, eventuali messaggi di errore o aggiornamenti richiesti..."
         },
         LICENZA: {
@@ -166,162 +166,13 @@
     if (global.RoCeMaintenance && typeof global.RoCeMaintenance.getState === "function") {
       return global.RoCeMaintenance.getState();
     }
-    return { enabled: false, lockActions: false, passphrase: "", lang: state.lang };
+    return { enabled: false, lockActions: false, lang: state.lang };
   }
 
   function isActionLocked() {
     const m = getMaintenanceState();
     return Boolean(m.enabled && m.lockActions);
   }
-
-  function buildTemplateHtml() {
-    return `
-      <div id="rcMsgBackdrop" class="msg-backdrop"></div>
-      <aside id="formCol" class="form-col" aria-label="Modulo richieste">
-        <section class="card">
-          <div class="tabs-header-row">
-            <span id="rcTabsGuideLabel" class="tabs-guide-label"></span>
-          </div>
-
-          <nav class="tabs" aria-label="Request sections">
-            <button type="button" class="tab-btn" data-tab="PRIMO_CONTATTO" id="rc_tab_PRIMO_CONTATTO"></button>
-            <button type="button" class="tab-btn" data-tab="SVILUPPO_PERSONALIZZATO" id="rc_tab_SVILUPPO_PERSONALIZZATO"></button>
-            <button type="button" class="tab-btn" data-tab="ASSISTENZA" id="rc_tab_ASSISTENZA"></button>
-            <button type="button" class="tab-btn" data-tab="LICENZA" id="rc_tab_LICENZA"></button>
-          </nav>
-
-          <p id="rcTabDescription" class="tab-desc"></p>
-
-          <form id="roceForm" novalidate>
-            <div id="rcSecMsgTitle" class="section-title">
-              <span id="rcSecMsgLabel"></span>
-            </div>
-            <div id="rcMsgAnchor">
-              <div id="rcMsgBoxWrap" class="grid msg-box-wrap">
-                <div class="full msg-modal-body">
-                  <div id="rcMsgEditorShell" class="msg-editor-shell">
-                    <label id="rcLblMessaggio" class="msg-faded-label" for="messaggio"></label>
-                    <textarea id="messaggio" required></textarea>
-                  </div>
-                  <div class="msg-top-bar">
-                    <button type="button" id="rcBtnReduceMsgModal" class="msg-reduce-btn"></button>
-                    <div class="msg-modal-submit">
-                      <button type="button" id="rcSubmitBtnModal" class="submit-btn msg-modal-send-compact"></button>
-                    </div>
-                  </div>
-                  <div id="rcMsgEmailAlert" class="msg-alert-inline" role="alert"></div>
-                </div>
-              </div>
-            </div>
-
-            <div id="rcSecTabTitle" class="section-title"></div>
-
-            <div id="rc_fields_PRIMO_CONTATTO" class="tab-fields">
-              <div class="full">
-                <label id="rcLblOggetto" for="oggetto_contatto"></label>
-                <input type="text" id="oggetto_contatto">
-              </div>
-            </div>
-
-            <div id="rc_fields_ASSISTENZA" class="tab-fields">
-              <div class="full">
-                <label id="rcLblChiaveLic" for="chiave_licenza"></label>
-                <input type="text" id="chiave_licenza">
-              </div>
-            </div>
-
-            <div id="rc_fields_SVILUPPO_PERSONALIZZATO" class="tab-fields">
-              <div>
-                <label id="rcLblAmbito" for="ambito"></label>
-                <input type="text" id="ambito">
-              </div>
-              <div>
-                <label id="rcLblDiritti" for="tipo_diritti"></label>
-                <select id="tipo_diritti">
-                  <option value="Non Esclusivo" id="rcOptNonEscl"></option>
-                  <option value="Esclusivo" id="rcOptEscl"></option>
-                </select>
-              </div>
-            </div>
-
-            <div id="rc_fields_LICENZA" class="tab-fields">
-              <div>
-                <label id="rcLblScriptRichiesto" for="script_richiesto"></label>
-                <input type="text" id="script_richiesto">
-              </div>
-              <div>
-                <label id="rcLblNumPostazioni" for="num_postazioni"></label>
-                <input type="number" id="num_postazioni" value="1" min="1">
-              </div>
-            </div>
-
-            <div id="rcSecSenderTitle" class="section-title"></div>
-            <div class="grid">
-              <div>
-                <label id="rcLblSoggetto" for="tipo_soggetto"></label>
-                <select id="tipo_soggetto">
-                  <option value="Azienda" id="rcOptAzienda" selected></option>
-                  <option value="Privato" id="rcOptPrivato"></option>
-                </select>
-              </div>
-
-              <div>
-                <label id="rcLblNome" for="nome"></label>
-                <input type="text" id="nome" required>
-              </div>
-
-              <div>
-                <label id="rcLblEmail" for="email"></label>
-                <input type="email" id="email" required>
-              </div>
-
-              <div class="full ml-quick-box">
-                <div class="checkbox-wrap">
-                  <input type="checkbox" id="consenso_mailing_list" name="consenso_mailing_list">
-                  <label for="consenso_mailing_list" id="rcLblMailingList" class="checkbox-label"></label>
-                </div>
-                <div class="ml-action-row">
-                  <button type="button" id="rcBtnSubscribeQuick" class="ml-sub-btn"></button>
-                  <span id="rcMlSubscribeNote" class="ml-note-text"></span>
-                </div>
-                <span id="rcMlQuickStatus" class="ml-quick-status" role="status"></span>
-              </div>
-
-              <div>
-                <label id="rcLblOs" for="os"></label>
-                <input type="text" id="os" required>
-              </div>
-            </div>
-
-            <button type="submit" id="rcSubmitBtn" class="submit-btn"></button>
-            <div id="rcFeedback" class="feedback" role="status"></div>
-          </form>
-        </section>
-      </aside>
-    `;
-  }
-
-  global.__RoCeFormPart1 = {
-    I18N,
-    state,
-    getDict,
-    getMaintenanceState,
-    isActionLocked,
-    buildTemplateHtml
-  };
-})(window);
-
-/* =========================================================================
-   MODULO CONTATTI CONDIVISO - RoCe ScriptLab It (Parte 2/2)
-   File: form-roce.js
-   ========================================================================= */
-(function (global) {
-  "use strict";
-
-  const part1 = global.__RoCeFormPart1;
-  if (!part1) return;
-
-  const { state, getDict, getMaintenanceState, isActionLocked, buildTemplateHtml } = part1;
 
   function el(id) {
     return document.getElementById(id);
@@ -348,6 +199,20 @@
       alertEl.textContent = "";
       alertEl.classList.remove("is-visible");
     }
+  }
+
+  function hideFeedback() {
+    const fb = el("rcFeedback");
+    if (!fb) return;
+    fb.className = "feedback";
+    fb.textContent = "";
+  }
+
+  function showFeedback(type, text) {
+    const fb = el("rcFeedback");
+    if (!fb) return;
+    fb.className = "feedback " + type;
+    fb.textContent = text;
   }
 
   function checkEmailFieldReady(focusOnFail, showFeedbackBanner) {
@@ -377,20 +242,6 @@
       hideFeedback();
     }
     return true;
-  }
-
-  function hideFeedback() {
-    const fb = el("rcFeedback");
-    if (!fb) return;
-    fb.className = "feedback";
-    fb.textContent = "";
-  }
-
-  function showFeedback(type, text) {
-    const fb = el("rcFeedback");
-    if (!fb) return;
-    fb.className = "feedback " + type;
-    fb.textContent = text;
   }
 
   function updateRequiredAttributes() {
@@ -607,7 +458,6 @@
     const checkEl = el("consenso_mailing_list");
     const statusEl = el("rcMlQuickStatus");
     const btnEl = el("rcBtnSubscribeQuick");
-    const maint = getMaintenanceState();
 
     const email = emailEl ? (emailEl.value || "").trim() : "";
     if (!hasValidEmailFormat(email)) {
@@ -649,9 +499,6 @@
       nome: nomeEl ? (nomeEl.value || "").trim() : "",
       email: email
     };
-    if (maint.passphrase) {
-      payload.parola_ordine = maint.passphrase;
-    }
 
     try {
       await fetch(state.webAppUrl, {
@@ -691,7 +538,6 @@
       return;
     }
 
-    const maint = getMaintenanceState();
     const messaggio = el("messaggio") ? el("messaggio").value.trim() : "";
 
     if (!state.webAppUrl || !state.webAppUrl.startsWith("https://script.google.com/macros/s/")) {
@@ -730,10 +576,6 @@
       consenso_mailing_list: el("consenso_mailing_list") ? Boolean(el("consenso_mailing_list").checked) : false
     };
 
-    if (maint.passphrase) {
-      payload.parola_ordine = maint.passphrase;
-    }
-
     try {
       await fetch(state.webAppUrl, {
         method: "POST",
@@ -758,6 +600,133 @@
       state.isSubmitting = false;
       syncMaintenanceLockUI();
     }
+  }
+
+  function buildTemplateHtml() {
+    return `
+      <div id="rcMsgBackdrop" class="msg-backdrop"></div>
+      <aside id="formCol" class="form-col" aria-label="Modulo richieste">
+        <section class="card">
+          <div class="tabs-header-row">
+            <span id="rcTabsGuideLabel" class="tabs-guide-label"></span>
+          </div>
+
+          <nav class="tabs" aria-label="Request sections">
+            <button type="button" class="tab-btn" data-tab="PRIMO_CONTATTO" id="rc_tab_PRIMO_CONTATTO"></button>
+            <button type="button" class="tab-btn" data-tab="SVILUPPO_PERSONALIZZATO" id="rc_tab_SVILUPPO_PERSONALIZZATO"></button>
+            <button type="button" class="tab-btn" data-tab="ASSISTENZA" id="rc_tab_ASSISTENZA"></button>
+            <button type="button" class="tab-btn" data-tab="LICENZA" id="rc_tab_LICENZA"></button>
+          </nav>
+
+          <p id="rcTabDescription" class="tab-desc"></p>
+
+          <form id="roceForm" novalidate>
+            <div id="rcSecMsgTitle" class="section-title">
+              <span id="rcSecMsgLabel"></span>
+            </div>
+            <div id="rcMsgAnchor">
+              <div id="rcMsgBoxWrap" class="grid msg-box-wrap">
+                <div class="full msg-modal-body">
+                  <div id="rcMsgEditorShell" class="msg-editor-shell">
+                    <label id="rcLblMessaggio" class="msg-faded-label" for="messaggio"></label>
+                    <textarea id="messaggio" required></textarea>
+                  </div>
+                  <div class="msg-top-bar">
+                    <button type="button" id="rcBtnReduceMsgModal" class="msg-reduce-btn"></button>
+                    <div class="msg-modal-submit">
+                      <button type="button" id="rcSubmitBtnModal" class="submit-btn msg-modal-send-compact"></button>
+                    </div>
+                  </div>
+                  <div id="rcMsgEmailAlert" class="msg-alert-inline" role="alert"></div>
+                </div>
+              </div>
+            </div>
+
+            <div id="rcSecTabTitle" class="section-title"></div>
+
+            <div id="rc_fields_PRIMO_CONTATTO" class="tab-fields">
+              <div class="full">
+                <label id="rcLblOggetto" for="oggetto_contatto"></label>
+                <input type="text" id="oggetto_contatto">
+              </div>
+            </div>
+
+            <div id="rc_fields_ASSISTENZA" class="tab-fields">
+              <div class="full">
+                <label id="rcLblChiaveLic" for="chiave_licenza"></label>
+                <input type="text" id="chiave_licenza">
+              </div>
+            </div>
+
+            <div id="rc_fields_SVILUPPO_PERSONALIZZATO" class="tab-fields">
+              <div>
+                <label id="rcLblAmbito" for="ambito"></label>
+                <input type="text" id="ambito">
+              </div>
+              <div>
+                <label id="rcLblDiritti" for="tipo_diritti"></label>
+                <select id="tipo_diritti">
+                  <option value="Non Esclusivo" id="rcOptNonEscl"></option>
+                  <option value="Esclusivo" id="rcOptEscl"></option>
+                </select>
+              </div>
+            </div>
+
+            <div id="rc_fields_LICENZA" class="tab-fields">
+              <div>
+                <label id="rcLblScriptRichiesto" for="script_richiesto"></label>
+                <input type="text" id="script_richiesto">
+              </div>
+              <div>
+                <label id="rcLblNumPostazioni" for="num_postazioni"></label>
+                <input type="number" id="num_postazioni" value="1" min="1">
+              </div>
+            </div>
+
+            <div id="rcSecSenderTitle" class="section-title"></div>
+            <div class="grid">
+              <div>
+                <label id="rcLblSoggetto" for="tipo_soggetto"></label>
+                <select id="tipo_soggetto">
+                  <option value="Azienda" id="rcOptAzienda" selected></option>
+                  <option value="Privato" id="rcOptPrivato"></option>
+                </select>
+              </div>
+
+              <div>
+                <label id="rcLblNome" for="nome"></label>
+                <input type="text" id="nome" required>
+              </div>
+
+              <div>
+                <label id="rcLblEmail" for="email"></label>
+                <input type="email" id="email" required>
+              </div>
+
+              <div class="full ml-quick-box">
+                <div class="checkbox-wrap">
+                  <input type="checkbox" id="consenso_mailing_list" name="consenso_mailing_list">
+                  <label for="consenso_mailing_list" id="rcLblMailingList" class="checkbox-label"></label>
+                </div>
+                <div class="ml-action-row">
+                  <button type="button" id="rcBtnSubscribeQuick" class="ml-sub-btn"></button>
+                  <span id="rcMlSubscribeNote" class="ml-note-text"></span>
+                </div>
+                <span id="rcMlQuickStatus" class="ml-quick-status" role="status"></span>
+              </div>
+
+              <div>
+                <label id="rcLblOs" for="os"></label>
+                <input type="text" id="os" required>
+              </div>
+            </div>
+
+            <button type="submit" id="rcSubmitBtn" class="submit-btn"></button>
+            <div id="rcFeedback" class="feedback" role="status"></div>
+          </form>
+        </section>
+      </aside>
+    `;
   }
 
   function bindEvents() {
