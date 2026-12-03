@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catalogo &mdash; RoCe ScriptLab It</title>
+  <style>
+    :root {
+      --bg: #0f172a; --surface: #1e293b; --surface-2: #0b1220;
+      --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8;
+      --accent-dark: #0284c7; --border: #334155; --work-text: #fef3c7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 24px 18px 60px;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: var(--bg); color: var(--text);
+    }
+    .wrap { max-width: 1240px; margin: 0 auto; }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+    .top-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .tabs, .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    button, input {
+      padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 0.85rem;
+    }
+    button { font-weight: 700; cursor: pointer; }
+    button.active { background: var(--accent); color: #062033; border-color: var(--accent); }
+    .sec-title { margin: 14px 0 8px; font-size: 0.78rem; font-weight: 800; color: var(--accent); text-transform: uppercase; }
+    .grid-2x3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .grid-2x1 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .face {
+      min-height: 140px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface-2); padding: 12px; display: flex; flex-direction: column;
+      justify-content: space-between; gap: 6px; cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .face:hover { transform: translateY(-4px); border-color: var(--accent); }
+    .face.is-work {
+      background: repeating-linear-gradient(-45deg, #0f172a, #0f172a 9px, #1e293b 9px, #1e293b 18px);
+      color: var(--work-text); cursor: default;
+    }
+    .face.is-work:hover { transform: none; border-color: var(--border); }
+    .face-meta { font-size: 0.72rem; color: var(--muted); font-weight: 700; }
+    .face-title { margin: 0; font-size: 0.98rem; font-weight: 800; }
+    .face-desc { margin: 0; font-size: 0.82rem; color: var(--muted); }
+    .backdrop {
+      position: fixed; inset: 0; z-index: 50; display: none;
+      align-items: center; justify-content: center; padding: 18px;
+      background: rgba(2, 6, 23, 0.78);
+    }
+    .backdrop.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 560px; background: var(--surface);
+      border: 1px solid var(--accent); border-radius: 12px; padding: 18px 20px;
+    }
+    .btn-main { background: var(--accent-dark); border-color: var(--accent-dark); color: #fff; text-decoration: none; display: inline-block; padding: 8px 13px; border-radius: 8px; font-weight: 700; font-size: 0.84rem; }
+    @media (max-width: 860px) { .grid-2x3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 560px) { .grid-2x3, .grid-2x1 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="panel">
+      <div class="top-bar">
+        <div id="tabs" class="tabs"></div>
+        <div class="actions">
+          <button type="button" id="bIT" class="active" onclick="setLang('it')">IT</button>
+          <button type="button" id="bEN" onclick="setLang('en')">EN</button>
+          <input type="search" id="q" placeholder="Filtra..." oninput="render()">
+          <button type="button" onclick="addRow()">+ Riga 2x1</button>
+        </div>
+      </div>
+
+      <div class="sec-title">Matrice 2x3</div>
+      <div id="g2x3" class="grid-2x3"></div>
+
+      <div id="lbl2x1" class="sec-title" style="display:none;">Righe 2x1</div>
+      <div id="g2x1" class="grid-2x1"></div>
+    </div>
+  </div>
+
+  <div id="backdrop" class="backdrop" onclick="if(event.target===this)closeModal()">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;">
+        <h2 id="mTitle" style="margin:0;color:var(--accent);font-size:1.15rem;"></h2>
+        <button type="button" onclick="closeModal()">Chiudi</button>
+      </div>
+      <div id="mMeta" style="font-size:0.78rem;color:var(--muted);margin-bottom:10px;"></div>
+      <p id="mDesc" style="margin:0 0 10px;font-size:0.88rem;"></p>
+      <p id="mExtra" style="margin:0 0 14px;font-size:0.82rem;color:var(--muted);"></p>
+      <a id="mLink" class="btn-main" href="#richiesta">Compila oggetto richiesta</a>
+    </div>
+  </div>
+
+  <script src="catalogo.js"></script>
+  <script>
+    let lang = "it";
+    let catId = (CATEGORIE_ROCE[0] && CATEGORIE_ROCE[0].id) || "AUTOCAD";
+    const extra = {};
+
+    function setLang(l) {
+      lang = l;
+      document.getElementById("bIT").classList.toggle("active", l === "it");
+      document.getElementById("bEN").classList.toggle("active", l === "en");
+      render();
+    }
+
+    function addRow() {
+      extra[catId] = (extra[catId] || 0) + 1;
+      render();
+    }
+
+    function openModal(item) {
+      if (!item || item.stato === "in_lavorazione") return;
+      const t = (item.titolo && (item.titolo[lang] || item.titolo.it)) || item.id;
+      document.getElementById("mTitle").textContent = t;
+      document.getElementById("mMeta").textContent = item.id + " · " + (item.compatibilita || "") + " · " + (item.licenzaDefault || "");
+      document.getElementById("mDesc").textContent = (item.descrizione && (item.descrizione[lang] || item.descrizione.it)) || "";
+      document.getElementById("mExtra").textContent = (item.dettagli && (item.dettagli[lang] || item.dettagli.it)) || "";
+      document.getElementById("mLink").href = "#richiesta?oggetto=" + encodeURIComponent((lang === "en" ? "Request: " : "Richiesta: ") + t);
+      document.getElementById("backdrop").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("backdrop").classList.remove("open");
+    }
+
+    function makeCard(slot, filter) {
+      const it = slot.item;
+      const isWork = it.stato === "in_lavorazione";
+      const t = (it.titolo && (it.titolo[lang] || it.titolo.it)) || it.id;
+      const d = (it.descrizione && (it.descrizione[lang] || it.descrizione.it)) || "";
+      const match = !filter || (t + " " + d + " " + it.id).toLowerCase().includes(filter);
+
+      const el = document.createElement("div");
+      el.className = "face" + (isWork ? " is-work" : "");
+      el.style.opacity = match ? "1" : "0.25";
+      if (!isWork) el.onclick = () => openModal(it);
+
+      const pos = slot.sezione === "matrice_2x3" ? ("2x3 #" + slot.posizione) : ("2x1 R" + slot.riga2x1 + "C" + slot.colonna2x1);
+      el.innerHTML =
+        `<div class="face-meta">${pos} · ${isWork ? (lang === "en" ? "In progress" : "In lavorazione") : (lang === "en" ? "Ready" : "Pronto")}</div>` +
+        `<h3 class="face-title">${t}</h3>` +
+        `<p class="face-desc">${d}</p>`;
+      return el;
+    }
+
+    function render() {
+      const tabs = document.getElementById("tabs");
+      tabs.innerHTML = "";
+      CATEGORIE_ROCE.forEach(c => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = c.id === catId ? "active" : "";
+        b.textContent = c[lang] || c.it;
+        b.onclick = () => { catId = c.id; render(); };
+        tabs.appendChild(b);
+      });
+
+      const filter = document.getElementById("q").value.trim().toLowerCase();
+      const grid = window.RoCeCatalogoAPI.costruisciGrigliaCategoria(catId, extra[catId] || 0, CATALOGO_ROCE);
+      const g2x3 = document.getElementById("g2x3");
+      const g2x1 = document.getElementById("g2x1");
+      g2x3.innerHTML = "";
+      g2x1.innerHTML = "";
+
+      const base = grid.caselle.filter(s => s.sezione === "matrice_2x3");
+      const rows = grid.caselle.filter(s => s.sezione === "riga_2x1");
+      base.forEach(s => g2x3.appendChild(makeCard(s, filter)));
+      document.getElementById("lbl2x1").style.display = rows.length ? "block" : "none";
+      rows.forEach(s => g2x1.appendChild(makeCard(s, filter)));
+    }
+
+    render();
+  </script>
+</body>
+</html>
