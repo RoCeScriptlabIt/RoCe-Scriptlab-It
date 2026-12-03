@@ -1,0 +1,43 @@
+/* =========================================================================
+   STATO MANUTENZIONE CONDIVISO - RoCe ScriptLab It
+   File: maintenance-roce.css
+   ========================================================================= */
+
+#roceMaintenanceMount:empty,
+#roceMaintenanceMount[data-maintenance="false"] {
+  display: none !important;
+}
+
+#roceMaintenanceMount[data-maintenance="true"] .maintenance-box {
+  display: block;
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: #451a03;
+  border: 1px solid var(--warn-border, #d97706);
+  color: #fef3c7;
+}
+
+.maintenance-box {
+  display: none;
+}
+
+.maintenance-title {
+  margin: 0 0 4px;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--accent, #38bdf8);
+}
+
+.maintenance-sub {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+/* Standby per il ciclo dedicato di adattamento telefono/schermi stretti */
+@media (max-width: 640px) {
+  #roceMaintenanceMount[data-maintenance="true"] .maintenance-box {
+    padding: 10px 12px;
+  }
+}
